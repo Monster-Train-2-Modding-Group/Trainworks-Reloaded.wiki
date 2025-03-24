@@ -11,6 +11,7 @@ For the easiest setup experience, we highly recommend using GitHub Codespaces, h
 3. Select New repository.
 4. Choose a suitable name for your repository (e.g., MyModProject).
 5. Select Public as the visibility setting.
+6. Be sure to Initialize the github repo with a README file if you intend on using a github codespace to develop. 
 
 ## Step 2: Create a Thunderstore Account and Namespace
 
@@ -49,7 +50,7 @@ Run the following command to set up your mod template:
 
 - During Setup:
     - It will prompt you for a Namespace on Thunderstore. Use the Namespace you created earlier. If you skip this step, you may need to customize the pipelines and thunderstore.toml later.
-- After completing the command, move the generated files out of the subfolder and into the root directory of your repository.
+- After completing the command, move the generated files out of the subfolder and into the root directory of your repository. (You should be able to select the files in the right and copy them into the root directory).
 
 ## Step 8: Test Build
 Run the following in the terminal in order to build your mod:
@@ -58,10 +59,10 @@ then
 `dotnet build -c Release --output ./dist`
 
 ## Step 9: Check out the Trainworks Reloaded Wiki
-Go to the https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/wiki to learn how to create specific content or see examples of using Trainworks.
+Go to https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/wiki to learn how to create specific content or see examples of using Trainworks.
 
 ## Step 10. Prepare your Mod for Publishing
-When your mod is ready to be publish:
+When your mod is ready to be published:
 1. Go to thunderstore.io, go to Settings → Teams → Your Team → Service Accounts
 2. Add a Service Account
 3. Give it a Nickname
