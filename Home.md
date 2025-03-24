@@ -1,16 +1,17 @@
 Welcome to the Trainworks-Reloaded wiki!
 
-## Basic Guide to settings up your first mod
+## Basic Guide to setting up your first mod
 
-For the easiest setup experience, we highly recommend using GitHub Codespaces, however you may do this steps locally by installing the command utilities and saving secrets as environment variables.
+For the easiest setup experience, we highly recommend using GitHub Codespaces, however you may do these steps locally by installing the command utilities and saving secrets as environment variables.
 
-### Step 1: Create Public Github Repository
+### Step 1: Create a Public Github Repository
 
 1. Go on to Github and Register an Account if you do not already have one. 
 2. Go to your GitHub account and click the + icon in the top right corner.
 3. Select New repository.
 4. Choose a suitable name for your repository (e.g., MyModProject).
 5. Select Public as the visibility setting.
+
 ### Step 2: Create a Thunderstore Account and Namespace
 
 1. Go to thunderstore.io.
@@ -72,4 +73,4 @@ When your mod is ready to be publish:
 1. Choose a Semvar Version. https://semver.org/
 2. Go to the thunderstore.toml and update versionNumber to match your version.
 3. Create a Git Tag, either through github.com or by using `git tag <version>` and then `git push origin tag <version>`
-4. Github Actions should be run and publish to thunderstore.io
+4. Github Actions should run and publish to thunderstore.io
