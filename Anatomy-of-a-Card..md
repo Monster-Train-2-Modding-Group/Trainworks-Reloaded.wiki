@@ -28,7 +28,7 @@ No matter the card type, cards will contain the following items
 ### More on Card Types
 
 #### Spells
-These are the simpliest type of card, all Spells will just have an effect that fires when it is played.
+These are the simplest type of card, all Spells will just have an effect that fires when it is played.
 
 #### Monsters
 Monster cards are like spell cards, except, when played, there's an effect that fires spawns a Monster. The look of a monster card shows its stats, and the text shows the monsters main abilities if they have one.
@@ -66,7 +66,7 @@ The only other thing is that CardEffects also have various parameters controllin
 ### CardTraits
 You can think of a CardTrait as a "keyword", however it isn't always the case. Some examples of CardTraits are Attuned, Explosive, Consume, and Purge. A good definition of a CardTrait is that it modifies certain behaviours of the card its applied to.
 
-For instance, Consume modifies the behaviour of a card it's when played. Normally cards when played go to the discard pile. But if you apply Consume to a card it instead goes to the Consume pile.
+For instance, Consume modifies the behavior of a card it's when played. Normally cards when played go to the discard pile. But if you apply Consume to a card it instead goes to the Consume pile.
 
 As mentioned not all CardTraits are represented by a keyword and not all keywords are CardTraits. A good example is any X-cost card from Monster Train 1 or the card Wyngh's Radiance (x-cost advance apply 2[x] melee weakness). These effects have a CardTrait which scales the CardEffect based on the amount of ember consumed when you play the card.
 
@@ -115,7 +115,7 @@ Much like CardTriggers Characters can have CharacterTriggers attached to them. T
 ### RoomModifiers
 RoomModifiers are simply effects that are applied to the entire room while the monster is out (or while room is in play). From the above image. Good ol' Lead Songbird is a prime example of a Character with a RoomModifier. While Lead Songbird is out on the floor, he modifies the effect of Valor for all other characters on the floor giving them an extra +1 attack per stack of valor. When Lead Songbird is killed the effect wears off immediately.
 
-RoomModifiers can also change behaviour of certain actions when performed on the floor. For instance it can change the behavior of spawning monsters, or adjust the damage each stack of a status effect does to a character.
+RoomModifiers can also change behavior of certain actions when performed on the floor. For instance it can change the behavior of spawning monsters, or adjust the damage each stack of a status effect does to a character.
 
 ### Grafted Equipment
 Units can have equipment grafted onto them. As of the MT2 demo the only way to do this is via the Lab experiment event. But you can define a monster who initially has equipment grafted to them by specifying an Equipment card.
@@ -140,6 +140,6 @@ CardUpgrades also allow filtering (via a CardUpgradeMask) to restrict Cards/Char
 ## Rooms
 The last type of card are rooms. Internally they are called TrainRoomAttachment. Like Equipment, Room cards have a special CardEffect 'CardEffectAttachTrainRoomAttachment' the Room's effect is specified via a CardUpgrade.
 
-The CardUpgrade is applied to targetted Characters in the room, along with any RoomModifiers present in the CardUpgrade.
+The CardUpgrade is applied to targeted Characters in the room, along with any RoomModifiers present in the CardUpgrade.
 
-A good example of a Room is Steward's Quarters. It's CardUpgrade specifies an upgrade to apply (see above) Along with a RoomModifier that says to incrase the capacity of the Room by 1 (RoomStateCapacityModifier).
+A good example of a Room is Steward's Quarters. It's CardUpgrade specifies an upgrade to apply (see above) Along with a RoomModifier that says to increase the capacity of the Room by 1 (RoomStateCapacityModifier).
