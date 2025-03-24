@@ -1,10 +1,10 @@
 Welcome to the Trainworks-Reloaded wiki!
 
-## Guide for setting up your first mod
+# Guide for setting up your first mod
 
 For the easiest setup experience, we highly recommend using GitHub Codespaces, however you may do these steps locally by installing the command utilities and saving secrets as environment variables.
 
-### Step 1: Create a Public Github Repository
+## Step 1: Create a Public Github Repository
 
 1. Go on to Github and Register an Account if you do not already have one. 
 2. Go to your GitHub account and click the + icon in the top right corner.
@@ -12,14 +12,14 @@ For the easiest setup experience, we highly recommend using GitHub Codespaces, h
 4. Choose a suitable name for your repository (e.g., MyModProject).
 5. Select Public as the visibility setting.
 
-### Step 2: Create a Thunderstore Account and Namespace
+## Step 2: Create a Thunderstore Account and Namespace
 
 1. Go to thunderstore.io.
 2. Click Sign Up and create an account.
 3. Once your account is created, log in and create a Namespace for your mods. Go to Settings → Teams → Create Team 
 4. Save your Namespace name, as you'll need it during the cookiecutter setup.
 
-### Step 3: Generate a Personal Access Token
+## Step 3: Generate a Personal Access Token
 We need to Generate a Personal Access Token in order to provide access to Github Packages Repository
 
 1. On Github, Click on your Profile, Go to Settings → Developer Settings → Personal Access Tokens.
@@ -28,22 +28,22 @@ We need to Generate a Personal Access Token in order to provide access to Github
 - public_repo
 3. Copy the generated token securely.
 
-### Step 4: Setup Codespace Secrets
+## Step 4: Setup Codespace Secrets
 Skip if not using Codespace, replace the Secrets with the generated token you copied down.
 1. In your GitHub Repo, go to Settings → Secrets and Variables → Codespaces → New repository secret
 2. Create a new secret called GITHUB_AUTH_TOKEN and assign it the token you just generated in step 2.
 
-### Step 5: Open Your Codespace
+## Step 5: Open Your Codespace
 If your codespace is open before making the Codespace Secrets, Rebuild it to get the new secret variable.
 
 1. Go to the Code tab in your repository.
 2. Click Open Codespace.
 
-### Step 6: Install Cookiecutter
+## Step 6: Install Cookiecutter
 Locate your Codespace terminal, run:
 `pip install cookiecutter`
 
-### Step 7: Run Cookiecutter
+## Step 7: Run Cookiecutter
 Run the following command to set up your mod template:
 `cookiecutter https://github.com/Monster-Train-2-Modding-Group/Mod-Template.git`
 
@@ -51,16 +51,16 @@ Run the following command to set up your mod template:
     - It will prompt you for a Namespace on Thunderstore. Use the Namespace you created earlier. If you skip this step, you may need to customize the pipelines and thunderstore.toml later.
 - After completing the command, move the generated files out of the subfolder and into the root directory of your repository.
 
-### Step 8: Test Build
+## Step 8: Test Build
 Run the following in the terminal in order to build your mod:
 `dotnet nuget update source --username $GITHUB_USER --password $GITHUB_AUTH_TOKEN monster-train-packages --store-password-in-clear-text`
 then
 `dotnet build -c Release --output ./dist`
 
-### Step 9: Check out the Trainworks Reloaded Wiki
+## Step 9: Check out the Trainworks Reloaded Wiki
 Go to the https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/wiki to learn how to create specific content or see examples of using Trainworks.
 
-### Step 10. Prepare your Mod for Publishing
+## Step 10. Prepare your Mod for Publishing
 When your mod is ready to be publish:
 1. Go to thunderstore.io, go to Settings → Teams → Your Team → Service Accounts
 2. Add a Service Account
@@ -69,7 +69,7 @@ When your mod is ready to be publish:
 5. In your GitHub Repo, go to Settings → Secrets and Variables → Actions → New repository secret
 6. Create a secret named TCLI_AUTH_TOKEN with the value of the generated token.
 
-### Step 11. Releasing your Mod
+## Step 11. Releasing your Mod
 1. Choose a Semvar Version. https://semver.org/
 2. Go to the thunderstore.toml and update versionNumber to match your version.
 3. Create a Git Tag, either through github.com or by using `git tag <version>` and then `git push origin tag <version>`
