@@ -1,6 +1,6 @@
 Welcome to the Trainworks-Reloaded wiki!
 
-## Basic Guide to setting up your first mod
+## Guide for setting up your first mod
 
 For the easiest setup experience, we highly recommend using GitHub Codespaces, however you may do these steps locally by installing the command utilities and saving secrets as environment variables.
 
