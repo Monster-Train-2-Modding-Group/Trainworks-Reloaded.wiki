@@ -1,4 +1,4 @@
-# Anatomy of a Card
+# Overview
 
 Here's a sky high overview of a few concepts involved with the game's data, you'll need to know all of these to be effective in making new content for Monster Train 2.
 
