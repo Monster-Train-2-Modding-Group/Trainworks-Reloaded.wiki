@@ -80,7 +80,7 @@ This is very long and intimidating, but it's actually extremely simple. Promise.
 - `descriptions`: This is the card text, excluding traits like piercing (which add themselves). Note the `[effect0.power]`. This is how you get numbers to show up in your card description. Don't hardcode them! otherwise, you will break shop upgrades! Get them from your effects instead. In this case, it'll get the power (param_int) of the effect at index 0 in the card's effects list.
 - `cost`: The ember cost. Pretty self-explanatory.
 - `rarity`: The valid rarities are common, uncommon, rare, and champion.
-- `targets_room` and `Targetless`: Values for these aren't always obvious. When in doubt, look up a card with a similar targeting mechanism in [MonsterTrainGameData](https://github.com/brandonandzeus/MonsterTrainGameData/tree/main/CardData) and copy it.
+- `targets_room` and `targetless`: Values for these aren't always obvious. When in doubt, look up a card with a similar targeting mechanism in [MonsterTrainGameData](https://github.com/brandonandzeus/MonsterTrainGameData/tree/main/CardData) and copy it.
 - `class`: This is the clan name (ClassBanished, ClassPyreborne, or a Custom one)
 - `card_art_reference`: This is an ID to a card_art GameObject. The @ makes the framework refer to an object within your own JSON don't forget it when you want to reference an object!
 - `pools`: The card pools the card can appear in. For almost all spell cards, you'll want to put them into the MegaPool, which is the one used by the game for most things.
