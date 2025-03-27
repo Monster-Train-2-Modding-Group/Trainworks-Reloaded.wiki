@@ -375,4 +375,4 @@ Traits List
 
 Add it to your starting deck, hop into a battle, play other cards, and notice how the card gradually ramps up in damage.
 
-A last note, an observant reader might notice that this card did not have a fancy keyword added to it automatically. As mentioned in [Anatomy of a Card], Not all CardTraits are keywords. `CardTraitScalingUpgradeUnitAttack` is a CardTrait that doesn't add text to the card.
+A last note, an observant reader might notice that this card did not have a fancy keyword added to it automatically. As mentioned in [Anatomy of a Card](Anatomy-of-a-Card), Not all CardTraits are keywords. `CardTraitScalingUpgradeUnitAttack` is a CardTrait that doesn't add text to the card.
