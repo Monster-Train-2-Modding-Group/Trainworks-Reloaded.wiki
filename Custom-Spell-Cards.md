@@ -99,3 +99,173 @@ This is where we define CardEffects that the card uses. We give each CardEffect 
 - `param_int` - Finally this parameter specifies a number. The meaning of this depends on the CardEffect. Since we are specifying CardEffectDamage this specifies the base amount of damage to apply. Tying back into `descriptions` you can fetch this value in a description by [effectX.power] where X is the index of the effect within the card.
 
 Lastly we specify the card_art_reference which refers to a CardArt GameObject the framework builds for us. We give it a sprite to use for the artwork. This is done through the game_object and sprites list in the JSON file. This is always be the similar for each card we make just with a different sprite.
+
+## Give Everyone Armor
+
+Our next card will be named "Give Everyone Armor." This spell has the wholly unique effect of giving everyone on the current floor 2 Armor. It serves as an introduction to creating cards that apply status effects.
+
+Download the fully custom card art if you haven't already from [here.](https://i.postimg.cc/7Z2Pnf8z/giveeveryonearmor.png)
+
+```
+"cards": [
+  {
+    "id": "GiveEveryoneArmor",
+    "cost": 1,
+    "names": {
+      "english": "Give Everyone Armor",
+    },
+    "descriptions": {
+      "english": "Give everyone <nobr>[armor] [effect0.status0.power]</nobr>"
+    },
+    "rarity": "uncommon",
+    "targets_room": true,
+    "targetless": true,
+    "class": "ClassBanished",
+    "card_art_reference": "@GiveEveryoneArmor",
+    "pools": [
+      "MegaPool"
+    ],
+    "effects": [
+      {
+        "id": "@GiveAllUnitsArmor"
+      }
+    ]
+  }
+],
+"effects": [
+  {
+    "id": "GiveAllUnitsArmor",
+    "name": "CardEffectAddStatusEffect",
+    "target_mode": "room",
+    "target_team": "both",
+    "param_status_effects": [
+      {
+        "status": "armor",
+        "count": 2
+      }
+    ]
+  }
+],
+"game_objects": [
+  {
+    "id": "GiveEveryoneArmor",
+    "type": "card_art",
+    "extensions":
+    {
+      "card_art": 
+      {
+        "sprite": "@GiveEveryoneArmor"
+      }
+    }
+  }
+],
+"sprites": [
+  {
+    "id": "GiveEveryoneArmor",
+    "path": "textures/GiveEveryoneArmor.png"
+  }
+]
+```
+
+You'll note that not much is different from Not Horn Break. Let's discuss the following things that are different:
+
+- `descriptions`: [armor] is a special replacement text that will sub it out with the localized text for armor. To reference the amount of stacks of a status effect from the Card's effects we reference the first effect's (effect0), first status (status0), count (power) hence effect0.status0.power. Again its important not to hardcode the value as things such as Doublestack, Dualism (for characters), will modify the actual amount applied.
+- `targetless`: This card does not target anything specific, so it is targetless.
+
+Effects list
+- `name`: This is no different from when we put `CardEffectDamage`, but I'm calling attention to it regardless because I'd like to point out the obvious in how general this effect type is. All status effects use this same type, `CardEffectAddStatusEffect`. Again these are classes you can look up in your C# decompiler to see how they work.
+- `target_mode`: It targets the entire room so we use the value "room" to see the full list of possible values see the TargetMode enum in the C# decompiler.
+- `param_status_effects`: Like param_int from Not Horn Break, except for status effects. For `CardEffectAddStatusEffect`, it applies a single status effect so we use `param_status_effects` to specify that. Remember to give it only 1 status effect, otherwise it will apply one status effect from the list at random. This CardEffect also accepts param_int, but its use here is much different than Not Horn Break. If param_int is specified then it acts as a probability to apply the status effect. If we don't specify param_int then it will 100% apply the status effect. Different CardEffects will use these parameters differently.
+
+Add it to your starter deck to make sure it works, then move on to the next card of this tutorial!
+
+## Not Razorsharp Edge
+
+Next we will touch upon another thing cards can do, apply upgrades to characters. Here we will be recreating another classic Razorsharp Edge. This card as you may know gives a unit an upgrade +10 attack damage but -2 health.
+
+```
+"cards": [
+  {
+    "id": "NotRazorsharpEdge",
+    "cost": 1,
+    "names": {
+      "english": "Not Razorsharp Edge",
+    },
+    "descriptions": {
+      "english": "Apply +[effect0.upgrade.bonusdamage] and [effect0.upgrade.bonusp] to a unit."
+    },
+    "rarity": "uncommon",
+    "targets_room": true,
+    "targetless": false,
+    "class": "ClassBanished",
+    "card_art_reference": "@NotRazorsharpEdge",
+    "pools": [
+      "MegaPool"
+    ],
+    "effects": [
+      {
+        "id": "@ApplyUpgrade"
+      }
+    ]
+  }
+],
+"effects": [
+  {
+    "id": "ApplyUpgrade",
+    "name": "CardEffectAddTempCardUpgradeToUnits",
+    "target_mode": "drop_target_character",
+    "target_team": "both",
+    "param_upgrade": "@TenAttackMinusTwoHealth"
+    "param_bool": false
+  }
+],
+"upgrades": [
+  {
+    "id": "TenAttackMinusTwoHealth",
+    "bonus_damage": 10,
+    "bonus_hp": -2
+  }
+],
+"game_objects": [
+  {
+    "id": "NotRazorsharpEdge",
+    "type": "card_art",
+    "extensions":
+    {
+      "card_art": 
+      {
+        "sprite": "@NotRazorsharpEdge"
+      }
+    }
+  }
+],
+"sprites": [
+  {
+    "id": "NotRazorsharpEdge",
+    "path": "textures/NotRazorsharpEdge.png"
+  }
+]
+```
+
+- `descriptions`: More special replacement text syntax. Here `effect0.upgrade` references param_upgrade of the first CardEffect in the card. We then get the bonus_damage and bonus_hp of the CardUpgrade.
+
+Effects list
+- `name`: A new CardEffect type. CardEffectAddTempCardUpgradeToUnits, despite its name. Allows you to apply a CardUpgrade to Units, either transient (until it dies), temporary (until the end of the scenario), or permanently (lasting the rest of the run). Usually with stat upgrades to keep the convention you will want them to apply until the end of the scenario.
+- `param_upgrade`: The CardUpgrade to apply. This is a reference to the "upgrades" list. Remember to reference an object within your own plugin don't forget the @ before the id.
+- `param_bool`: I just tossed this in to illustrate the different knobs of this card effect. Because I set this to false the CardEffect will apply the upgrade temporarily. If you want a permanent upgrade then set it to true.
+- `param_bool2`: If you wanted a transient upgrade set this to true. By default boolean params will be false so leaving it out makes it false. I will explain how CardUpgrades work in the next section.
+
+Upgrades list
+- `bonus_damage` / `bonus_hp`: self explanatory. These parameters increase or decrease the attack damage or health of a unit here.
+
+### On CardUpgrades.
+So this card effect upgrades a character. How the upgrade process works is first the upgrade is applied to a character changing it's stats (among other things).
+Then the Upgrade is applied to the characters spawner card if it is a monster.
+
+When a card is upgraded it is applied to a list of upgrades that are either temporary or permanent. The temporary upgrades are cleared at the end of battle.
+
+If a monster card is upgraded the next time you play that card the character gets the upgraded stats from the upgrades previously applied to the card.
+
+So going back to the CardEffectAddTempCardUpgradeToUnits
+`param_bool2` controls if the card upgrade is applied to the spawner card.
+`param_bool` controls whether the card upgrade goes to a cards temporary or permanent upgrades.
