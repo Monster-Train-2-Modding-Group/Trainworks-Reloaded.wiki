@@ -1,6 +1,7 @@
 In this tutorial, we'll create several increasingly complex spell cards. For now, we'll add them to the Banished clan.
 
 ## Almost Horn Break
+Overview: This is the simplest of spell cards. One that Damages an enemy unit. Along with a CardTrait.
 
 The first spell we're going to make is similar to the classic from Hellhorned Horn Break. It's a card that deals 5 damage and has the Piercing trait. It will also use fully custom (non-animated) art.
 
@@ -101,6 +102,7 @@ This is where we define CardEffects that the card uses. We give each CardEffect 
 Lastly we specify the card_art_reference which refers to a CardArt GameObject the framework builds for us. We give it a sprite to use for the artwork. This is done through the game_object and sprites list in the JSON file. This is always be the similar for each card we make just with a different sprite.
 
 ## Give Everyone Armor
+Overview: This is the spell card that applies a status effect. Also more on TargetModes.
 
 Our next card will be named "Give Everyone Armor." This spell has the wholly unique effect of giving everyone on the current floor 2 Armor. It serves as an introduction to creating cards that apply status effects.
 
@@ -180,6 +182,7 @@ Effects list
 Add it to your starter deck to make sure it works, then move on to the next card of this tutorial!
 
 ## Not Razorsharp Edge
+Overview: This is a card that applies a CardUpgrade to a unit. Basics of CardUpgrades.
 
 Next we will touch upon another thing cards can do, apply upgrades to characters. Here we will be recreating another classic Razorsharp Edge. This card as you may know gives a unit an upgrade +10 attack damage but -2 health.
 
@@ -271,6 +274,7 @@ So going back to the CardEffectAddTempCardUpgradeToUnits
 `param_bool` controls whether the card upgrade goes to a cards temporary or permanent upgrades.
 
 ## Play Other Cards
+Overview: This is a card that applies a scaled CardUpgrade to a unit. Scaling CardTraits.
 
 For this tutorial's next card, we shall create the ominously-named-but-otherwise-innocent "Play Other Cards." For the low cost of 2 energy, you can give one of your monsters +2 attack *per card played in this battle.* It serves as an introduction to scaling effects.
 
@@ -350,6 +354,7 @@ As usual, download the art from [here](https://i.postimg.cc/CLnv4fJS/playotherca
     "path": "textures/PlayOtherCards.png"
   }
 ]
+```
 
 This sort of scheme is generally how the game handles variable effects. Let's go over the things that changed:
 
@@ -369,3 +374,5 @@ Traits List
 
 
 Add it to your starting deck, hop into a battle, play other cards, and notice how the card gradually ramps up in damage.
+
+A last note, an observant reader might notice that this card did not have a fancy keyword added to it automatically. As mentioned in [Anatomy of a Card], Not all CardTraits are keywords. `CardTraitScalingUpgradeUnitAttack` is a CardTrait that doesn't add text to the card.
