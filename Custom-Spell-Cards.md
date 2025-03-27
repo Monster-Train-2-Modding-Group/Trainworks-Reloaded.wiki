@@ -269,3 +269,103 @@ If a monster card is upgraded the next time you play that card the character get
 So going back to the CardEffectAddTempCardUpgradeToUnits
 `param_bool2` controls if the card upgrade is applied to the spawner card.
 `param_bool` controls whether the card upgrade goes to a cards temporary or permanent upgrades.
+
+## Play Other Cards
+
+For this tutorial's next card, we shall create the ominously-named-but-otherwise-innocent "Play Other Cards." For the low cost of 2 energy, you can give one of your monsters +2 attack *per card played in this battle.* It serves as an introduction to scaling effects.
+
+As usual, download the art from [here](https://i.postimg.cc/CLnv4fJS/playothercards.png), then gaze upon the code below.
+
+```
+"cards": [
+  {
+    "id": "PlayOthercards",
+    "cost": 2,
+    "names": {
+      "english": "Play Other Cards",
+    },
+    "descriptions": {
+      "english": "Apply +[trait0.power][attack] per card played this battle."
+    },
+    "rarity": "rare",
+    "targets_room": true,
+    "targetless": false,
+    "class": "ClassBanished",
+    "card_art_reference": "@PlayOtherCardsCardArt",
+    "pools": [
+      "MegaPool"
+    ],
+    "traits": [
+      {
+        "id": "@PlayOtherCardsScalingTrait"
+      }
+    ],
+    "effects": [
+      {
+        "id": "@ApplyScaledUpgrade"
+      }
+    ]
+  }
+],
+"effects": [
+  {
+    "id": "ApplyScaledUpgrade",
+    "name": "CardEffectAddTempCardUpgradeToUnits",
+    "target_mode": "drop_target_character",
+    "target_team": "both",
+    "param_upgrade": "@PlayOtherCardsUpgrade"
+  }
+],
+"traits": [
+  {
+    "id": "PlayOtherCardsScalingTrait",
+    "name": "CardTraitScalingUpgradeUnitAttack"
+    "track_type": "any_card_played",
+    "entry_duration": "this_battle",
+    "param_int": 2,
+  }
+]
+"upgrades": [
+  {
+    "id": "PlayOthercardsUpgrade",
+    "bonus_damage": 0,
+  }
+],
+"game_objects": [
+  {
+    "id": "PlayOtherCardsCardArt",
+    "type": "card_art",
+    "extensions":
+    {
+      "card_art": 
+      {
+        "sprite": "@PlayOtherCards"
+      }
+    }
+  }
+],
+"sprites": [
+  {
+    "id": "PlayOtherCards",
+    "path": "textures/PlayOtherCards.png"
+  }
+]
+
+This sort of scheme is generally how the game handles variable effects. Let's go over the things that changed:
+
+- `description`: To access fields from your traits you just say [trait0.name] here we want param_int so we say power. You know how some cards have sprites in their descriptions, like for, say, the attack symbol? This is how it's done. [attack] will be replaced by the associated sprite.
+
+Effects List
+- Nothing interesting here again we use `CardEffectAddTempCardUpgradeToUnits` for this
+
+Upgrades List
+- `bonus_damage`: This sets the base amount of damage to gain. We set it to 0 since we want 2 * (number of cards played this battle). The CardTrait does the 2*cards part for us.
+
+Traits List
+- `name`: We want to scale an upgrade and only its attack stat. So we use `CardTraitScalingUpgradeUnitAttack`. Its important to only use this CardTrait with spell cards.
+- `track_type`: This is the statistic the trait will use to scale the upgrade. In this case, we use AnyCardPlayed, which you may be shocked to hear increments any time a card is played.
+- `entry_duration`: This determines the the length of the measurement of the statistic. You can specify This Turn, Previous Turn, or the Entire Battle. Here we want this battle so we use the value this_battle
+- `param_int`: The purpose of this field, as with effects, varies by trait type. In this case, it's how much attack the unit gains per the tracked statistic. The statistic gets the numgber of cards played this battle, and then it takes that number and multiplies by param_int here.
+
+
+Add it to your starting deck, hop into a battle, play other cards, and notice how the card gradually ramps up in damage.
