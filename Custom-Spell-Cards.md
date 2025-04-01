@@ -273,7 +273,7 @@ So going back to the CardEffectAddTempCardUpgradeToUnits
 `param_bool2` controls if the card upgrade is applied to the spawner card.
 `param_bool` controls whether the card upgrade goes to a cards temporary or permanent upgrades.
 
-## Play Other Cards
+## Play Other Cards (Card w/ a scaling effect)
 Overview: This is a card that applies a scaled CardUpgrade to a unit. Scaling CardTraits.
 
 For this tutorial's next card, we shall create the ominously-named-but-otherwise-innocent "Play Other Cards." For the low cost of 2 energy, you can give one of your monsters +2 attack *per card played in this battle.* It serves as an introduction to scaling effects.
