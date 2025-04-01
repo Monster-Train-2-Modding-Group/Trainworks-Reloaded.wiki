@@ -475,9 +475,8 @@ Effects List
 - `effects0.target_mode`: "pyre" is how you make a card target the pyre.
 
 Card Triggers List
-- "card_triggers": This is how you add a CardTrigger to a card.
-- `trigger`: This is the in-game trigger type. Reserve corresponds to either on_unplayed_positive or on_unplayed_negative.
-- `description`: Triggers have descriptions! Triggers will add themselves to the Card text, so there's no need to set description within the card this time. It's better to set the description within the trigger as you can properly use the substitution text `[effect0.power]` here.
+- `card_triggers0.trigger`: This is the in-game trigger type. Reserve corresponds to either on_unplayed_positive or on_unplayed_negative.
+- `card_triggers0.description`: Triggers have descriptions! Triggers will add themselves to the Card text, so there's no need to set description within the card this time. It's better to set the description within the trigger as you can properly use the substitution text `[effect0.power]` here.
 
 
 So add this card to your initial deck and give it a whirl. You may notice the card looks different than other cards. CardTraits can also change how a card looks, and CardTriggerEffects can as well!
