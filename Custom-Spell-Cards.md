@@ -461,6 +461,7 @@ With that, let's make a card that has a Reserve trigger that gives your pyre +3 
     "path": "textures/PyreSharpener.png"
   }
 ]
+```
 
 Some interesting things to go over.
 - `cost_type`: Little known fact this setting actually doesn't make the card unplayable. It removes the ember icon from the card.
