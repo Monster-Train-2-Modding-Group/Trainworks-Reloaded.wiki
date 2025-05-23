@@ -2,7 +2,7 @@ Welcome to the Trainworks-Reloaded wiki!
 
 # Guide for setting up your first mod
 
-For the easiest setup experience, we highly recommend using GitHub Codespaces, however you may do these steps locally by installing the command utilities and saving secrets as environment variables.
+For the easiest setup experience, we highly recommend using GitHub Codespaces, however you may do these steps locally by installing the command utilities and saving secrets as environment variables and edit with Visual Studio or another IDE.
 
 ## Step 1: Create a Public Github Repository
 
@@ -61,8 +61,14 @@ then
 ## Step 9: Check out the Trainworks Reloaded Wiki
 Go to https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/wiki to learn how to create specific content or see examples of using Trainworks.
 
-## Step 10. Prepare your Mod for Publishing
-When your mod is ready to be published:
+You are now set up and can develop your mod.
+
+
+# Release process
+Only follow these steps when your mod is done and ready to be published, once you follow these steps the mod will be available to install via thunderstore.
+
+## Step 1. Prepare your Mod for Publishing
+
 1. Go to thunderstore.io, go to Settings → Teams → Your Team → Service Accounts
 2. Add a Service Account
 3. Give it a Nickname
@@ -70,8 +76,10 @@ When your mod is ready to be published:
 5. In your GitHub Repo, go to Settings → Secrets and Variables → Actions → New repository secret
 6. Create a secret named TCLI_AUTH_TOKEN with the value of the generated token.
 
-## Step 11. Releasing your Mod
+## Step 2. Releasing your Mod
 1. Choose a Semvar Version. https://semver.org/
-2. Go to the thunderstore.toml and update versionNumber to match your version.
+2. Edit `thunderstore.toml` and update versionNumber to match your version. Be sure to properly edit dependencies if you are depending on another mod.
 3. Create a Git Tag, either through github.com or by using `git tag <version>` and then `git push origin tag <version>`
-4. Github Actions should run and publish to thunderstore.io
+4. Github Actions should automatically run and publish to thunderstore.io
+
+If the github action fails feel free to send a link to the failed run in the Shiny Shoe discord #mt1-modding (or equivalent) channel.
