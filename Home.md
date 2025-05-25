@@ -32,7 +32,7 @@ We need to Generate a Personal Access Token in order to provide access to Github
 ## Step 4: Setup Codespace Secrets
 Skip if not using Codespace, replace the Secrets with the generated token you copied down.
 1. In your GitHub Repo, go to Settings → Secrets and Variables → Codespaces → New repository secret
-2. Create a new secret called GITHUB_AUTH_TOKEN and assign it the token you just generated in step 2.
+2. Create a new secret called GH_AUTH_TOKEN and assign it the token you just generated in step 2.
 
 ## Step 5: Open Your Codespace
 If your codespace is open before making the Codespace Secrets, Rebuild it to get the new secret variable.
@@ -54,7 +54,7 @@ Run the following command to set up your mod template:
 
 ## Step 8: Test Build
 Run the following in the terminal in order to build your mod:
-`dotnet nuget update source --username $GITHUB_USER --password $GITHUB_AUTH_TOKEN monster-train-packages --store-password-in-clear-text`
+`dotnet nuget update source --username $GITHUB_USER --password $GH_AUTH_TOKEN monster-train-packages --store-password-in-clear-text`
 then
 `dotnet build -c Release --output ./dist`
 
