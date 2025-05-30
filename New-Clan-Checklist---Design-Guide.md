@@ -12,7 +12,7 @@ In summary
 * New clans have 3-6 cards as equipment
 * New clans have 2-3 room cards
 
-You can choose to include more cards. For instance Umbra in MT1 had more cards, and Lazarus League also have more cards. In the case of Umbra there were the morsel cards, which weren't draftable units, You got them from playing various umbra cards. In Lazarus League's case there are several units that come grafted with equipment. These equipment are also not draftable, thus increases the card count for the two clans.
+You can choose to include more cards. For instance Umbra in MT1 had more cards, and Lazarus League also have more cards. In the case of Umbra there were the morsel cards, which weren't draftable card, You got them from playing various umbra cards. In Lazarus League's case there are several units that come grafted with equipment. These equipment are also not draftable, thus increases the card count for the two clans.
 
 Decks for clans generally focus on 3-4ish main ideas, generally have a few status effects and/or keywords associated with them.
 
