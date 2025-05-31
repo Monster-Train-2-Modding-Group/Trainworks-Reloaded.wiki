@@ -25,15 +25,15 @@ Examples
 
 Artwork needed [WIP] (sizes don't need to be exact if it is bigger it'll resize, though do keep to the suggested size to minimize load times)
 
-Clan icons: images sized small 48x48, 92x92, 128x128, and a silhouette image (~72x72)
-Champion icon: 320x256
-Champion Portrait: 240x270
-Clan banner image: 420x420 ( not confirmed)
-Custom Status effect icons: They are sized 50x50 and two needs to be provided one black and white image for tooltips another with white and transparent background for the icon (convert the black to transparent and invert the image)
-Custom Trigger icons: They are also sized 50x50 and can include color
-Card art images: (Unfortunately these are static until we reverse engineer the shader for animated art). These are ideally 972x1176
-Character image (or animation): static image any size (say upto 400x400). For animated characters must be a Spine animation exported with Spine Pro 4.2.20, included with a silhouette image must have an Idle, HitReact, and Attack animation at the very least.
-Artifacts: static image sized 256x256 along with a hud icon sized 96x96
-Equipment: Icon sized 128x128
-Rooms: Icon sized 112x112
-Upgrades: Icon sized upto 200x200?
+* Clan icons: images sized small 48x48, 92x92, 128x128, and a silhouette image (~72x72)
+* Champion icon: 320x256
+* Champion Portrait: 240x270
+* Clan banner image: 420x420 ( not confirmed)
+* Custom Status effect icons: They are sized 50x50 and two needs to be provided one black and white image for tooltips another with white and transparent background for the icon (convert the black to transparent and invert the image)
+* Custom Trigger icons: They are also sized 50x50 and can include color
+* Card art images: (Unfortunately these are static until we reverse engineer the shader for animated art). These are ideally 972x1176
+* Character image (or animation): static image any size (say upto 400x400). For animated characters must be a Spine animation exported with Spine Pro 4.2.20, included with a silhouette image must have an Idle, HitReact, and Attack animation at the very least.
+* Artifacts: static image sized 256x256 along with a hud icon sized 96x96
+* Equipment: Icon sized 128x128
+* Rooms: Icon sized 112x112
+* Upgrades: Icon sized upto 200x200?
