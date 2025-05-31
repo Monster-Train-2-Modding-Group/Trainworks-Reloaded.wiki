@@ -1,6 +1,6 @@
 Spreadsheet: [https://docs.google.com/spreadsheets/d/1PHh5L-3OneUMisIFg6r6GqqdVDUm5Bbee2mAurClEiE/edit?gid=151860036#gid=151860036](https://docs.google.com/spreadsheets/d/1PHh5L-3OneUMisIFg6r6GqqdVDUm5Bbee2mAurClEiE/edit?gid=151860036#gid=151860036)
 
-Summary
+## Summary
 
 * 41 draftable cards in a clan
 * 2 champion units, with 1 starter card each
@@ -14,6 +14,9 @@ Summary
 
 You can choose to include more cards. For instance Umbra in MT1 had more cards, and Lazarus League also have more cards. In the case of Umbra there were the morsel cards, which weren't draftable card, You got them from playing various umbra cards. In Lazarus League's case there are several units that come grafted with equipment. These equipment are also not draftable, thus increases the card count for the two clans.
 
+
+## Design notes
+
 Decks for clans generally focus on 3-4ish main ideas, generally have a few status effects and/or keywords associated with them.
 
 Examples
@@ -23,7 +26,9 @@ Examples
 * Underlegion: Funguy!, Rally, Debuffs and Propagation Main Status: Troop, Regen, Decay, Sap
 * Lazarus League: Equipment and Grafts, Reanimate and Unstable, Mixing Main Status: Reanimate, Lifesteal, Unstable
 
-Artwork needed [WIP] (sizes don't need to be exact if it is bigger it'll resize, though do keep to the suggested size to minimize load times)
+## Artwork 
+
+[WIP] (sizes don't need to be exact if it is bigger it'll resize, though do keep to the suggested size to minimize load times)
 
 * Clan icons: images sized small 48x48, 92x92, 128x128, and a silhouette image (~72x72)
 * Champion icon: 320x256
