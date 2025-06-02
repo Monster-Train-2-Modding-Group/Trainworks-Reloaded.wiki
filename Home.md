@@ -29,22 +29,37 @@ We need to Generate a Personal Access Token in order to provide access to Github
 - public_repo
 3. Copy the generated token securely.
 
-## Step 4: Setup Codespace Secrets
-Skip if not using Codespace, replace the Secrets with the generated token you copied down.
+## Step 4: Setup Github Codespace
+Skip to step 7 if not using a Github Codespace, replace the Secrets with the generated token you copied down.
+1. Create file `.devcontainer/devcontainer.json` and in it include this as contents.
+
+```
+{
+	"name": "C# (.NET)",
+	"image": "mcr.microsoft.com/devcontainers/dotnet:1-9.0-bookworm",
+	"customizations": {
+		"vscode": {
+			"extensions": ["ms-dotnettools.csdevkit"]
+		}
+	}
+}
+```
+
+## Step 5: Setup Codespace secrets
 1. In your GitHub Repo, go to Settings → Secrets and Variables → Codespaces → New repository secret
 2. Create a new secret called GH_AUTH_TOKEN and assign it the token you just generated in step 2.
 
-## Step 5: Open Your Codespace
+## Step 6: Open Your Codespace
 If your codespace is open before making the Codespace Secrets, Rebuild it to get the new secret variable.
 
 1. Go to the Code tab in your repository.
 2. Click Open Codespace.
 
-## Step 6: Install Cookiecutter
+## Step 7: Install Cookiecutter
 Locate your Codespace terminal, run:
 `pip install cookiecutter`
 
-## Step 7: Run Cookiecutter
+## Step 8: Run Cookiecutter
 Run the following command to set up your mod template:
 `cookiecutter https://github.com/Monster-Train-2-Modding-Group/Mod-Template.git`
 
@@ -52,13 +67,13 @@ Run the following command to set up your mod template:
     - It will prompt you for a Namespace on Thunderstore. Use the Namespace you created earlier. If you skip this step, you may need to customize the pipelines and thunderstore.toml later.
 - After completing the command, move the generated files out of the subfolder and into the root directory of your repository. (You should be able to select the files in the right and copy them into the root directory).
 
-## Step 8: Test Build
+## Step 9: Test Build
 Run the following in the terminal in order to build your mod:
 `dotnet nuget update source --username $GITHUB_USER --password $GH_AUTH_TOKEN monster-train-packages --store-password-in-clear-text`
 then
 `dotnet build -c Release --output ./dist`
 
-## Step 9: Check out the Trainworks Reloaded Wiki
+## Step 10: Check out the Trainworks Reloaded Wiki
 Go to https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/wiki to learn how to create specific content or see examples of using Trainworks.
 
 You are now set up and can develop your mod.
@@ -75,6 +90,7 @@ Only follow these steps when your mod is done and ready to be published, once yo
 4. Save the generated token.
 5. In your GitHub Repo, go to Settings → Secrets and Variables → Actions → New repository secret
 6. Create a secret named TCLI_AUTH_TOKEN with the value of the generated token.
+7. Create another secret named GH_AUTH_TOKEN with the value of the token generated in step 2. If you don't have it it was used as a codespace secret in step 4.
 
 ## Step 2. Releasing your Mod
 1. Choose a Semvar Version. https://semver.org/
