@@ -56,18 +56,48 @@ Again skip this step if you aren't using a github codespace.
 
 1. Access the VS Code Command Palette with Shift+Command+P (Mac) or Ctrl+Shift+P (Windows/Linux).
 2. Start typing "Rebuild" and select Codespaces: Rebuild Container.
-3. The codespace will be rebuilt with the changes pulled in from our template repository.
+3. The codespace will be rebuilt with the changes pulled in from our template repository. This step takes a minute and your codespace will restart.
 
 ## Step 9: Test Build
 Run the following in the terminal in order to build your mod:
-`dotnet nuget update source --username $GITHUB_USER --password $GH_AUTH_TOKEN monster-train-packages --store-password-in-clear-text`
+
+```dotnet nuget update source --username $GITHUB_USER --password $GH_AUTH_TOKEN monster-train-packages --store-password-in-clear-text```
+
 then
-`dotnet build -c Release --output ./dist`
 
-## Step 10: Check out the Trainworks Reloaded Wiki
-Go to https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/wiki to learn how to create specific content or see examples of using Trainworks.
+```dotnet build -c Release --output ./dist```
 
-You are now set up and can develop your mod.
+If everything works a dist folder is created (don't commit this folder) containing your mod. The Modding Template created from the cookiecutter step makes a mod that changes several aspects of the starter card Firestarter
+
+1. Firestarter costs 0 ember to play
+2. It has the consume keyword
+3. It deals 5 damage
+4. It has it card art replaced
+5. Card description text was updated to reflect the changes.
+
+# Testing your mod
+
+## Step 1: BepinEx setup.
+1. For manually testing your mod, it requires installing BepinEx. Download that from [here](https://github.com/BepInEx/BepInEx/releases)
+2. Copy the contents of that zip file to `C:\Program Files (x86)\Steam\steamapps\common\Monster Train 2`
+3. Run Monster Train 2 one to get Bepinex configs loaded.
+4. You may wish to check `C:\Program Files (x86)\Steam\steamapps\common\Monster Train 2\BepinEx\config\BepInEx.cfg` which contains configuration for BepinEx. I at least would recommend enabling the console in the `Logging.Console` section. Additionally if anything goes wrong note the `LogOutput.log` file which contains all of the logs if you missed them in the Console.
+
+## Step 2: Trainworks reloaded setup.
+
+1. Be sure to download the [latest release](https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest)
+2. Extract the contents to `C:\Program Files (x86)\Steam\steamapps\common\Monster Train 2\BepinEx\plugins\Trainworks`
+
+## Step 3: Running the game with manually installed mods
+1. If you are using a github codespace right click on dist/<ModName>.dll and download it. This is your compiled Plugin that defines your mod. You only need to rebuild this when adding/removing json files in the Plugin.cs file or whenever you edit this file (or add other .cs files to the project).
+2. You will also need the json files in the dist/json directory.
+3. Copy the dll file to `C:\Program Files (x86)\Steam\steamapps\common\Monster Train 2\BepinEx\plugins`. 
+4. Copy `plugin.json` and `globals.json` to `C:\Program Files (x86)\Steam\steamapps\common\Monster Train 2\BepinEx\plugins\json`
+5. Start the game and start a run with Pyreborne (Fenix) and if everything worked you should see his starter card has changed.
+
+## End
+
+You are now set up and can develop your mod. Remember not to do anything online with mods enabled. You can delete the contents of the BepinEx plugins folder to remove the manually installed mods.
 
 
 # Release process
