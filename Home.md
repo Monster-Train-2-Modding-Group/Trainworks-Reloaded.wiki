@@ -59,7 +59,9 @@ Again skip this step if you aren't using a github codespace.
 3. The codespace will be rebuilt with the changes pulled in from our template repository. This step takes a minute and your codespace will restart.
 
 ## Step 9: Test Build
-Run the following in the terminal in order to build your mod:
+If you are running Visual Studio locally, you should be able to build the solution and the files will be in the usual place. You can run the command below in a terminal if you want.
+
+If you are in a codespace Run the following in the terminal in order to build your mod: 
 
 ```dotnet nuget update source --username $GITHUB_USER --password $GH_AUTH_TOKEN monster-train-packages --store-password-in-clear-text```
 
@@ -95,13 +97,47 @@ If everything works a dist folder is created (don't commit this folder) containi
 4. Copy `plugin.json` and `globals.json` to `C:\Program Files (x86)\Steam\steamapps\common\Monster Train 2\BepinEx\plugins\json`
 5. Start the game and start a run with Pyreborne (Fenix) and if everything worked you should see his starter card has changed.
 
-## End
+# Development workflow (actually developing the mod)
 
-You are now set up and can develop your mod. Remember not to do anything online with mods enabled. You can delete the contents of the BepinEx plugins folder to remove the manually installed mods.
+Be sure to check the tutorials section for a more in-depth guide on how to make content.
+
+## Mod Setup
+
+Mods in Monster Train 2 consists of **code** (Plugin.cs and other .cs files), **configuration** for game data (the json files in the json/ folder), and **assets** (images and other stuff in the textures/ folder).
+
+1. Whenever you modify the .cs files you must recompile your mod (repeating Step 9 in the setup with the dotnet build).
+2. Whenever you **add or remove** .json files that requires adding them to your Plugin.cs file on the `AddMergedJsonFile` line. This also means you need to recompile your mod as per 1. above. **Important** Be sure that you are editing the json files in the `MyModNameHere.Plugin/json` folder and not the `dist/json` folder as the latter will be overwritten when you build your mod.
+3. Editing .json files or adding/removing assets does not require you to recompile the mod.
+
+## Making commits
+
+1. Everything in the codespace is in a github repository (if you don't know what a repository is there's several tutorials on that). In order to work with our pipelines the code must be committed to the repository. In the codespace press Ctrl+Shift+G to access the source control options. Here you can commit your code to the repository. Make sure the mod builds before doing this.
+
+## Easier testing
+
+For those working in the github codespace. It can get cumbersome having to copy every file everytime you make a build. You can easily zip up the dist folder and just download that and extract the zip folder to Bepinex/plugins on your computer.
+
+This command will create a zip file for you just run this command in the terminal ```zip dist.zip -r dist```
+
+Be sure not to commit the dist.zip file.
+
+## End 
+You are now set up and can develop your mod. Remember when testing your mod not to do anything online with mods enabled. You can delete the contents of the BepinEx plugins folder to remove the manually installed mods.
+
+**IMPORTANT** Be sure to keep up to date with the Trainworks Reloaded releases [latest](https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest) for new features / bugfixes. If there is a new version released, be sure to update the dependencies in your csproj file
+
+```<PackageReference Include="TrainworksReloaded.Base" Version="Version string here" />```
+
+If you are in a codespace it should pull the new version next time you build.
 
 
 # Release process
 Only follow these steps when your mod is done and ready to be published, once you follow these steps the mod will be available to install via thunderstore.
+
+## Step 0. Make sure you are using the latest version of our tools
+
+1. Check Trainworks releases (and any dependencies) [latest](https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest) and make sure it matches the version specified in your csproj file.
+2. Test against the latest version, be sure to check the `Bepinex/LogOutput.log` file and address any warning or error log messages related to your log.
 
 ## Step 1. Prepare your Mod for Publishing
 
