@@ -22,7 +22,7 @@ That's not the only thing I've prepared for us, though! Going through this line-
     "targets_room": true,
     "targetless": false,
     "class": "ClassBanished",
-    "card_art_reference": "@NotHornBreak",
+    "card_art": "@NotHornBreak",
     "pools": [
       "MegaPool"
     ],
@@ -83,9 +83,9 @@ This is very long and intimidating, but it's actually extremely simple. Promise.
 - `rarity`: The valid rarities are common, uncommon, rare, and champion.
 - `targets_room` and `targetless`: Values for these aren't always obvious. When in doubt, look up a card with a similar targeting mechanism in [MonsterTrainGameData](https://github.com/brandonandzeus/MonsterTrainGameData/tree/main/CardData) and copy it.
 - `class`: This is the clan name (ClassBanished, ClassPyreborne, or a Custom one)
-- `card_art_reference`: This is an ID to a card_art GameObject. The @ makes the framework refer to an object within your own JSON don't forget it when you want to reference an object!
+- `card_art`: This is an ID to a card_art GameObject. The @ makes the framework refer to an object within your own JSON don't forget it when you want to reference an object!
 - `pools`: The card pools the card can appear in. For almost all spell cards, you'll want to put them into the MegaPool, which is the one used by the game for most things.
-- `traits`: These are references to CardTraits we want on the card. Like card_art_reference we want to reference something from the traits list so don't forget the @.
+- `traits`: These are references to CardTraits we want on the card. Like card_art we want to reference something from the traits list so don't forget the @.
 - `effects`: Same as above.
 
 The Traits list
@@ -99,7 +99,7 @@ This is where we define CardEffects that the card uses. We give each CardEffect 
 - `target_team` - This parameter filters the list of possible targets from `target_mode`. Here we want to be able to target **both** Heroes (enemy units) and Monsters (friendly units) so we say both.
 - `param_int` - Finally this parameter specifies a number. The meaning of this depends on the CardEffect. Since we are specifying CardEffectDamage this specifies the base amount of damage to apply. Tying back into `descriptions` you can fetch this value in a description by [effectX.power] where X is the index of the effect within the card.
 
-Lastly we specify the card_art_reference which refers to a CardArt GameObject the framework builds for us. We give it a sprite to use for the artwork. This is done through the game_object and sprites list in the JSON file. This is always be the similar for each card we make just with a different sprite.
+Lastly we specify the card_art which refers to a CardArt GameObject the framework builds for us. We give it a sprite to use for the artwork. This is done through the game_object and sprites list in the JSON file. This is always be the similar for each card we make just with a different sprite.
 
 ## Give Everyone Armor (Card giving a status effect)
 Overview: This is the spell card that applies a status effect. Also more on TargetModes.
@@ -123,7 +123,7 @@ Download the fully custom card art if you haven't already from [here.](https://i
     "targets_room": true,
     "targetless": true,
     "class": "ClassBanished",
-    "card_art_reference": "@GiveEveryoneArmor",
+    "card_art": "@GiveEveryoneArmor",
     "pools": [
       "MegaPool"
     ],
@@ -201,7 +201,7 @@ Next we will touch upon another thing cards can do, apply upgrades to characters
     "targets_room": true,
     "targetless": false,
     "class": "ClassBanished",
-    "card_art_reference": "@NotRazorsharpEdge",
+    "card_art": "@NotRazorsharpEdge",
     "pools": [
       "MegaPool"
     ],
@@ -295,7 +295,7 @@ As usual, download the art from [here](https://i.postimg.cc/CLnv4fJS/playotherca
     "targets_room": true,
     "targetless": false,
     "class": "ClassBanished",
-    "card_art_reference": "@PlayOtherCardsCardArt",
+    "card_art": "@PlayOtherCardsCardArt",
     "pools": [
       "MegaPool"
     ],
@@ -398,7 +398,7 @@ With that, let's make a card that has a Reserve trigger that gives your pyre +3 
     "targets_room": "false",
     "targetless": false,
     "class": "ClassBanished",
-    "card_art_reference": "@PyreSharpenerArt",
+    "card_art": "@PyreSharpenerArt",
     "traits": [
       {
         "id": "@Unplayable"
