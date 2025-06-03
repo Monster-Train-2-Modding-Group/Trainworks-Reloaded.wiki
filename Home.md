@@ -111,11 +111,14 @@ Mods in Monster Train 2 consists of **code** (Plugin.cs and other .cs files), **
 
 ## Making commits
 
-1. Everything in the codespace is in a github repository (if you don't know what a repository is there's several tutorials on that). In order to work with our pipelines the code must be committed to the repository. In the codespace press Ctrl+Shift+G to access the source control options. Here you can commit your code to the repository. Make sure the mod builds before doing this.
+Everything in the codespace is in a github repository (if you don't know what a repository is there's several tutorials on that). In order to work with our pipelines the code must be committed to the repository. 
+
+In the codespace press Ctrl+Shift+G to access the source control options. Here you can commit your code to the repository. Make sure the mod builds before doing this. You will need to learn how to commit your code to the repository in order for our pipelines to release your mod when you have completed it.
 
 ## Easier testing
 
 For those working in the github codespace. It can get cumbersome having to copy every file everytime you make a build. You can easily zip up the dist folder and just download that and extract the zip folder to Bepinex/plugins on your computer.
+
 
 This command will create a zip file for you just run this command in the terminal ```zip dist.zip -r dist```
 
