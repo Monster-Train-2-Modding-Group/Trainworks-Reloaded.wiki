@@ -4,7 +4,7 @@ Welcome to the Trainworks-Reloaded wiki!
 
 For the easiest setup experience (especially if you don't have Visual Studio setup or are not a programmer), we recommend using GitHub Codespaces, however you may do these steps locally by installing the command utilities and saving secrets as environment variables and edit with Visual Studio or another IDE.
 
-**Note** A GItHub account (or rather an access token) is required to do these steps, as you gain access to the NuGet repository to downloaded dependencies, and the Visual Studio project in the Mod Template is preconfigured with those dependencies. Without a GitHub account you will have to setup a Visual Studio project manually.
+**Note** A GItHub account (or rather an access token) is required to do these steps, as you gain access to the NuGet repository to downloaded dependencies, and the Visual Studio project in the Mod Template is preconfigured with those dependencies. Without a GitHub account you will have to setup a Visual Studio project manually which is outside the scope of this page. The benefits of this setup are ease of setup, automatic json validation on builds, and automated releases when you tag a commit with a semvar on github.
 
 ## Step 1: Create a Public Github Repository
 
@@ -31,11 +31,18 @@ We need to Generate a Personal Access Token in order to provide access to Github
 - public_repo
 3. Copy the generated token securely.
 
-Skip to Step 6 if you don't wish to use a Github Codespace
-
-## Step 4: Setup Codespace secrets
+## Step 4: Setup Repository secrets
+### If you are using a Github Codespace
 1. In your GitHub Repo, go to Settings → Secrets and Variables → Codespaces → New repository secret
-2. Create a new secret called GH_AUTH_TOKEN and assign it the token you just generated in step 2.
+2. Create a new secret called GH_AUTH_TOKEN and assign it the token you just generated in step 3.
+
+### Dependabot setup (Optional)
+Dependabot will send PRs (on weekly basis) if any of the dependencies get updated, especially important in case a new patch or DLC drops.
+1. Go to Settings → Secrets and Variables → Dependabot → New repository secret
+2. Create a new secret called DEPENDABOT_GITHUB_USERNAME and assign it to your Github username.
+3. Create another secret called DEPENDABOT_GITHUB_TOKEN and assign it the token you just generated in step 3.
+
+Skip to Step 6 if you don't wish to use a Github Codespace
 
 ## Step 5: Open Your Codespace
 If your codespace is open before making the Codespace Secrets, Rebuild it to get the new secret variable.
