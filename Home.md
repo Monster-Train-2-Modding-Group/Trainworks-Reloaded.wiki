@@ -2,7 +2,9 @@ Welcome to the Trainworks-Reloaded wiki!
 
 # Guide for setting up your first mod
 
-For the easiest setup experience, we highly recommend using GitHub Codespaces, however you may do these steps locally by installing the command utilities and saving secrets as environment variables and edit with Visual Studio or another IDE.
+For the easiest setup experience (especially if you don't have Visual Studio setup or are not a programmer), we recommend using GitHub Codespaces, however you may do these steps locally by installing the command utilities and saving secrets as environment variables and edit with Visual Studio or another IDE.
+
+**Note** A GItHub account (or rather an access token) is required to do these steps, as you gain access to the NuGet repository to downloaded dependencies, and the Visual Studio project in the Mod Template is preconfigured with those dependencies. Without a GitHub account you will have to setup a Visual Studio project manually.
 
 ## Step 1: Create a Public Github Repository
 
@@ -29,6 +31,8 @@ We need to Generate a Personal Access Token in order to provide access to Github
 - public_repo
 3. Copy the generated token securely.
 
+Skip to Step 6 if you don't wish to use a Github Codespace
+
 ## Step 4: Setup Codespace secrets
 1. In your GitHub Repo, go to Settings → Secrets and Variables → Codespaces → New repository secret
 2. Create a new secret called GH_AUTH_TOKEN and assign it the token you just generated in step 2.
@@ -51,7 +55,7 @@ Run the following command to set up your mod template:
     - It will prompt you for a Namespace on Thunderstore. Use the Namespace you created earlier. If you skip this step, you may need to customize the pipelines and thunderstore.toml later.
 - After completing the command, move the generated files out of the subfolder and into the root directory of your repository. (You should be able to select the files in the right and copy them into the root directory).
 
-## Step 8: Rebuild github codespace container
+## Step 8: Rebuild github codespace container (If using Github Codespace)
 Again skip this step if you aren't using a github codespace.
 
 1. Access the VS Code Command Palette with Shift+Command+P (Mac) or Ctrl+Shift+P (Windows/Linux).
@@ -59,7 +63,7 @@ Again skip this step if you aren't using a github codespace.
 3. The codespace will be rebuilt with the changes pulled in from our template repository. This step takes a minute and your codespace will restart.
 
 ## Step 9: Test Build
-If you are running Visual Studio locally, you should be able to build the solution and the files will be in the usual place. You can run the command below in a terminal if you want.
+If you are running Visual Studio locally, open the solution file. Visual Studio may prompt you for a username/password. The username should be your Github account username, and the password should be the Personal Access Token you generated in step 3. Once setup you should be able to build the solution and the files will be in the usual place. You can run the command below for the codespace users in a terminal if you want. 
 
 If you are in a codespace Run the following in the terminal in order to build your mod: 
 
