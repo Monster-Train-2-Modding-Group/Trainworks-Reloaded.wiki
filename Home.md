@@ -38,7 +38,7 @@ We need to Generate a Personal Access Token in order to provide access to Github
 
 ### Dependabot setup (Optional)
 Dependabot will send PRs (on weekly basis) if any of the dependencies get updated, especially important in case a new patch or DLC drops.
-1. Go to Settings → Secrets and Variables → Dependabot → New repository secret
+1. In your GitHub Repo Go to Settings → Secrets and Variables → Dependabot → New repository secret
 2. Create a new secret called DEPENDABOT_GITHUB_USERNAME and assign it to your Github username.
 3. Create another secret called DEPENDABOT_GITHUB_TOKEN and assign it the token you just generated in step 3.
 
