@@ -12,7 +12,7 @@ For the easiest setup experience (especially if you don't have Visual Studio set
 2. Go to your GitHub account and click the + icon in the top right corner.
 3. Select New repository.
 4. Choose a suitable name for your repository (e.g., MyModProject).
-5. Select Public as the visibility setting.
+5. Select **Public** as the visibility setting.
 6. Be sure to Initialize the github repo with a README file if you intend on using a github codespace to develop. 
 
 ## Step 2: Create a Thunderstore Account and Namespace
