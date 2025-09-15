@@ -2,8 +2,9 @@ Spreadsheet: [https://docs.google.com/spreadsheets/d/1PHh5L-3OneUMisIFg6r6GqqdVD
 
 ## Summary
 
-* 41 draftable cards in a clan
-* 2 champion units, with 1 starter card each
+* 42 draftable cards in a clan (Lost Arsenal added 1 rare card)
+* Of these 42 cards the rarities should be: 2 champion rarity, 10 common, 18 uncommon, 12 rare
+* 2 champion units (of champion rarity), with 1 starter card each (of common rarity)
 * 9 banner units (6 uncommon, 3 rare)
   * Banner units must be of uncommon or rare rarity only
   * Clan banner units are also added to a Card pool specific for Clan banners. (Units<clan_name>Banner)
