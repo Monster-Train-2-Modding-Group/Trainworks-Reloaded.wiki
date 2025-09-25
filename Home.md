@@ -60,7 +60,9 @@ Run the following command to set up your mod template:
 
 - During Setup:
     - It will prompt you for a Namespace on Thunderstore. Use the Namespace you created earlier. If you skip this step, you may need to customize the pipelines and thunderstore.toml later.
-- After completing the command, move the generated files out of the subfolder and into the root directory of your repository. (You should be able to select the files in the right and copy them into the root directory).
+- After completing the command, move the generated files out of the subfolder and into the root directory of your repository by running this command:
+`mv ProjectDirectory/* .` (Replacing *ProjectDirectory* with whatever you named your project)
+Alternatively you should be able to select them from within the codespace and move them manually.
 
 ## Step 8: Rebuild github codespace container (If using Github Codespace)
 Again skip this step if you aren't using a github codespace.
