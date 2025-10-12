@@ -1,5 +1,4 @@
 # Fan Translating the Game
-WIP to test translations you will need Trainworks 0.4.8 (not released at this time).
 
 Note that not all languages can be imported into the game so mileage may vary, it may be beneficial to pick a key and put your languages entire alphabet into it to see what characters don't display correctly. if there are some unsupported characters then a font with the characters will have to be added.
 
