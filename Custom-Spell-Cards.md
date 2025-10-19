@@ -3,6 +3,7 @@ In this tutorial, we'll create several increasingly complex spell cards. For now
 ## Not Horn Break (Basic Damaging Card)
 
 ### Overview
+
 The first card we’ll make is the simplest kind of spell card — one that deals damage to an enemy unit.
 
 It will also use a keyword, which from this point on we’ll refer to as a CardTrait.
@@ -10,7 +11,6 @@ It will also use a keyword, which from this point on we’ll refer to as a CardTra
 To illustrate, we’ll make a card similar to the Hellhorned clan’s Horn Break. It's a card that deals 5 damage and has the Piercing trait.
 
 The card will use fully custom (non-animated) art.
-
 
 ### Full JSON Definition
 
@@ -102,6 +102,7 @@ In the `traits` section we define a list of CardTraits that the card uses.
   }
 ]
 ```
+
 - **`id`** — The internal ID for this card trait. No @ prefix is needed since we’re defining it here.
 - **`name`** — This required property specifies the class name that defines how this CardTrait behaves. In this case, the Piercing keyword is handled by the class `CardTraitIgnoreArmor`.
 
@@ -125,7 +126,6 @@ In the `effects` section we define a list of CardEffects that the card uses.
 - **`target_mode`** — This specifies what the card effect targets. Here we specify `drop_target_character` which means the character that was selected when the card was played.
 - **`target_team`** — This property filters the list of possible targets from `target_mode`. Here we want to be able to target **both** Heroes (enemy units) and Monsters (friendly units) so we use the value "both".
 - **`param_int`** — The integer parameter used by the CardEffect. Its meaning depends on the effect type. Since we’re using CardEffectDamage, this value sets the base amount of damage dealt. In the card’s description, you can reference this with `[effectX.power]`, where X is the index of the effect in the card’s list.
-
 
 ### Card Art and Sprites
 
@@ -168,13 +168,19 @@ Make sure that the BepinEx logs don't produce any warning or error text, If you 
 
 ## Give Everyone Armor (Card giving a status effect)
 
-Overview: This is the spell card that applies a status effect. Also more on TargetModes.
+### Overview
 
-Our next card will be named "Give Everyone Armor." This spell has the wholly unique effect of giving everyone on the current floor 2 Armor. It serves as an introduction to creating cards that apply status effects.
+Next, we’ll create a **spell card that applies a status effect** and learn more about different `target_mode` values.
 
-Download the fully custom card art if you haven't already from [here.](https://i.postimg.cc/7Z2Pnf8z/giveeveryonearmor.png)
+This spell will be called **“Give Everyone Armor.”**  
+It has a unique effect — it grants **Armor 2** to *every unit* on the current floor, both friendly and enemy.
 
-```
+### Full Json Definition
+
+Here’s the full JSON definition for the card.  
+We’ll go over the new parts afterward.
+
+```json
 "cards": [
   {
     "id": "GiveEveryoneArmor",
@@ -183,21 +189,15 @@ Download the fully custom card art if you haven't already from [here.](https://i
       "english": "Give Everyone Armor",
     },
     "descriptions": {
-      "english": "Give everyone <nobr>[armor] [effect0.status0.power]</nobr>"
+      "english": "Apply [armor] [effect0.status0.power] to all units."
     },
     "rarity": "uncommon",
     "targets_room": true,
     "targetless": true,
     "class": "ClassBanished",
-    "card_art": "@GiveEveryoneArmor",
-    "pools": [
-      "MegaPool"
-    ],
-    "effects": [
-      {
-        "id": "@GiveAllUnitsArmor"
-      }
-    ]
+    "card_art": "@GiveEveryoneArmorCardArt",
+    "pools": ["MegaPool"],
+    "effects": ["@GiveAllUnitsArmor"]
   }
 ],
 "effects": [
@@ -216,37 +216,99 @@ Download the fully custom card art if you haven't already from [here.](https://i
 ],
 "game_objects": [
   {
-    "id": "GiveEveryoneArmor",
+    "id": "GiveEveryoneArmorCardArt",
     "type": "card_art",
-    "extensions":
-    {
-      "card_art": 
-      {
-        "sprite": "@GiveEveryoneArmor"
+    "extensions": {
+      "card_art": {
+        "sprite": "@GiveEveryoneArmorSprite"
       }
     }
   }
 ],
 "sprites": [
   {
-    "id": "GiveEveryoneArmor",
+    "id": "GiveEveryoneArmorSprite",
     "path": "textures/GiveEveryoneArmor.png"
   }
 ]
 ```
 
-You'll note that not much is different from Not Horn Break. Let's discuss the following things that are different:
+### Breaking Down the Fields
 
-- `descriptions`: [armor] is a special replacement text that will sub it out with the localized text for armor. To reference the amount of stacks of a status effect from the Card's effects we reference the first effect's (effect0), first status (status0), count (power) hence effect0.status0.power. Again its important not to hardcode the value as things such as Doublestack, Dualism (for characters), will modify the actual amount applied.
-- `targetless`: This card does not target anything specific, so it is targetless.
+You’ll notice that this card looks very similar to **Not Horn Break**.  
+Let’s focus only on the important differences.
 
-Effects list
+- **`descriptions`** — `[armor]` is a special placeholder that is automatically replaced with the localization for **Armor**.  
+  `[effect0.status0.power]` references the number of stacks of the first status effect in the first effect (`effect0 ? status0 ? power`).
+  ?? ***Never hardcode numbers in your descriptions!***
+  Status stacks can be modified dynamically by effects such as **Doublestack** or **Dualism**, and hardcoding values will make your text inaccurate.
 
-- `name`: This is no different from when we put `CardEffectDamage`, but I'm calling attention to it regardless because I'd like to point out the obvious in how general this effect type is. All status effects use this same type, `CardEffectAddStatusEffect`. Again these are classes you can look up in your C# decompiler to see how they work.
-- `target_mode`: It targets the entire room so we use the value "room" to see the full list of possible values see the TargetMode enum in the C# decompiler.
-- `param_status_effects`: Like param_int from Not Horn Break, except for status effects. For `CardEffectAddStatusEffect`, it applies a single status effect so we use `param_status_effects` to specify that. Remember to give it only 1 status effect, otherwise it will apply one status effect from the list at random. This CardEffect also accepts param_int, but its use here is much different than Not Horn Break. If param_int is specified then it acts as a probability to apply the status effect. If we don't specify param_int then it will 100% apply the status effect. Different CardEffects will use these parameters differently.
 
-Add it to your starter deck to make sure it works, then move on to the next card of this tutorial!
+
+**Targeting**
+The way this card targets units is different.
+
+- **`targetless: true`** — This card does **not** target a specific character. Instead, it applies its effect to every valid target in the room automatically.
+- **`target_mode: "room"`** — Because we want the effect to apply to all units on the floor, we use `"room"` as the target mode. This tells the game to find all characters in that room.
+- **`target_team: "both"`** — Ensures the effect applies to both friendly and enemy units.
+  
+
+### Effects
+
+The full effect definition for reference:
+
+```json
+"effects": [
+  {
+    "id": "GiveAllUnitsArmor",
+    "name": "CardEffectAddStatusEffect",
+    "target_mode": "room",
+    "target_team": "both",
+    "param_status_effects": [
+      {
+        "status": "armor",
+        "count": 2
+      }
+    ]
+  }
+]
+```
+
+#### Field Details
+
+- **`name`** — This determines the effect type. In this case, we use `CardEffectAddStatusEffect`, a very general-purpose effect used by almost all cards that apply status effects.  
+  *(If you’re curious, you can look up these classes in a C# decompiler to see how they work internally.)*
+- **`param_status_effects`** — This works like `param_int` but for **status effects**. It defines what effect to apply and how many stacks to give.
+  
+  ```json
+  "param_status_effects": [
+    {
+      "status": "armor",
+      "count": 2
+    } 
+  ]
+  ```
+  - `status` — The internal ID of the status effect to apply.
+  
+  - `count` — How many stacks of that status effect to give.
+  
+  ?? Only include **one** status effect in this list. If you provide multiple, `CardEffectAddStatusEffect` will pick one at random when the effect plays.
+
+- **`param_int`** *(optional)* — For this CardEffect, `param_int` is interpreted as a **chance (0–100)** to apply the status effect.  
+  If omitted, the chance defaults to 100%.  
+  *(This is different from how `param_int` works in `CardEffectDamage`, so always check what each effect class uses it for.)*
+
+### Testing Your Card
+
+Add **Give Everyone Armor** to your starter deck, then start a run to verify that:
+
+- It appears with the right name and cost.
+
+- Its description shows **“Apply Armor 2 to all units.”**
+
+- When played, all characters in the selected room gain 2 Armor.
+
+If everything works, congratulations — you’ve just created your first **status effect card**!
 
 ## Not Razorsharp Edge (Card that applies upgrades)
 
