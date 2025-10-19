@@ -84,8 +84,6 @@ Let’s understand what each field in the cards section means:
 - **`class`** — The clan this card belongs to (e.g., `ClassBanished`, `ClassPyreborne`, or your custom clan).
 - **`traits`, `effects`, `pools`, `card_art`** — References to other objects you define below. Always prefix references to objects in your own JSON with `@`.
 
-
-
 Specific interesting fields set on NotHornBreak.
 
 - `"class": "ClassBanished"` — Here we specify ClassBanished as it is the internal name of the Banished clan. Since this is something defined in the base game you should not prefix it with an @.
@@ -246,7 +244,6 @@ Let’s focus only on the important differences.
 > [!IMPORTANT] 
 > Never hardcode numbers in your descriptions! Status stacks can be modified dynamically by effects such as **Doublestack** or **Dualism**, and hardcoding values will make your text inaccurate.
 
-
 #### **Targeting**
 
  The way this card targets units is different.
@@ -254,7 +251,6 @@ Let’s focus only on the important differences.
 - **`targetless: true`** — This card does **not** target a specific character. Instead, it applies its effect to every valid target in the room automatically.
 - **`target_mode: "room"`** — Because we want the effect to apply to all units on the floor, we use `"room"` as the target mode. This tells the game to find all characters in that room.
 - **`target_team: "both"`** — Ensures the effect applies to both friendly and enemy units.
-  
 
 ### Effects
 
@@ -280,7 +276,10 @@ The full effect definition for reference:
 #### Field Details
 
 - **`name`** — This determines the effect type. In this case, we use `CardEffectAddStatusEffect`, a very general-purpose effect used by almost all cards that apply status effects.  
-  *(If you’re curious, you can look up these classes in a C# decompiler to see how they work internally.)*
+  
+  > [!TIP]
+  > If you’re curious, you can look up these classes in a C# decompiler to see how they work internally.
+
 - **`param_status_effects`** — This works like `param_int` but for **status effects**. It defines what effect to apply and how many stacks to give.
   
   ```json
@@ -291,15 +290,19 @@ The full effect definition for reference:
     } 
   ]
   ```
+  
   - `status` — The internal ID of the status effect to apply.
   
   - `count` — How many stacks of that status effect to give.
   
-  ?? Only include **one** status effect in this list. If you provide multiple, `CardEffectAddStatusEffect` will pick one at random when the effect plays.
+  > [!WARNING]
+  > Only include **one** status effect in this list. If you provide multiple, `CardEffectAddStatusEffect` will pick one at random when the effect plays.
 
 - **`param_int`** *(optional)* — For this CardEffect, `param_int` is interpreted as a **chance (0–100)** to apply the status effect.  
   If omitted, the chance defaults to 100%.  
-  *(This is different from how `param_int` works in `CardEffectDamage`, so always check what each effect class uses it for.)*
+  
+  > [!NOTE]
+  > This is different from how `param_int` works in `CardEffectDamage`, so always check what each effect class uses it for. You can look up the class in a C# Decompiler and look for the `CreateEditorInspectorDescriptions` function which should explain the fields the effect uses and what they do.
 
 ### Testing Your Card
 
