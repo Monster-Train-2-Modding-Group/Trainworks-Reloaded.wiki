@@ -104,8 +104,8 @@ In the `traits` section we define a list of CardTraits that the card uses.
   }
 ]
 ```
-`id` — The internal ID for this card trait. No @ prefix is needed since we’re defining it here.
-`name` — This required property specifies the class name that defines how this CardTrait behaves. In this case, the Piercing keyword is handled by the class `CardTraitIgnoreArmor`.
+- **`id`** — The internal ID for this card trait. No @ prefix is needed since we’re defining it here.
+- **`name`** — This required property specifies the class name that defines how this CardTrait behaves. In this case, the Piercing keyword is handled by the class `CardTraitIgnoreArmor`.
 
 ### Effects
 
@@ -123,10 +123,10 @@ In the `effects` section we define a list of CardEffects that the card uses.
 ]
 ```
 
-`name` — Just like in the traits section, this required property defines which CardEffect class to use — the code that runs when the effect is applied. Here we use `CardEffectDamage` which is the CardEffect that deals damage to the units targeted.
-`target_mode` — This specifies what the card effect targets. Here we specify `drop_target_character` which means the character that was selected when the card was played.
-`target_team` — This property filters the list of possible targets from `target_mode`. Here we want to be able to target **both** Heroes (enemy units) and Monsters (friendly units) so we use the value "both".
-`param_int` — The integer parameter used by the CardEffect. Its meaning depends on the effect type. Since we’re using CardEffectDamage, this value sets the base amount of damage dealt. In the card’s description, you can reference this with [effectX.power], where X is the index of the effect in the card’s list.
+- **`name`** — Just like in the traits section, this required property defines which CardEffect class to use — the code that runs when the effect is applied. Here we use `CardEffectDamage` which is the CardEffect that deals damage to the units targeted.
+- **`target_mode`** — This specifies what the card effect targets. Here we specify `drop_target_character` which means the character that was selected when the card was played.
+- **`target_team`** — This property filters the list of possible targets from `target_mode`. Here we want to be able to target **both** Heroes (enemy units) and Monsters (friendly units) so we use the value "both".
+- **`param_int`** — The integer parameter used by the CardEffect. Its meaning depends on the effect type. Since we’re using CardEffectDamage, this value sets the base amount of damage dealt. In the card’s description, you can reference this with [effectX.power], where X is the index of the effect in the card’s list.
 
 
 ### Card Art and Sprites
