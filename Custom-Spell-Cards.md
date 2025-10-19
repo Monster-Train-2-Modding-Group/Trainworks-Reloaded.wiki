@@ -84,6 +84,8 @@ Let’s understand what each field in the cards section means:
 - **`class`** — The clan this card belongs to (e.g., `ClassBanished`, `ClassPyreborne`, or your custom clan).
 - **`traits`, `effects`, `pools`, `card_art`** — References to other objects you define below. Always prefix references to objects in your own JSON with `@`.
 
+
+
 Specific interesting fields set on NotHornBreak.
 
 - `"class": "ClassBanished"` — Here we specify ClassBanished as it is the internal name of the Banished clan. Since this is something defined in the base game you should not prefix it with an @.
@@ -241,14 +243,17 @@ Let’s focus only on the important differences.
 - **`descriptions`** — `[armor]` is a special placeholder that is automatically replaced with the localization for **Armor**.  
   `[effect0.status0.power]` references the number of stacks of the first status effect in the first effect.
   
-                         <mark>***Never hardcode numbers in your descriptions!***</mark>
   
-  Status stacks can be modified dynamically by effects such as **Doublestack** or **Dualism**, and hardcoding values will make your text inaccurate.
+  > [!IMPORTANT] 
+  > Never hardcode numbers in your descriptions!
+  > 
+  > Status stacks can be modified dynamically by effects such as **Doublestack** or **Dualism**, and hardcoding values will make your text inaccurate.
 
 
 
-**Targeting**
-The way this card targets units is different.
+#### **Targeting**
+
+ The way this card targets units is different.
 
 - **`targetless: true`** — This card does **not** target a specific character. Instead, it applies its effect to every valid target in the room automatically.
 - **`target_mode: "room"`** — Because we want the effect to apply to all units on the floor, we use `"room"` as the target mode. This tells the game to find all characters in that room.
