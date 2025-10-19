@@ -316,6 +316,8 @@ Add **Give Everyone Armor** to your starter deck, then start a run to verify tha
 
 If everything works, congratulations — you’ve just created your first **status effect card**!
 
+---
+
 ## Not Razorsharp Edge (Card that applies upgrades)
 
 Overview: This is a card that applies a CardUpgrade to a unit. Basics of CardUpgrades.
