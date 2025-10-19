@@ -31,7 +31,7 @@ Here’s the complete JSON for Not Horn Break. Don’t worry if it looks long — we’l
     "targets_room": true,
     "targetless": false,
     "class": "ClassBanished",
-    "card_art": "@NotHornBreak",
+    "card_art": "@NotHornBreakCardArt",
     "pools": ["MegaPool"],
     "traits": ["@PiercingTrait"],
     "effects": ["@Deal5Damage"]
@@ -54,18 +54,18 @@ Here’s the complete JSON for Not Horn Break. Don’t worry if it looks long — we’l
 ],
 "game_objects": [
   {
-    "id": "NotHornBreak",
+    "id": "NotHornBreakCardArt",
     "type": "card_art",
     "extensions": {
       "card_art": {
-        "sprite": "@NotHornBreak"
+        "sprite": "@NotHornBreakSprite"
       }
     }
   }
 ],
 "sprites": [
   {
-    "id": "NotHornBreak",
+    "id": "NotHornBreakSprite",
     "path": "textures/NotHornBreak.png"
   }
 ]
@@ -135,18 +135,18 @@ This setup will look almost identical for every card you make — just swap out th
 ```json
 "game_objects": [
   {
-    "id": "NotHornBreak",
+    "id": "NotHornBreakCardArt",
     "type": "card_art",
     "extensions": {
       "card_art": {
-        "sprite": "@NotHornBreak"
+        "sprite": "@NotHornBreakSprite"
       }
     }
   }
 ],
 "sprites": [
   {
-    "id": "NotHornBreak",
+    "id": "NotHornBreakSprite",
     "path": "textures/NotHornBreak.png"
   }
 ]
