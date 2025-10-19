@@ -23,19 +23,9 @@ That's not the only thing I've prepared for us, though! Going through this line-
     "targetless": false,
     "class": "ClassBanished",
     "card_art": "@NotHornBreak",
-    "pools": [
-      "MegaPool"
-    ],
-    "traits": [
-      {
-        "id": "@Piercing"
-      }
-    ],
-    "effects": [
-      {
-        "id": "@Deal5Damage"
-      }
-    ]
+    "pools": ["MegaPool"],
+    "traits": ["@Piercing"],
+    "effects": ["@Deal5Damage"]
   }
 ],
 "traits": [
