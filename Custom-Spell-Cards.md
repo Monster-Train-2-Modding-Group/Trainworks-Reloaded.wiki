@@ -242,7 +242,7 @@ Let’s focus only on the important differences.
   `[effect0.status0.power]` references the number of stacks of the first status effect in the first effect.
 
 > [!IMPORTANT] 
-> Never hardcode numbers in your descriptions! Status stacks can be modified dynamically by effects such as **Doublestack** or **Dualism**, and hardcoding values will make your text inaccurate.
+> Never hardcode numbers in your descriptions! In this case Status stacks can be modified dynamically by upgrades such as **Doublestack** or **Dualism**, and hardcoding values will make your text inaccurate when these are applied to the card.
 
 #### **Targeting**
 
@@ -277,8 +277,8 @@ The full effect definition for reference:
 
 - **`name`** — This determines the effect type. In this case, we use `CardEffectAddStatusEffect`, a very general-purpose effect used by almost all cards that apply status effects.  
   
-  > [!TIP]
-  > If you’re curious, you can look up these classes in a C# decompiler to see how they work internally.
+> [!TIP]
+> If you’re curious, you can look up these classes in a C# decompiler to see how they work internally.
 
 - **`param_status_effects`** — This works like `param_int` but for **status effects**. It defines what effect to apply and how many stacks to give.
   
@@ -295,14 +295,14 @@ The full effect definition for reference:
   
   - `count` — How many stacks of that status effect to give.
   
-  > [!WARNING]
-  > Only include **one** status effect in this list. If you provide multiple, `CardEffectAddStatusEffect` will pick one at random when the effect plays.
+> [!WARNING]
+> Only include **one** status effect in this list. If you provide multiple, `CardEffectAddStatusEffect` will pick one at random when the effect plays.
 
 - **`param_int`** *(optional)* — For this CardEffect, `param_int` is interpreted as a **chance (0–100)** to apply the status effect.  
   If omitted, the chance defaults to 100%.  
   
-  > [!NOTE]
-  > This is different from how `param_int` works in `CardEffectDamage`, so always check what each effect class uses it for. You can look up the class in a C# Decompiler and look for the `CreateEditorInspectorDescriptions` function which should explain the fields the effect uses and what they do.
+> [!NOTE]
+> This is different from how `param_int` works in `CardEffectDamage`, so always check what each effect class uses it for. You can look up the class in a C# Decompiler and look for the `CreateEditorInspectorDescriptions` function which should explain the fields the effect uses and what they do.
 
 ### Testing Your Card
 
