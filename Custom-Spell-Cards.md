@@ -56,10 +56,8 @@ Here’s the complete JSON for Not Horn Break. Don’t worry if it looks long — we’l
   {
     "id": "NotHornBreak",
     "type": "card_art",
-    "extensions":
-    {
-      "card_art": 
-      {
+    "extensions": {
+      "card_art": {
         "sprite": "@NotHornBreak"
       }
     }
@@ -139,10 +137,8 @@ This setup will look almost identical for every card you make — just swap out th
   {
     "id": "NotHornBreak",
     "type": "card_art",
-    "extensions":
-    {
-      "card_art": 
-      {
+    "extensions": {
+      "card_art": {
         "sprite": "@NotHornBreak"
       }
     }
