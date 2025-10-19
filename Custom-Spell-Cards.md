@@ -239,8 +239,9 @@ You’ll notice that this card looks very similar to **Not Horn Break**.
 Let’s focus only on the important differences.
 
 - **`descriptions`** — `[armor]` is a special placeholder that is automatically replaced with the localization for **Armor**.  
-  `[effect0.status0.power]` references the number of stacks of the first status effect in the first effect (`effect0 ? status0 ? power`).
-  ?? ***Never hardcode numbers in your descriptions!***
+  `[effect0.status0.power]` references the number of stacks of the first status effect in the first effect.
+  
+  ***Never hardcode numbers in your descriptions!***
   Status stacks can be modified dynamically by effects such as **Doublestack** or **Dualism**, and hardcoding values will make your text inaccurate.
 
 
