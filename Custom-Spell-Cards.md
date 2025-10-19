@@ -276,9 +276,6 @@ The full effect definition for reference:
 #### Field Details
 
 - **`name`** — This determines the effect type. In this case, we use `CardEffectAddStatusEffect`, a very general-purpose effect used by almost all cards that apply status effects.  
-  
-> [!TIP]
-> If you’re curious, you can look up these classes in a C# decompiler to see how they work internally.
 
 - **`param_status_effects`** — This works like `param_int` but for **status effects**. It defines what effect to apply and how many stacks to give.
   
@@ -300,9 +297,7 @@ The full effect definition for reference:
 
 - **`param_int`** *(optional)* — For this CardEffect, `param_int` is interpreted as a **chance (0–100)** to apply the status effect.  
   If omitted, the chance defaults to 100%.  
-  
-> [!NOTE]
-> This is different from how `param_int` works in `CardEffectDamage`, so always check what each effect class uses it for. You can look up the class in a C# Decompiler and look for the `CreateEditorInspectorDescriptions` function which should explain the fields the effect uses and what they do.
+
 
 ### Testing Your Card
 
