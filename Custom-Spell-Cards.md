@@ -4,17 +4,17 @@ In this tutorial, we'll create several increasingly complex spell cards. For now
 
 ### Overview
 
-The first card weíll make is the simplest kind of spell card ó one that deals damage to an enemy unit.
+The first card we‚Äôll make is the simplest kind of spell card ‚Äî one that deals damage to an enemy unit.
 
-It will also use a keyword, which from this point on weíll refer to as a CardTrait.
+It will also use a keyword, which from this point on we‚Äôll refer to as a CardTrait.
 
-To illustrate, weíll make a card similar to the Hellhorned clanís Horn Break. It's a card that deals 5 damage and has the Piercing trait.
+To illustrate, we‚Äôll make a card similar to the Hellhorned clan‚Äôs Horn Break. It's a card that deals 5 damage and has the Piercing trait.
 
 The card will use fully custom (non-animated) art.
 
 ### Full JSON Definition
 
-Hereís the complete JSON for Not Horn Break. Donít worry if it looks long ó weíll go through it step by step afterward.
+Here‚Äôs the complete JSON for Not Horn Break. Don‚Äôt worry if it looks long ‚Äî we‚Äôll go through it step by step afterward.
 
 ```json
 "cards": [
@@ -73,24 +73,24 @@ Hereís the complete JSON for Not Horn Break. Donít worry if it looks long ó weíl
 
 ### Breaking Down the Card Fields
 
-Letís understand what each field in the cards section means:
+Let‚Äôs understand what each field in the cards section means:
 
-- **`id`** ó The internal ID for the card. Everything you define (Cards, Traits, Effects, etc.) must have a unique ID.
-- **`names`** ó Localized card names. The game supports 10 languages: english, french, german, russian, portuguese, chinese, spanish, chinese_traditional, korean, and japanese.
-- **`descriptions`** ó The visible card text. Use placeholders like `[effect0.power]` instead of hardcoding numbers ó this keeps upgrades and scaling working properly.
-- **`cost`** ó Ember cost to play the card.
-- **`rarity`** ó Can be `common`, `uncommon`, `rare`, or `champion`.
-- **`targets_room` / `targetless`** ó Define how the player targets with this card. These donít specify *what* is targeted, only *how* targeting behaves.
-- **`class`** ó The clan this card belongs to (e.g., `ClassBanished`, `ClassPyreborne`, or your custom clan).
-- **`traits`, `effects`, `pools`, `card_art`** ó References to other objects you define below. Always prefix references to objects in your own JSON with `@`.
+- **`id`** ‚Äî The internal ID for the card. Everything you define (Cards, Traits, Effects, etc.) must have a unique ID.
+- **`names`** ‚Äî Localized card names. The game supports 10 languages: english, french, german, russian, portuguese, chinese, spanish, chinese_traditional, korean, and japanese.
+- **`descriptions`** ‚Äî The visible card text. Use placeholders like `[effect0.power]` instead of hardcoding numbers ‚Äî this keeps upgrades and scaling working properly.
+- **`cost`** ‚Äî Ember cost to play the card.
+- **`rarity`** ‚Äî Can be `common`, `uncommon`, `rare`, or `champion`.
+- **`targets_room` / `targetless`** ‚Äî Define how the player targets with this card. These don‚Äôt specify *what* is targeted, only *how* targeting behaves.
+- **`class`** ‚Äî The clan this card belongs to (e.g., `ClassBanished`, `ClassPyreborne`, or your custom clan).
+- **`traits`, `effects`, `pools`, `card_art`** ‚Äî References to other objects you define below. Always prefix references to objects in your own JSON with `@`.
 
 
 
 Specific interesting fields set on NotHornBreak.
 
-- `"class": "ClassBanished"` ó Here we specify ClassBanished as it is the internal name of the Banished clan. Since this is something defined in the base game you should not prefix it with an @.
-- `"pools": ["MegaPool"]` ó This adds the card to the MegaPool, which is the card pool used for all regular draftable (nonñbanner unit) cards. Again this is a CardPool defined in the base game so do not prefix it with an @.
-- `"targetless": false` ó Setting this to false gives the arrow indicator when you play the card.
+- `"class": "ClassBanished"` ‚Äî Here we specify ClassBanished as it is the internal name of the Banished clan. Since this is something defined in the base game you should not prefix it with an @.
+- `"pools": ["MegaPool"]` ‚Äî This adds the card to the MegaPool, which is the card pool used for all regular draftable (non‚Äìbanner unit) cards. Again this is a CardPool defined in the base game so do not prefix it with an @.
+- `"targetless": false` ‚Äî Setting this to false gives the arrow indicator when you play the card.
 
 ### Traits
 
@@ -105,8 +105,8 @@ In the `traits` section we define a list of CardTraits that the card uses.
 ]
 ```
 
-- **`id`** ó The internal ID for this card trait. No @ prefix is needed since weíre defining it here.
-- **`name`** ó This required property specifies the class name that defines how this CardTrait behaves. In this case, the Piercing keyword is handled by the class `CardTraitIgnoreArmor`.
+- **`id`** ‚Äî The internal ID for this card trait. No @ prefix is needed since we‚Äôre defining it here.
+- **`name`** ‚Äî This required property specifies the class name that defines how this CardTrait behaves. In this case, the Piercing keyword is handled by the class `CardTraitIgnoreArmor`.
 
 ### Effects
 
@@ -124,15 +124,15 @@ In the `effects` section we define a list of CardEffects that the card uses.
 ]
 ```
 
-- **`name`** ó Just like in the traits section, this required property defines which CardEffect class to use ó the code that runs when the effect is applied. Here we use `CardEffectDamage` which is the CardEffect that deals damage to the units targeted.
-- **`target_mode`** ó This specifies what the card effect targets. Here we specify `drop_target_character` which means the character that was selected when the card was played.
-- **`target_team`** ó This property filters the list of possible targets from `target_mode`. Here we want to be able to target **both** Heroes (enemy units) and Monsters (friendly units) so we use the value "both".
-- **`param_int`** ó The integer parameter used by the CardEffect. Its meaning depends on the effect type. Since weíre using CardEffectDamage, this value sets the base amount of damage dealt. In the cardís description, you can reference this with `[effectX.power]`, where X is the index of the effect in the cardís list.
+- **`name`** ‚Äî Just like in the traits section, this required property defines which CardEffect class to use ‚Äî the code that runs when the effect is applied. Here we use `CardEffectDamage` which is the CardEffect that deals damage to the units targeted.
+- **`target_mode`** ‚Äî This specifies what the card effect targets. Here we specify `drop_target_character` which means the character that was selected when the card was played.
+- **`target_team`** ‚Äî This property filters the list of possible targets from `target_mode`. Here we want to be able to target **both** Heroes (enemy units) and Monsters (friendly units) so we use the value "both".
+- **`param_int`** ‚Äî The integer parameter used by the CardEffect. Its meaning depends on the effect type. Since we‚Äôre using CardEffectDamage, this value sets the base amount of damage dealt. In the card‚Äôs description, you can reference this with `[effectX.power]`, where X is the index of the effect in the card‚Äôs list.
 
 ### Card Art and Sprites
 
 Lastly we specify the `card_art` which refers to a CardArt GameObject the framework builds for us. We give it a sprite to use for the artwork. This is done through the `game_object` and `sprites` list in JSON. 
-This setup will look almost identical for every card you make ó just swap out the sprite path for your own art.
+This setup will look almost identical for every card you make ‚Äî just swap out the sprite path for your own art.
 
 ```json
 "game_objects": [
@@ -158,7 +158,7 @@ This setup will look almost identical for every card you make ó just swap out th
 
 Once your JSON is saved, rebuild your project and copy to the `Bepinex/plugins` folder.  
 
-If your card doesnít appear, double-check:
+If your card doesn‚Äôt appear, double-check:
 
 - All `@` references match defined IDs
 - There are no trailing commas in your JSON
@@ -172,15 +172,15 @@ Make sure that the BepinEx logs don't produce any warning or error text, If you 
 
 ### Overview
 
-Next, weíll create a **spell card that applies a status effect** and learn more about different `target_mode` values.
+Next, we‚Äôll create a **spell card that applies a status effect** and learn more about different `target_mode` values.
 
-This spell will be called **ìGive Everyone Armor.î**  
-It has a unique effect ó it grants **Armor 2** to *every unit* on the current floor, both friendly and enemy.
+This spell will be called **‚ÄúGive Everyone Armor.‚Äù**  
+It has a unique effect ‚Äî it grants **Armor 2** to *every unit* on the current floor, both friendly and enemy.
 
 ### Full Json Definition
 
-Hereís the full JSON definition for the card.  
-Weíll go over the new parts afterward.
+Here‚Äôs the full JSON definition for the card.  
+We‚Äôll go over the new parts afterward.
 
 ```json
 "cards": [
@@ -237,30 +237,23 @@ Weíll go over the new parts afterward.
 
 ### Breaking Down the Fields
 
-Youíll notice that this card looks very similar to **Not Horn Break**.  
-Letís focus only on the important differences.
+You‚Äôll notice that this card looks very similar to **Not Horn Break**.  
+Let‚Äôs focus only on the important differences.
 
-- **`descriptions`** ó `[armor]` is a special placeholder that is automatically replaced with the localization for **Armor**.  
+- **`descriptions`** ‚Äî `[armor]` is a special placeholder that is automatically replaced with the localization for **Armor**.  
   `[effect0.status0.power]` references the number of stacks of the first status effect in the first effect.
 
-
-
 > [!IMPORTANT] 
-> Never hardcode numbers in your descriptions!
-
-
-
-Status stacks can be modified dynamically by effects such as **Doublestack** or **Dualism**, and hardcoding values will make your text inaccurate.
-
+> Never hardcode numbers in your descriptions! Status stacks can be modified dynamically by effects such as **Doublestack** or **Dualism**, and hardcoding values will make your text inaccurate.
 
 
 #### **Targeting**
 
  The way this card targets units is different.
 
-- **`targetless: true`** ó This card does **not** target a specific character. Instead, it applies its effect to every valid target in the room automatically.
-- **`target_mode: "room"`** ó Because we want the effect to apply to all units on the floor, we use `"room"` as the target mode. This tells the game to find all characters in that room.
-- **`target_team: "both"`** ó Ensures the effect applies to both friendly and enemy units.
+- **`targetless: true`** ‚Äî This card does **not** target a specific character. Instead, it applies its effect to every valid target in the room automatically.
+- **`target_mode: "room"`** ‚Äî Because we want the effect to apply to all units on the floor, we use `"room"` as the target mode. This tells the game to find all characters in that room.
+- **`target_team: "both"`** ‚Äî Ensures the effect applies to both friendly and enemy units.
   
 
 ### Effects
@@ -286,9 +279,9 @@ The full effect definition for reference:
 
 #### Field Details
 
-- **`name`** ó This determines the effect type. In this case, we use `CardEffectAddStatusEffect`, a very general-purpose effect used by almost all cards that apply status effects.  
-  *(If youíre curious, you can look up these classes in a C# decompiler to see how they work internally.)*
-- **`param_status_effects`** ó This works like `param_int` but for **status effects**. It defines what effect to apply and how many stacks to give.
+- **`name`** ‚Äî This determines the effect type. In this case, we use `CardEffectAddStatusEffect`, a very general-purpose effect used by almost all cards that apply status effects.  
+  *(If you‚Äôre curious, you can look up these classes in a C# decompiler to see how they work internally.)*
+- **`param_status_effects`** ‚Äî This works like `param_int` but for **status effects**. It defines what effect to apply and how many stacks to give.
   
   ```json
   "param_status_effects": [
@@ -298,13 +291,13 @@ The full effect definition for reference:
     } 
   ]
   ```
-  - `status` ó The internal ID of the status effect to apply.
+  - `status` ‚Äî The internal ID of the status effect to apply.
   
-  - `count` ó How many stacks of that status effect to give.
+  - `count` ‚Äî How many stacks of that status effect to give.
   
   ?? Only include **one** status effect in this list. If you provide multiple, `CardEffectAddStatusEffect` will pick one at random when the effect plays.
 
-- **`param_int`** *(optional)* ó For this CardEffect, `param_int` is interpreted as a **chance (0ñ100)** to apply the status effect.  
+- **`param_int`** *(optional)* ‚Äî For this CardEffect, `param_int` is interpreted as a **chance (0‚Äì100)** to apply the status effect.  
   If omitted, the chance defaults to 100%.  
   *(This is different from how `param_int` works in `CardEffectDamage`, so always check what each effect class uses it for.)*
 
@@ -314,11 +307,11 @@ Add **Give Everyone Armor** to your starter deck, then start a run to verify tha
 
 - It appears with the right name and cost.
 
-- Its description shows **ìApply Armor 2 to all units.î**
+- Its description shows **‚ÄúApply Armor 2 to all units.‚Äù**
 
 - When played, all characters in the selected room gain 2 Armor.
 
-If everything works, congratulations ó youíve just created your first **status effect card**!
+If everything works, congratulations ‚Äî you‚Äôve just created your first **status effect card**!
 
 ## Not Razorsharp Edge (Card that applies upgrades)
 
