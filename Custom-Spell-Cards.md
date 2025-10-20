@@ -291,13 +291,12 @@ The full effect definition for reference:
   - `status` — The internal ID of the status effect to apply.
   
   - `count` — How many stacks of that status effect to give.
-  
+
 > [!WARNING]
 > Only include **one** status effect in this list. If you provide multiple, `CardEffectAddStatusEffect` will pick one at random when the effect plays.
 
 - **`param_int`** *(optional)* — For this CardEffect, `param_int` is interpreted as a **chance (0–100)** to apply the status effect.  
   If omitted, the chance defaults to 100%.  
-
 
 ### Testing Your Card
 
@@ -315,11 +314,19 @@ If everything works, congratulations — you’ve just created your first **stat
 
 ## Not Razorsharp Edge (Card that applies upgrades)
 
-Overview: This is a card that applies a CardUpgrade to a unit. Basics of CardUpgrades.
+### Overview:
 
-Next we will touch upon another thing cards can do, apply upgrades to characters. Here we will be recreating another classic Razorsharp Edge. This card as you may know gives a unit an upgrade +10 attack damage but -2 health.
+Next, we’ll create a card that **applies a CardUpgrade to a unit**, introducing the basics of the game’s upgrade system.
 
-```
+We’ll recreate a classic Awoken card — **Razorsharp Edge**. If you’re unfamiliar, it gives a unit **+10 attack** and **–2 max HP**.
+
+Our version, **Not Razorsharp Edge**, does exactly that.
+
+
+
+### Full Json Definition
+
+```json
 "cards": [
   {
     "id": "NotRazorsharpEdge",
@@ -328,31 +335,25 @@ Next we will touch upon another thing cards can do, apply upgrades to characters
       "english": "Not Razorsharp Edge",
     },
     "descriptions": {
-      "english": "Apply +[effect0.upgrade.bonusdamage] and [effect0.upgrade.bonusp] to a unit."
+      "english": "Apply +[effect0.upgrade.bonusdamage] and [effect0.upgrade.bonushp] to a unit."
     },
     "rarity": "uncommon",
     "targets_room": true,
     "targetless": false,
     "class": "ClassBanished",
-    "card_art": "@NotRazorsharpEdge",
-    "pools": [
-      "MegaPool"
-    ],
-    "effects": [
-      {
-        "id": "@ApplyUpgrade"
-      }
-    ]
+    "card_art": "@NotRazorsharpEdgeCardArt",
+    "pools": ["MegaPool"],
+    "effects": ["@ApplyUpgrade"]
   }
 ],
 "effects": [
   {
     "id": "ApplyUpgrade",
-    "name": "CardEffectAddTempCardUpgradeToUnits",
+    "name": "CardEffectAddCardUpgradeToUnits",
     "target_mode": "drop_target_character",
     "target_team": "both",
-    "param_upgrade": "@TenAttackMinusTwoHealth"
-    "param_bool": false
+    "param_upgrade": "@TenAttackMinusTwoHealth",
+    "param_int_2": 0
   }
 ],
 "upgrades": [
@@ -364,50 +365,122 @@ Next we will touch upon another thing cards can do, apply upgrades to characters
 ],
 "game_objects": [
   {
-    "id": "NotRazorsharpEdge",
+    "id": "NotRazorsharpEdgeCardArt",
     "type": "card_art",
-    "extensions":
-    {
-      "card_art": 
-      {
-        "sprite": "@NotRazorsharpEdge"
+    "extensions": {
+      "card_art": {
+        "sprite": "@NotRazorsharpEdgeSprite"
       }
     }
   }
 ],
 "sprites": [
   {
-    "id": "NotRazorsharpEdge",
+    "id": "NotRazorsharpEdgeSprite",
     "path": "textures/NotRazorsharpEdge.png"
   }
 ]
 ```
 
-- `descriptions`: More special replacement text syntax. Here `effect0.upgrade` references param_upgrade of the first CardEffect in the card. We then get the bonus_damage and bonus_hp of the CardUpgrade.
+### Breaking it down
 
-Effects list
+We’re seeing a few **new sections and concepts** for the first time here — especially the `"upgrades"` list.
 
-- `name`: A new CardEffect type. CardEffectAddTempCardUpgradeToUnits, despite its name. Allows you to apply a CardUpgrade to Units, either transient (until it dies), temporary (until the end of the scenario), or permanently (lasting the rest of the run). Usually with stat upgrades to keep the convention you will want them to apply until the end of the scenario.
-- `param_upgrade`: The CardUpgrade to apply. This is a reference to the "upgrades" list. Remember to reference an object within your own plugin don't forget the @ before the id.
-- `param_bool`: I just tossed this in to illustrate the different knobs of this card effect. Because I set this to false the CardEffect will apply the upgrade temporarily. If you want a permanent upgrade then set it to true.
-- `param_bool2`: If you wanted a transient upgrade set this to true. By default boolean params will be false so leaving it out makes it false. I will explain how CardUpgrades work in the next section.
 
-Upgrades list
+- **`descriptions`**: `effect0.upgrade` refers to the `param_upgrade` in the first CardEffect (index 0).  You can then access any field from that upgrade, such as `bonusdamage` or `bonushp`. This keeps your description automatically in sync with the upgrade’s actual values — no need to hardcode numbers!
+  
+  
 
-- `bonus_damage` / `bonus_hp`: self explanatory. These parameters increase or decrease the attack damage or health of a unit here.
+#### Effects
 
-### On CardUpgrades.
+The effect is a little different than what we've seen before, so we'll cover the differences.
 
-So this card effect upgrades a character. How the upgrade process works is first the upgrade is applied to a character changing it's stats (among other things).
-Then the Upgrade is applied to the characters spawner card if it is a monster.
+```json
+"effects": [
+  {
+    "id": "ApplyUpgrade",
+    "name": "CardEffectAddCardUpgradeToUnits",
+    "target_mode": "drop_target_character",
+    "target_team": "both",
+    "param_upgrade": "@TenAttackMinusTwoHealth",
+    "param_int_2": 0
+  }
+],
+```
 
-When a card is upgraded it is applied to a list of upgrades that are either temporary or permanent. The temporary upgrades are cleared at the end of battle.
 
-If a monster card is upgraded the next time you play that card the character gets the upgraded stats from the upgrades previously applied to the card.
 
-So going back to the CardEffectAddTempCardUpgradeToUnits
-`param_bool2` controls if the card upgrade is applied to the spawner card.
-`param_bool` controls whether the card upgrade goes to a cards temporary or permanent upgrades.
+- `name`: This uses the effect `CardEffectAddCardUpgradeToUnits`, which handles applying upgrades to units.
+  
+  There are **three upgrade lifetimes** this effect can apply:
+  1. Transient (1) — lasts until the unit dies,
+  
+  2. Temporary (0) — lasts until the end of the battle (default).
+  
+  3. Permanently (2) — lasts for the entire run.
+     
+     > [!TIP]
+     > In most cases, stat-only upgrades should use *Temporary (0)*, following the game’s convention.
+- `param_upgrade`: This is the upgrade we’ll apply — in this case, our `"TenAttackMinusTwoHealth"` upgrade which we define below.
+- `param_int_2`: Controls upgrade lifetime.  
+  `0` = temporary (until battle ends), `1` = transient, `2` = permanent.  
+  If omitted, defaults to 0.
+
+### Upgrades
+
+```json
+"upgrades": [
+  {
+    "id": "TenAttackMinusTwoHealth",
+    "bonus_damage": 10,
+    "bonus_hp": -2
+  }
+],
+```
+
+This new `"upgrades"` section defines reusable stat or ability modifiers.
+
+#### Common Fields
+
+- **`bonus_damage`** — increases (or decreases) a unit’s attack
+
+- **`bonus_hp`** — increases (or decreases) a unit’s max health
+
+You can also add card traits, triggers, status effects, a unit ability, or other modifiers here — this system supports everything from simple stat boosts to complex effect layers.
+
+### More On CardUpgrades.
+
+When a **CardUpgrade** is applied:
+
+- If the upgrade is **temporary or permanent**, it’s applied to both the **unit** and its **card**.
+
+- If the upgrade is **transient**, it affects only the **unit**, not the card.
+
+This means:
+
+- **Temporary / Permanent upgrades** persist when viewing the card in your deck.
+
+- **Transient upgrades** disappear when the unit dies and don’t change the card’s stats.
+
+That’s why stat-only buffs like Razorsharp Edge typically use temporary upgrades — they should last for the battle but not modify the card forever.
+
+### Testing
+
+- Load the mod and start a battle.
+
+- Play **Not Razorsharp Edge** on a friendly unit.
+
+- Watch its stats:
+  
+  - Attack should increase by +10
+  
+  - Max HP should decrease by 2
+
+- Open your **Deck** during battle — the modified card should reflect these stat changes.
+
+- Change `"param_int_2": 1` and test again — now the upgrade is transient, so only the in-battle unit changes.
+
+---
 
 ## Play Other Cards (Card w/ a scaling effect)
 
