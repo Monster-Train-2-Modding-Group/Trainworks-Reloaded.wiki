@@ -650,7 +650,7 @@ This upgrade serves as a *template* that the trait modifies when applied.
   The per-event scaling value.  
   For each card played this battle, +2 attack is added to the upgrade’s `bonus_damage`.
 
-> [!IMPORANT]
+> [!IMPORTANT]
 > Scaling CardTraits are only designed for **Spells**.  
 > Applying them to non-Spell cards can lead to undefined behavior or bugs.
 
