@@ -419,8 +419,8 @@ The effect is a little different than what we've seen before, so we'll cover the
   
   3. Permanently (2) — lasts for the entire run.
      
-     > [!TIP]
-     > In most cases, stat-only upgrades should use *Temporary (0)*, following the game’s convention.
+> [!TIP]
+> In most cases, stat-only upgrades should use *Temporary (0)*, following the game’s convention.
 - `param_upgrade`: This is the upgrade we’ll apply — in this case, our `"TenAttackMinusTwoHealth"` upgrade which we define below.
 - `param_int_2`: Controls upgrade lifetime.  
   `0` = temporary (until battle ends), `1` = transient, `2` = permanent.  
