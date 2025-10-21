@@ -351,7 +351,7 @@ Our version, **Not Razorsharp Edge**, does exactly that.
     "target_mode": "drop_target_character",
     "target_team": "both",
     "param_upgrade": "@TenAttackMinusTwoHealth",
-    "param_int_2": 0
+    "param_int_3": 0
   }
 ],
 "upgrades": [
@@ -398,7 +398,7 @@ The effect is a little different than what we've seen before, so we'll cover the
     "target_mode": "drop_target_character",
     "target_team": "both",
     "param_upgrade": "@TenAttackMinusTwoHealth",
-    "param_int_2": 0
+    "param_int_3": 0
   }
 ],
 ```
@@ -417,7 +417,7 @@ The effect is a little different than what we've seen before, so we'll cover the
 > In most cases, stat-only upgrades should use *Temporary (0)*, following the game’s convention.
 
 - `param_upgrade`: This is the upgrade we’ll apply — in this case, our `"TenAttackMinusTwoHealth"` upgrade which we define below.
-- `param_int_2`: Controls upgrade lifetime.  
+- `param_int_3`: Controls upgrade lifetime.  
   `0` = temporary (until battle ends), `1` = transient, `2` = permanent.  
   If omitted, defaults to 0.
 
@@ -473,7 +473,7 @@ That’s why stat-only buffs like Razorsharp Edge typically use temporary upgrad
 
 - Open your **Deck** during battle — the modified card should reflect these stat changes.
 
-- Change `"param_int_2": 1` and test again — now the upgrade is transient, so only the in-battle unit changes.
+- Change `"param_int_3": 1` and test again — now the upgrade is transient, so only the in-battle unit changes.
 
 ---
 
@@ -771,8 +771,6 @@ To truly make a card unusable by the player, you’ll need to give it a **CardTr
 
 - Many traits modify a card’s visuals or rules like this; `CardTraitUnplayable` is one of the most straightforward examples.
 
-
-
 ### Effects
 
 ```json
@@ -792,7 +790,6 @@ To truly make a card unusable by the player, you’ll need to give it a **CardTr
 
 - **`target_mode`:**  
   `"pyre"` directs the effect specifically to the Pyre.
-  
 
 ### Card Triggers
 
@@ -820,7 +817,7 @@ CardTriggers get their own top-level section — just like `effects`, `traits`, 
   - `"on_unplayed_positive"` – green (positive) Reserve border
   
   - `"on_unplayed_negative"` – red (negative) Reserve border
-
+  
   This card uses the positive variant to indicate a beneficial trigger.
 
 - **`descriptions`**  
@@ -837,8 +834,6 @@ CardTriggers get their own top-level section — just like `effects`, `traits`, 
 - **`effects`**  
   A list of effects that execute when the trigger condition is met.  
   Here, that’s our single effect: `@BuffThePyre`.**`effects`**: Here we specify we want to run the effect referenced by "BuffThePyre"
-
-
 
 ### Testing
 
