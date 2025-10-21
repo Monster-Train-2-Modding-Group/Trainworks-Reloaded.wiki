@@ -847,3 +847,276 @@ CardTriggers get their own top-level section — just like `effects`, `traits`, 
 
 3. End a few turns without playing it.  
    Each time, your **Pyre’s Attack should increase by +3**.
+
+---
+
+## Hymnist Recruit (Card with Conditional Effects)
+
+### Overview
+
+The next card in our tutorial introduces a new concept — **conditional effects** and **card pools**.  
+Up to this point, our cards have performed a set of effects that always succeeded when played. In this lesson, we’ll explore how to **test** whether an effect can occur and how to **cancel subsequent effects** if that test fails. We’ll also learn how to define **custom CardPools**, which allow us to randomly pick from a group of cards.
+
+Let’s make **Hymnist Recruit**, a card that adds one random *Hymnist* card to your hand, and if you have 50 gold it is spent to add a second one!
+
+
+
+### Full JSON Definition
+
+```json
+"cards": [
+  {
+    "id": "HymnistRecruit",
+    "cost": 1,
+    "names": {
+      "english": "Hymnist Recruit",
+    },
+    "descriptions": {
+      "english": "Add an <b>Hymnist</b> to your hand. Spend 50[coin] and add another."
+    },
+    "rarity": "common",
+    "targets_room": true,
+    "targetless": false,
+    "class": "ClassBanished",
+    "card_art": "@HymnistRecruitCardArt",
+    "pools": ["MegaPool"],
+    "effects": [
+      "@RecruitAHymnist",
+      "@Spend50GoldIfPossible",
+      "@RecruitAHymnist"
+    ]
+  }
+],
+"effects": [
+  {
+    "id": "RecruitAHymnist",
+    "name": "CardAddBattleCard",
+    "param_int": 3,
+    "param_int_2": 1,
+    "param_bool": true,
+    "param_card_pool": ["@HymnistRecruitPool"]
+  },
+  {
+    "id": "Spend50GoldIfPossible",
+    "name": "CardEffectRewardGold",
+    "param_int": -50,
+    "param_bool": true,
+    "should_cancel_subsequent_effects_if_test_fails": true
+  }
+],
+"card_pools": [
+  {
+    "id": "HymnistRecruitPool",
+    "cards": [
+      "DeathmetalHymnist",
+      "LeadSongbird",
+      "PunkrockReveler",
+      "UpbeatWarbler"
+    ]
+  }
+],
+"game_objects": [
+  {
+    "id": "HymnistRecruitCardArt",
+    "type": "card_art",
+    "extensions": {
+      "card_art": {
+        "sprite": "@HymnistRecruitSprite"
+      }
+    }
+  }
+],
+"sprites": [
+  {
+    "id": "HymnistRecruitSprite",
+    "path": "textures/HymnistRecruit.png"
+  }
+]
+
+
+```
+
+### Breaking It Down
+
+This card demonstrates how multiple effects can interact with one another in sequence — with the possibility that some of them may *not* execute depending on certain conditions.
+
+Let’s break down the key parts.
+
+**`descriptions`**: If you want **bolded** text in your card descriptions just surround the text you want bolded in the HTML tag for bold `<b></b>`. Several other HTML tags may work in the descriptions too! And yes gold has its own special replacement tag `[coin]`.
+
+**`effects`**: You can have more than 1 effect in a card and you can reuse effects. Listing the same id in the list will just grab the same card effect reference when the card is built, so you don't have to copy and paste the effects.
+
+
+
+### Card Effects
+
+There are two effect definitions here: one to **add a Hymnist card** and another to **spend gold**.
+
+#### Recruit a Hymnist
+
+```json
+{
+  "id": "RecruitAHymnist",
+  "name": "CardAddBattleCard",
+  "param_int": 3,
+  "param_int_2": 1,
+  "param_bool": true,
+  "param_card_pool": ["@HymnistRecruitPool"]
+}
+
+```
+
+This effect adds a random card to a pile — in this case, your **hand**.
+
+- **`name`**: The effect used is `CardAddBattleCard`, which adds one or more cards to a specific pile and can optionally upgrade them with a CardUpgrade. The card is always added to the deck **temporarily** until the end of battle (for permanent addition of cards to the deck use `CardEffectAddRunCard`)
+
+- **`param_int`**: Controls which card pile to place the new card into. This corresponds to the `CardPile` enum:
+  
+  | Value | CardPile Name  | Description             |
+  | ----- | -------------- | ----------------------- |
+  | 0     | DeckPile       | Bottom of the deck      |
+  | 1     | DiscardPile    | Discard pile            |
+  | 2     | ExhaustedPile  | Consume pile            |
+  | 3     | HandPile       | Hand (what we use here) |
+  | 4     | KeepInStandBy  | Invalid for this effect |
+  | 5     | DeckPileTop    | Top of the deck         |
+  | 6     | None           | Invalid for this effect |
+  | 7     | DeckPileRandom | Random deck position    |
+  | 8     | EatenPile      | Eaten Pile              |
+
+- **`param_int_2`**: The number of cards to add (1 in this case).
+
+- **`param_bool`**: Requires that there be space in the player’s hand. If the hand is full, the effect won’t add the card.
+
+- **`param_card_pool`**: Specifies which pool to draw the card(s) from — here, `HymnistRecruitPool` which we will define below. Again it is a reference so don't forget the @ when refering to the pool from other locations.
+
+
+
+#### Spending Gold
+
+```json
+{
+  "id": "Spend50GoldIfPossible",
+  "name": "CardEffectRewardGold",
+  "param_int": -50,
+  "param_bool": true,
+  "should_cancel_subsequent_effects_if_test_fails": true
+}
+```
+
+Despite its name, `CardEffectRewardGold` can **also remove gold** by providing a **negative value** in `param_int`.
+
+- **`param_int`**: -50 means this effect *costs* 50 gold.
+
+- **`param_bool`**: If set to `true`, this means the player must have at least 50 gold for the effect to succeed.
+
+- **`should_cancel_subsequent_effects_if_test_fails`**: This introduces the **effect test system**.
+  
+  Every `CardEffect` in the game performs a test before applying. If the test fails, the effect doesn’t run.  
+  Here, if the player doesn’t have enough gold, not only does the gold deduction fail — the **following effect (`RecruitAHymnist`) is also skipped entirely**. 
+  
+  In the case of `RecruitHymnist` the test for `CardEffectAddBattleCard` is set to fail if the players hand is full.
+
+
+If you instead wanted the card to be **unplayable** when the player can’t afford the cost, you could use in place of `should_cancel_subsequent_effects_if_test_fails`
+
+```json
+"should_fail_to_cast_if_test_fails": true
+```
+
+And additionally in some cases it may be preferable to skip testing altogether, this may be necessary if you are making cards that have effects that target units and cards.
+
+```json
+"should_test": false
+```
+
+By default, `should_test` is `true`. Setting it to false is uncommon, if you aren't sure leave it set to true. A good rule of thumb to look up how a base game card that is similar to the card you are designing and see what effects have it set to false.
+
+
+
+### Card Pools
+
+As mentioned, Hymnist Recruit draws from a pool of Hymnist cards.
+
+```json
+"card_pools": [
+  {
+    "id": "HymnistRecruitPool",
+    "cards": [
+      "DeathmetalHymnist",
+      "LeadSongbird",
+      "PunkrockReveler",
+      "UpbeatWarbler"
+    ]
+  }
+],
+
+```
+
+Notice that when referencing **base game cards**, you must use their **internal asset names**, not their in-game English names. Punk Shredder is an outliner here in that its internal asset name is PunkrockReveler.
+
+
+Also each card listed here is equally likely to be picked by `CardEffectAddBattleCard` as they are all listed once.  However, you can control **probability** by listing cards multiple times. 
+
+By listing 10 cards with cards appearing multiple times I can get the following probabilities:
+
+| Entries | Card                            | Result Probability |
+| ------- | ------------------------------- | ------------------ |
+| 1       | Deathmetal Hymnist              | 10%                |
+| 3       | Lead Songbird                   | 30%                |
+| 4       | Upbeat Warbler                  | 40%                |
+| 2       | Punk Shredder (PunkrockReveler) | 20%                |
+
+And the associated Json definition to make the above setup.
+
+```json
+{
+  "id": "HymnistRecruitPoolAdjusted",
+  "cards": [
+    "DeathmetalHymnist",
+    "LeadSongbird", "LeadSongbird", "LeadSongbird",
+    "PunkrockReveler", "PunkrockReveler",
+    "UpbeatWarbler", "UpbeatWarbler", "UpbeatWarbler", "UpbeatWarbler"
+  ]
+}
+```
+
+### Putting It All Together
+
+When you play Hymnist Recruit:
+
+1. The first `RecruitAHymnist` adds one random Hymnist card to your hand.
+
+2. The game then attempts to spend 50 gold.
+   
+   - If you **have at least 50 gold**, the effect succeeds.
+   
+   - If you **don’t**, the test fails and the next effect is **canceled**.
+
+3. If you had enough gold, the final `RecruitAHymnist` runs — giving you a second Hymnist card!
+
+
+
+### Testing
+
+Add Hymnist Recruit to your deck and start a run.
+
+- Play the card with **at least 50 gold**.  
+  → You should receive **two Hymnist cards** in your hand.
+
+- Play it with **less than 50 gold**.  
+  → You should receive only **one Hymnist card**, and no gold will be deducted.
+
+- Try filling your hand to the limit and see that the effect won’t add more than allowed.
+
+
+
+### Key Takeaways
+
+- You can chain multiple effects together on a card.
+
+- `should_cancel_subsequent_effects_if_test_fails` lets you control conditional behavior by cancelling effects if a test fails.
+
+- `CardEffectRewardGold` handles both **giving** and **spending** gold.
+
+- CardPools let you randomly select from a set of cards, with optional weighting.
