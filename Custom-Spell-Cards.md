@@ -488,8 +488,6 @@ For the low cost of **2 Ember**, this spell gives one of your units **+2 Attack 
 
 This introduces a key concept: **CardTraits** that modify upgrades dynamically at runtime.
 
-
-
 ### Full Json Definition
 
 ```json
@@ -560,8 +558,6 @@ This introduces a key concept: **CardTraits** that modify upgrades dynamically a
 
 This card introduces a **new mechanic** — scaling based on gameplay statistics — which uses **CardTraits** to modify a CardEffect’s upgrade dynamically.
 
-
-
 - **`description`**: We fetch the `param_int` value from the *first CardTrait* (index 0) with the replacement tag `[trait0.power]`.   In our case, that’s the `2` from `"param_int": 2` in the CardTrait defined below.  
   
   `[attack]` is another special replacement tag and will be replaced by the Attack icon.
@@ -591,7 +587,6 @@ You'll see that this is quite similar to Not Razorsharp Edge.
   Points to our `PlayOtherCardsUpgrade`, which starts with `bonus_damage = 0`.
 
 On its own, the effect does nothing — the magic happens in the trait.
-
 
 ### Upgrades
 
@@ -654,9 +649,6 @@ This upgrade serves as a *template* that the trait modifies when applied.
 > Scaling CardTraits are only designed for **Spells**.  
 > Applying them to non-Spell cards can lead to undefined behavior or bugs.
 
-
-
-
 ### Testing
 
 - Add **Play Other Cards** to your starting deck or initial hand.
@@ -668,8 +660,6 @@ This upgrade serves as a *template* that the trait modifies when applied.
 - When you finally cast it on a unit, that unit gains **+2 Attack per card played this battle**.
 
 - Verify that the applied upgrade appears correctly in the deck.
-  
-  
 
 ### Final Notes
 
@@ -679,17 +669,21 @@ That’s because **not all CardTraits** are represented with keywords —
 
 ---
 
-
-
 ## Pyre Sharpener (Card with a Trigger)
 
-Overview: CardTriggers, Unplayable cards, CardEffect that affects the pyre.
+### Overview
 
-The next card touches on cards with triggers. So far, all the cards have only had effects that play when you play the card in battle. You can add triggers to a card to have different effects play when the trigger's condition is met. Triggers on cards are represented with a `CardTriggerEffect`. A `CardTriggerEffect` has a Trigger type and a list of CardEffects to play when the Trigger is activated.
+So far, all of our cards have done something *when played.*  
+Now we’ll explore another core concept: **Card Triggers** — effects that activate automatically when certain in-game conditions are met.
 
-With that, let's make a card that has a Reserve trigger that gives your pyre +3 attack.  If you recall, Reserve triggers at the end of the turn if the card is in your hand. The card is also unplayable, meaning you can't play this card like other cards. This card's name is called Pyre Sharpener.
+A **CardTriggerEffect** combines a **trigger type** (when it activates) with one or more **CardEffects** (what it does).
 
-```
+In this lesson, we’ll create **Pyre Sharpener**, an **unplayable** card that has a **Reserve** trigger.  
+At the end of each turn — if this card remains in your hand — it will grant your **Pyre +3 Attack**.
+
+### Full Json Definition
+
+```json
 "cards": [
   {
     "id": "PyreSharpener",
@@ -702,25 +696,15 @@ With that, let's make a card that has a Reserve trigger that gives your pyre +3 
     "targets_room": "false",
     "targetless": false,
     "class": "ClassBanished",
-    "card_art": "@PyreSharpenerArt",
-    "traits": [
-      {
-        "id": "@Unplayable"
-      }
-    ],
-    "triggers": [
-      {
-        "id": "@BuffThePyreOnUnplayed"
-      }
-    ],
-    "pools": [
-      "MegaPool"
-    ],
+    "card_art": "@PyreSharpenerCardArt",
+    "traits": ["@PyreSharpenerUnplayable"],
+    "triggers": ["@BuffThePyreOnUnplayed"],
+    "pools": ["MegaPool"],
   }
 ],
 "traits": [
   {
-    "id": "Unplayable",
+    "id": "PyreSharpenerUnplayable",
     "name": "CardTraitUnplayable"
   }
 ],
@@ -739,51 +723,132 @@ With that, let's make a card that has a Reserve trigger that gives your pyre +3 
     "descriptions": {
       "english": "Apply +[effect0.power][attack] to your Pyre."
     },
-    "effects": [
-      {
-        "id": "@BuffThePyre"
-      }
-    ]
+    "effects": ["@BuffThePyre"]
   }
 ],
 "game_objects": [
   {
-    "id": "PyreSharpenerArt",
+    "id": "PyreSharpenerCardArt",
     "type": "card_art",
-    "extensions":
-    {
-      "card_art": 
-      {
-        "sprite": "@PyreSharpener"
+    "extensions": {
+      "card_art": {
+        "sprite": "@PyreSharpenerSprite"
       }
     }
   }
 ],
 "sprites": [
   {
-    "id": "PyreSharpener",
+    "id": "PyreSharpenerSprite",
     "path": "textures/PyreSharpener.png"
   }
 ]
 ```
 
-Some interesting things to go over.
+### Breaking down the fields
 
-- `cost_type`: Little known fact this setting actually doesn't make the card unplayable. It removes the ember icon from the card.
-- `descriptions` (absensce): You may notice the card has no description. This is intended as CardTriggers add themselves to the card text.
+This card introduces two new pieces of data: **card triggers** and the **unplayable cost type.**
 
-Traits List
+- Setting `"cost_type": "unplayable"` hides the Ember icon from the card’s UI.  
+  However, **this alone does not actually make the card unplayable** — it’s purely cosmetic.
+- You may also notice the card has no `descriptions` property. This is intended as CardTriggers add themselves to the card text.
 
-- `traits0.name`: If you were wondering how to make a card actually non-playable, it's done through a CardTrait. Here we use `CardTraitUnplayable` to make the card actually non-playable.
+To truly make a card unusable by the player, you’ll need to give it a **CardTrait**.
 
-Effects List
+### Traits
 
-- `effects0.name`: `CardEffectBuffDamage` is a card effect that *temporarily* buffs damage, you should only use it with heroes or the pyre. Otherwise if the monster had endless and it dies the buffs applied via this effect don't carry over. Its okay to use this with the pyre because of course if it dies its game over!
-- `effects0.target_mode`: "pyre" is how you make a card target the pyre.
+```json
+"traits": [
+  {
+    "id": "Unplayable",
+    "name": "CardTraitUnplayable"
+  }
+],
+```
 
-Card Triggers List
+- **`CardTraitUnplayable`** prevents the player from playing the card at all.  
+  This is what actually enforces the “unplayable” behavior.
 
-- `card_triggers0.trigger`: This is the in-game trigger type. Reserve corresponds to either on_unplayed_positive or on_unplayed_negative.
-- `card_triggers0.description`: Triggers have descriptions! Triggers will add themselves to the Card text, so there's no need to set description within the card this time. It's better to set the description within the trigger as you can properly use the substitution text `[effect0.power]` here.
+- Many traits modify a card’s visuals or rules like this; `CardTraitUnplayable` is one of the most straightforward examples.
 
-So add this card to your initial deck and give it a whirl. You may notice the card looks different than other cards. CardTraits can also change how a card looks, and CardTriggerEffects can as well!
+
+
+### Effects
+
+```json
+"effects": [
+  {
+    "id": "BuffThePyre",
+    "name": "CardEffectBuffDamage",
+    "target_mode": "pyre",
+    "param_int": 3
+  }
+],
+```
+
+- **`name`:**  
+  `CardEffectBuffDamage` temporarily increases the attack value of a unit or pyre.  
+  It’s great for **heroes** or the **Pyre**, but shouldn’t be used for standard units (their stat buffs should generally persist).
+
+- **`target_mode`:**  
+  `"pyre"` directs the effect specifically to the Pyre.
+  
+
+### Card Triggers
+
+CardTriggers get their own top-level section — just like `effects`, `traits`, and `upgrades`.
+
+```json
+"card_triggers": [
+  {
+    "id": "BuffThePyreOnUnplayed",
+    "trigger": "on_onplayed_positive",
+    "descriptions": {
+      "english": "Apply +[effect0.power][attack] to your Pyre."
+    },
+    "effects": ["@BuffThePyre"]
+  }
+],
+```
+
+#### Fields Explained
+
+- **`trigger`**  
+  Defines when the trigger activates.  
+  For Reserve-style effects, use either:
+  
+  - `"on_unplayed_positive"` – green (positive) Reserve border
+  
+  - `"on_unplayed_negative"` – red (negative) Reserve border
+
+  This card uses the positive variant to indicate a beneficial trigger.
+
+- **`descriptions`**  
+  Unlike earlier cards, we don’t set a description directly in the `"cards"` section.  
+  Triggers automatically append their description to the card’s text area.  
+  This makes it easy to show multiple triggers cleanly.
+  
+  We also use substitution text here:
+  
+  - `[effect0.power]` – refers to the `param_int` (3) of the first effect in the CardTrigger
+  
+  - `[attack]` – shows the attack icon.
+
+- **`effects`**  
+  A list of effects that execute when the trigger condition is met.  
+  Here, that’s our single effect: `@BuffThePyre`.**`effects`**: Here we specify we want to run the effect referenced by "BuffThePyre"
+
+
+
+###### Testing
+
+1. Add **Pyre Sharpener** to your starting deck.
+
+2. Notice that:
+   
+   - The card has **no Ember icon** (due to `cost_type: unplayable`).
+   
+   - The card’s **frame and border glow** differently — a visual cue from the `CardTraitUnplayable` and Reserve trigger.
+
+3. End a few turns without playing it.  
+   Each time, your **Pyre’s Attack should increase by +3**.
