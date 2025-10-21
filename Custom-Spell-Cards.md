@@ -840,7 +840,7 @@ CardTriggers get their own top-level section — just like `effects`, `traits`, 
 
 
 
-###### Testing
+### Testing
 
 1. Add **Pyre Sharpener** to your starting deck.
 
