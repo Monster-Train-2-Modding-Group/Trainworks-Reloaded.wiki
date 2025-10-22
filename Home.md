@@ -30,16 +30,12 @@ Whether you want to work locally in **Visual Studio** or use **GitHub Codespaces
 5. Check **“Initialize with a README”** (Important if you are planning on using a GitHub Codespace).
 6. Click **Create repository**.
 
-
-
 ## Step 2: Create a Thunderstore Account and Namespace
 
 1. Go to [Thunderstore.io](https://thunderstore.io).
 2. Sign up and log in.
 3. Navigate to **Settings → Teams → Create Team**.
 4. Create your namespace and **save the name** — you’ll need it later.
-
-
 
 ## Step 3: Generate a GitHub Personal Access Token (PAT)
 
@@ -59,10 +55,13 @@ We’ll use this token to authenticate with GitHub Packages.
 1. Go to your repo’s **Settings → Secrets and Variables → Codespaces → New repository secret**  
    
    Add:
+   
    - `GH_AUTH_TOKEN` → your Personal Access Token
+
 2. Go to your repo’s **Settings → Secrets and Variables → Actions → New repository secret** 
    
    Add:
+   
    - `GH_AUTH_TOKEN` → your Personal Access Token
 
 </details>
@@ -74,8 +73,8 @@ We’ll use this token to authenticate with GitHub Packages.
    Add:
    
    `GH_AUTH_TOKEN` → your Personal Access Token
-
- </details>
+   
+   </details>
 
 #### (Optional) Dependabot Setup
 
@@ -100,7 +99,7 @@ If you added or changed Codespace secrets *after* creating the Codespace, rebuil
 </details>
 
 <details>
-<summary>💻 Option 2: Local Visual Studio</summary>
+<summary>Option 2: Local Visual Studio</summary>
 
 1. Clone your repository:
    
@@ -108,7 +107,7 @@ If you added or changed Codespace secrets *after* creating the Codespace, rebuil
 
 2. Open a terminal in the directory where you cloned your repository.
 
-</details> 
+</details>
 
 ## Step 6: Install Cookiecutter
 
@@ -226,7 +225,6 @@ From your `dist/` folder:
 Then launch the game.  
 Start a run with *Pyreborne* and Champion *Fenix* and you should see a modified **Firestarter** card if everything worked correctly.
 
-
 The exact modifications
 
 1. Firestarter should cost 0 ember to play
@@ -238,6 +236,8 @@ The exact modifications
 ---
 
 # Development workflow
+
+## Mod structure
 
 Mods contain:
 
@@ -259,7 +259,7 @@ Mods contain:
 
 ### Committing Changes
 
-In Codespaces:
+<details><summary><strong>In Codespaces:</strong></summary>
 
 1. Press `Ctrl+Shift+G` to open Source Control.
 
@@ -267,15 +267,15 @@ In Codespaces:
 
 3. Make sure your mod builds successfully before committing.
 
-> GitHub Actions will use these commits for automated releases later.
+</details>
 
-When building locally with Visual Studio:
+<details><summary><strong>When building locally with Visual Studio:</strong></summary>
 
 1. Use a Git client, like TortoiseGit or Git Bash
 
 2. Make sure your mod builds successfully before pushing your code to GitHub.
 
-
+</details>
 
 ### Easier Local Testing (Codespaces)
 
@@ -288,8 +288,6 @@ Download `dist.zip` from your codespace.
 Extract `dist.zip` into your local `BepInEx/plugins` folder.
 
 > 🚫 Don’t commit the zip file to GitHub.
-
-
 
 ---
 
@@ -318,8 +316,6 @@ Once your mod is ready for Thunderstore:
    - `TCLI_AUTH_TOKEN` → Thunderstore token
    
    - `GH_AUTH_TOKEN` → GitHub token
-
-
 
 ## Step 3: Publish Your Mod
 
