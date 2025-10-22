@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 Welcome to the Trainworks-Reloaded wiki!
 
 # Guide for setting up your first mod
