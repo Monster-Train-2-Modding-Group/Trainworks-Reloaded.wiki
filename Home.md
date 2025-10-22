@@ -2,175 +2,376 @@ Welcome to the Trainworks-Reloaded wiki!
 
 # Guide for setting up your first mod
 
-For the easiest setup experience (especially if you don't have Visual Studio setup or are not a programmer), we recommend using GitHub Codespaces, however you may do these steps locally by installing the command utilities and saving secrets as environment variables and edit with Visual Studio or another IDE.
+Whether you want to work locally in **Visual Studio** or use **GitHub Codespaces** in the cloud, this guide walks you through setup, testing, and releasing your first mod.
 
-**Note** A GItHub account (or rather an personal access token) is required to do these steps, as you gain access to the NuGet repository to downloaded dependencies, and the Visual Studio project in the Mod Template is preconfigured with those dependencies. Without a GitHub account you will have to setup a Visual Studio project manually which is outside the scope of this page. The benefits of this setup are ease of setup, automatic json validation on builds, and automated releases when you tag a commit with a [semvar](https://semver.org/) on github.
+> 💡 **Recommendation:**  
+> If you’re new to programming or don’t have Visual Studio and Python installed, use **GitHub Codespaces**.  
+> It includes everything you need and requires no local setup.
+
+---
+
+## Prerequisites
+
+- A **GitHub account** (required for NuGet package access and automated builds / releasing)
+- Basic familiarity with Git/GitHub (optional but helpful)
+
+> [!IMPORTANT]
+> 
+> Without a GitHub account, you’ll need to manually set up a Visual Studio project along with all of the dependencies — that’s outside the scope of this guide.
+
+---
 
 ## Step 1: Create a Public Github Repository
 
-1. Go on to Github and Register an Account if you do not already have one. 
-2. Go to your GitHub account and click the + icon in the top right corner.
-3. Select New repository.
-4. Choose a suitable name for your repository (e.g., MyModProject).
-5. Select **Public** as the visibility setting. **ENSURE the repository is public**
-6. Be sure to Initialize the github repo with a README file if you intend on using a github codespace to develop. 
+1. Go to [GitHub](https://github.com) and log in or sign up.
+2. Click the **+** icon in the top-right → **New repository**.
+3. Choose a name (e.g. `MyModProject`).
+4. Set **Visibility** to **Public** (this is required).
+5. Check **“Initialize with a README”** (Important if you are planning on using a GitHub Codespace).
+6. Click **Create repository**.
+
+
 
 ## Step 2: Create a Thunderstore Account and Namespace
 
-1. Go to thunderstore.io.
-2. Click Sign Up and create an account.
-3. Once your account is created, log in and create a Namespace for your mods. Go to Settings → Teams → Create Team 
-4. Save your Namespace name, as you'll need it during the cookiecutter setup.
+1. Go to [Thunderstore.io](https://thunderstore.io).
+2. Sign up and log in.
+3. Navigate to **Settings → Teams → Create Team**.
+4. Create your namespace and **save the name** — you’ll need it later.
 
-## Step 3: Generate a Personal Access Token
-We need to Generate a Personal Access Token in order to provide access to Github Packages Repository
 
-1. On Github, Click on your Profile, Go to Settings → Developer Settings → Personal Access Tokens.
-2. Generate a new token (classic) with the following permissions:
-- read:packages
-- public_repo
-3. Copy the generated token securely.
 
-## Step 4: Setup Repository secrets
-### If you are using a Github Codespace
-1. In your GitHub Repo, go to Settings → Secrets and Variables → Codespaces → New repository secret
-2. Create a new secret called GH_AUTH_TOKEN and assign it the token you just generated in step 3.
+## Step 3: Generate a GitHub Personal Access Token (PAT)
 
-### Dependabot setup (Optional)
-Dependabot will send PRs (on weekly basis) if any of the dependencies get updated, especially important in case a new patch or DLC drops.
-1. In your GitHub Repo Go to Settings → Secrets and Variables → Dependabot → New repository secret
-2. Create a new secret called DEPENDABOT_GITHUB_USERNAME and assign it to your Github username.
-3. Create another secret called DEPENDABOT_GITHUB_TOKEN and assign it the token you just generated in step 3.
+We’ll use this token to authenticate with GitHub Packages.
 
-Skip to Step 6 if you don't wish to use a Github Codespace
+1. On GitHub, go to  
+   **Profile → Settings → Developer Settings → Personal Access Tokens → Tokens (classic)**
+2. Click **Generate new token (classic)** with the following permissions:
+   - ✅ `read:packages`
+   - ✅ `public_repo`
+3. Copy and store your token securely — you’ll need it in the next step.
 
-## Step 5: Open Your Codespace
-If your codespace is open before making the Codespace Secrets, Rebuild it to get the new secret variable.
+## Step 4: Add Repository Secrets
 
-1. Go to the Code tab in your repository.
-2. Click Open Codespace.
+### For GitHub Codespaces
+
+1. Go to your repo’s **Settings → Secrets and Variables → Codespaces → New repository secret**  
+   
+   Add:
+   - `GH_AUTH_TOKEN` → your Personal Access Token
+2. Go to your repo’s **Settings → Secrets and Variables → Actions → New repository secret** 
+   
+   Add:
+   - `GH_AUTH_TOKEN` → your Personal Access Token
+
+### For Local Visual Studio Users
+
+1. Go to your repo’s **Settings → Secrets and Variables → Actions → New repository secret**
+   
+   Add:
+   
+   `GH_AUTH_TOKEN` → your Personal Access Token
+
+#### (Optional) Dependabot Setup
+
+To get Pull Requests from Dependabot in case any of the dependencies change:
+
+1. Go to **Settings → Secrets and Variables → Dependabot → New repository secret**
+2. Add:
+   - `DEPENDABOT_GITHUB_USERNAME` → your GitHub username  
+   - `DEPENDABOT_GITHUB_TOKEN` → your Personal Access Token  
+
+## Step 5: Open Your Development Environment
+
+<details>
+<summary>Option 1: GitHub Codespaces</summary>
+
+1. On your repository page, click **Code → Open with Codespaces → New Codespace**
+
+2. Wait for setup to finish (it may take a minute).
+
+If you added or changed Codespace secrets *after* creating the Codespace, rebuild the container (see Step 8).
+
+</details>
+
+<details>
+<summary>💻 Option 2: Local Visual Studio</summary>
+
+1. Clone your repository:
+   
+   `git clone https://github.com/<YourUsername>/<YourRepo>.git`
+
+2. Open a terminal in the directory where you cloned your repository.
+
+</details> 
 
 ## Step 6: Install Cookiecutter
-Locate your Codespace terminal, run:
-`pip install cookiecutter`
 
-## Step 7: Run Cookiecutter
-Run the following command to set up your mod template:
-`cookiecutter https://github.com/Monster-Train-2-Modding-Group/Mod-Template.git`
+Cookiecutter is a program that generates your mod’s project structure from our template.
 
-- During Setup:
-    - It will prompt you for a Namespace on Thunderstore. Use the Namespace you created earlier. If you skip this step, you may need to customize the pipelines and thunderstore.toml later.
+- **In Codespaces:**
+  
+  `pip install cookiecutter`
 
-**IMPORTANT** After completing the command, move the generated files out of the subfolder and into the root directory of your repository by running this command:
-  - `mv ProjectDirectory/* .` 
-Replace *ProjectDirectory* with whatever you named your project. Alternatively, you can just select the files from within the codespace and move them manually.
+- **Locally (requires a Python installation):**  
+  Run the same command in your terminal.
 
-## Step 8: Rebuild github codespace container (If using Github Codespace)
-Again skip this step if you aren't using a github codespace.
+## Step 7: Generate Your Mod from our Template
 
-1. Access the VS Code Command Palette with Shift+Command+P (Mac) or Ctrl+Shift+P (Windows/Linux). Note that if you are using the Firefox browser the shortcut won't work instead press F1 and then View > Command Palette
-2. Start typing "Rebuild" and select Codespaces: Rebuild Container.
-3. The codespace will be rebuilt with the changes pulled in from our template repository. This step takes a minute and your codespace will restart.
+Run this in your terminal:
+
+```bash
+cookiecutter https://github.com/Monster-Train-2-Modding-Group/Mod-Template.git
+```
+
+* When prompted for a **Namespace**, use the one from Thunderstore.
+
+* Make sure there are no spaces in your mod project name.
+
+After the command completes, move the generated project files to your repo's root by running this command.
+
+```bash
+mv ProjectDirectory/{*,.*} . 2>/dev/null
+```
+
+Replace `ProjectDirectory` with your project name.
+
+## Step 8: (Codespaces Only) Rebuild the Container
+
+1. Open the **Command Palette**:
+   
+   - Windows/Linux: `Ctrl+Shift+P`
+   
+   - macOS: `Cmd+Shift+P`
+   
+   - (In Firefox, use `F1` instead)
+
+2. Search for **“Rebuild Container”** and run it.  
+   Your Codespace will rebuild with updated secrets and dependencies.
 
 ## Step 9: Test Build
-If you are running Visual Studio locally, open the solution file. Visual Studio may prompt you for a username/password. The username should be your Github account username, and the password should be the Personal Access Token you generated in step 3. Once setup you should be able to build the solution and the files will be in the usual place. You can run the command below for the codespace users in a terminal if you want. 
 
-If you are in a codespace Run the following in the terminal in order to build your mod: 
+<details>
+<summary>Visual Studio (Local)</summary>
 
-```dotnet nuget update source --username $GITHUB_USER --password $GH_AUTH_TOKEN monster-train-packages --store-password-in-clear-text```
+1. Open the `.sln` file.
 
-then
+2. When prompted, log in with:
+   
+   - **Username:** your GitHub username
+   
+   - **Password:** your Personal Access Token
 
-```dotnet build -c Release --output ./dist```
+3. Build the solution.  
+   Output files will appear in the `bin/Debug/netstandard2.1/` folder.
 
-If everything works a dist folder is created (don't commit this folder) containing your mod. The Modding Template created from the cookiecutter step makes a basic mod that changes several aspects of the starter card Firestarter
+</details>
+<details>
+<summary>Codespaces</summary>
 
-1. Firestarter costs 0 ember to play
-2. It has the consume keyword
-3. It deals 5 damage
-4. It has it card art replaced
-5. Card description text was updated to reflect the changes.
+Run the following command:
+
+```bash
+dotnet nuget update source --username $GITHUB_USER --password $GH_AUTH_TOKEN monster-train-packages --store-password-in-clear-text
+dotnet build -c Release --output ./dist
+```
+
+If successful, you will see a new `dist/` folder containing your compiled mod.
+
+</details>
+
+---
 
 # Testing your mod
 
 ## Step 1: BepinEx setup.
-1. For manually testing your mod, it requires installing BepinEx. Download that from [here](https://github.com/BepInEx/BepInEx/releases)
-2. Copy the contents of that zip file to `C:\Program Files (x86)\Steam\steamapps\common\Monster Train 2`
-3. Run Monster Train 2 one to get Bepinex configs loaded.
-4. You may wish to check `C:\Program Files (x86)\Steam\steamapps\common\Monster Train 2\BepinEx\config\BepInEx.cfg` which contains configuration for BepinEx. I at least would recommend enabling the console in the `Logging.Console` section. Additionally if anything goes wrong note the `LogOutput.log` file which contains all of the logs if you missed them in the Console.
 
-## Step 2: Trainworks reloaded setup.
+1. Download BepinEX from [BepInEx Releases](https://github.com/BepInEx/BepInEx/releases) get the proper file based on you OS and architecture (most likely the file containing win_x64).
 
-1. Be sure to download the [latest release](https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest)
-2. Extract the contents to `C:\Program Files (x86)\Steam\steamapps\common\Monster Train 2\BepinEx\plugins\Trainworks`
+2. Extract into your game directory:
+   
+   `C:\Program Files (x86)\Steam\steamapps\common\Monster Train 2`
 
-## Step 3: Running the game with manually installed mods
-1. If you are using a github codespace right click on dist/<ModName>.dll and download it. This is your compiled Plugin that defines your mod. You only need to rebuild this when adding/removing json files in the Plugin.cs file or whenever you edit this file (or add other .cs files to the project).
-2. You will also need the json files in the `dist/json` directory and all files in the `dist/textures` directory.
-3. Copy the dll file to `C:\Program Files (x86)\Steam\steamapps\common\Monster Train 2\BepinEx\plugins`. 
-4. Copy `json\plugin.json` and `json\globals.json` to `C:\Program Files (x86)\Steam\steamapps\common\Monster Train 2\BepinEx\plugins\json`
-5. Copy `textures\gas.png` to `C:\Program Files (x86)\Steam\steamapps\common\Monster Train 2\BepinEx\plugins\textures`
-5. Start the game and start a run with Pyreborne (Fenix) and if everything worked you should see his starter card has changed.
+3. Run the game once to initialize BepInEx.
 
-# Development workflow (actually developing the mod)
+4. (Optional, but Highly Recommended) Enable console logging in `BepInEx\config\BepInEx.cfg`
 
-Be sure to check the tutorials section for a more in-depth guide on how to make content.
+## Step 2: Install Trainworks Reloaded
 
-## Mod Setup
+1. Download the [latest release](https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest).
 
-Mods in Monster Train 2 consists of **code** (Plugin.cs and other .cs files), **configuration** for game data (the json files in the json/ folder), and **assets** (images and other stuff in the textures/ folder).
+2. Extract it into: ``` ...\Monster Train 2\BepInEx\plugins\Trainworks```
 
-1. Whenever you modify the .cs files you must recompile your mod (repeating Step 9 in the setup with the dotnet build).
-2. Whenever you **add or remove** .json files that requires adding them to your Plugin.cs file on the `AddMergedJsonFile` line. This also means you need to recompile your mod as per 1. above. **Important** Be sure that you are editing the json files in the `MyModNameHere.Plugin/json` folder and not the `dist/json` folder as the latter will be overwritten when you build your mod.
-3. Editing .json files or adding/removing assets does not require you to recompile the mod.
+## Step 3: Install Conductor
 
-## Making commits
+1. Download the [latest release](https://github.com/Monster-Train-2-Modding-Group/Conductor/releases/latest).
 
-Everything in the codespace is in a github repository (if you don't know what a repository is there's several tutorials on that). In order to work with our pipelines the code must be committed to the repository. 
+2. Extract it into `...\Monster Train 2\BepInEx\plugins\Conductor`
 
-In the codespace press Ctrl+Shift+G to access the source control options. Here you can commit your code to the repository. Make sure the mod builds before doing this. You will need to learn how to commit your code to the repository in order for our pipelines to release your mod when you have completed it.
+## Step 4: Copy Your Mod Files
 
-## Easier testing
+From your `dist/` folder:
 
-For those working in the github codespace. It can get cumbersome having to copy every file everytime you make a build. You can easily zip up the dist folder and just download that and extract the zip folder to Bepinex/plugins on your computer.
+| Source          | Destination                 |
+| --------------- | --------------------------- |
+| `<ModName>.dll` | `BepInEx\plugins\`          |
+| `json\*`        | `BepInEx\plugins\json\`     |
+| `textures\*`    | `BepInEx\plugins\textures\` |
+
+Then launch the game.  
+Start a run with *Pyreborne* and Champion *Fenix* and you should see a modified **Firestarter** card if everything worked correctly.
 
 
-This command will create a zip file for you just run this command in the terminal ```zip dist.zip -r dist```
+The exact modifications
 
-Be sure not to commit the dist.zip file.
+1. Firestarter should cost 0 ember to play
+2. It has the **Consume** keyword
+3. It only deals 5 damage
+4. It has it card art replaced
+5. Card description text was updated to reflect these changes.
 
-## End 
-You are now set up and can develop your mod. Remember when testing your mod not to do anything online with mods enabled. You can delete the contents of the BepinEx plugins folder to remove the manually installed mods.
+---
 
-**IMPORTANT** Be sure to keep up to date with the Trainworks Reloaded releases [latest](https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest) for new features / bugfixes. If there is a new version released, be sure to update the dependencies in your csproj file
+# Development workflow
 
-```<PackageReference Include="TrainworksReloaded.Base" Version="Version string here" />```
+Mods contain:
 
-If you are in a codespace it should pull the new version next time you build.
+- **Code** — `.cs` (CSharp) files which are built into a `.dll`
+
+- **Game Data** — `.json` files which get loaded by the code.
+
+- **Assets** — images and textures referenced by the `.json` files.
+
+### Building
+
+- If you edit any `.cs` file → recompile the mod with:
+  
+  `dotnet build -c Release --output ./dist`
+
+- If you add/remove `.json` → update the `AddMergedJsonFile` function call in `Plugin.cs`, then rebuild.
+
+- If you edit `.json` or images only → rebuild not required just copy the modified files to the `BepinEx/plugins` folder for testing.
+
+### Committing Changes
+
+In Codespaces:
+
+1. Press `Ctrl+Shift+G` to open Source Control.
+
+2. Commit and push your changes.
+
+3. Make sure your mod builds successfully before committing.
+
+> GitHub Actions will use these commits for automated releases later.
+
+When building locally with Visual Studio:
+
+1. Use a Git client, like TortoiseGit or Git Bash
+
+2. Make sure your mod builds successfully before pushing your code to GitHub.
 
 
-# Release process
-Only follow these steps when your mod is done and ready to be published, once you follow these steps the mod will be available to install via thunderstore.
 
-## Step 0. Make sure you are using the latest version of our tools
+### Easier Local Testing (Codespaces)
 
-1. Check Trainworks releases (and any dependencies) [latest](https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest) and make sure it matches the version specified in your csproj file.
-2. Test against the latest version, be sure to check the `Bepinex/LogOutput.log` file and address any warning or error log messages related to your log.
+In Codespaces, zip and download your build:
 
-## Step 1. Prepare your Mod for Publishing
+`zip dist.zip -r dist`
 
-1. Go to thunderstore.io, go to Settings → Teams → Your Team → Service Accounts
-2. Add a Service Account
-3. Give it a Nickname
-4. Save the generated token.
-5. In your GitHub Repo, go to Settings → Secrets and Variables → Actions → New repository secret
-6. Create a secret named TCLI_AUTH_TOKEN with the value of the generated token.
-7. Create another secret named GH_AUTH_TOKEN with the value of the token generated in step 2. If you don't have it it was used as a codespace secret in step 4.
+Download `dist.zip` from your codespace.
 
-## Step 2. Releasing your Mod
-1. Choose a Semvar Version. https://semver.org/
-2. Edit `thunderstore.toml` and update versionNumber to match your version. Be sure to properly edit dependencies if you are depending on another mod.
-3. Create a Git Tag, either through github.com or by using `git tag <version>` and then `git push origin tag <version>`
-4. Github Actions should automatically run and publish to thunderstore.io
+Extract `dist.zip` into your local `BepInEx/plugins` folder.
 
-If the github action fails feel free to send a link to the failed run in the Shiny Shoe discord #mt1-modding (or equivalent) channel.
+> 🚫 Don’t commit the zip file to GitHub.
+
+
+
+---
+
+# Releasing Your Mod
+
+Once your mod is ready for Thunderstore:
+
+## Step 1: Verify Tools and Dependencies
+
+1. Check that your `csproj` file matches the [latest Trainworks Reloaded release](https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest) and [latest Conductor release](https://github.com/Monster-Train-2-Modding-Group/Conductor/releases/latest)
+
+2. Update `thunderstore.toml` and verify the version of Trainworks-Reloaded and Conductor are the latest versions.
+
+3. Rebuild your mod if there were any changes to the dependencies
+
+4. Test your mod in-game and check `BepInEx\LogOutput.log` for warning or error messages.
+
+## Step 2: Add Thunderstore Service Account
+
+1. Go to **Thunderstore → Settings → Teams → Your Team → Service Accounts → Add Service Account**
+
+2. Copy the generated token.
+
+3. In your GitHub repo → **Settings → Secrets and Variables → Actions**, add:
+   
+   - `TCLI_AUTH_TOKEN` → Thunderstore token
+   
+   - `GH_AUTH_TOKEN` → GitHub token
+
+
+
+## Step 3: Publish Your Mod
+
+1. Update `thunderstore.toml`:
+   
+   ```toml
+   versionNumber = "1.0.0"
+   ```
+   
+   Replace `"1.0.0"` with the version number you wish.
+   
+   Double check to make sure the dependencies are correct.
+
+2. Commit your changes to `thunderstore.toml`.
+
+3. Tag your release
+   
+   ```bash
+   git tag 1.0.0
+   git push origin tag 1.0.0
+   ```
+   
+   Replacing `1.0.0` with the version you chose previously.
+
+4. GitHub Actions will automatically build and publish to Thunderstore.
+   
+   > If the Action fails, share the run link in the Shiny Shoe Discord `#mt2-modding` channel for assistance.
+
+5. If successful the Github Action will create a release. Check the releases in your GitHub repository and edit the release that was created b the action as the latest release. Optionally edit the release notes.
+
+---
+
+# Done!
+
+You now have:
+
+- ✅ A working modding environment (local or cloud)
+
+- ✅ Automated builds and packaging
+
+- ✅ Easy Thunderstore publishing
+
+Keep Trainworks Reloaded and Conductor up to date in your `.csproj` file:
+
+```xml
+<PackageReference Include="TrainworksReloaded.Base" Version="X.Y.Z" />
+<PackageReference Include="Conductor" Version="X.Y.Z" />
+```
+
+And in `thunderstore.toml`
+
+```toml
+MT2-Trainworks_Reloaded = "X.Y.Z"
+Conductor-Conductor = "X.Y.Z"
+```
+
+Replacing `"X.Y.Z"` with the latest version for each package.
+
+Next time you build in Visual Studio or Codespaces, it will automatically pull the referenced package versions.
