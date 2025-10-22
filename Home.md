@@ -54,7 +54,7 @@ We’ll use this token to authenticate with GitHub Packages.
 
 ## Step 4: Add Repository Secrets
 
-### For GitHub Codespaces
+<details><summary><strong>For GitHub Codespaces</strong></summary>
 
 1. Go to your repo’s **Settings → Secrets and Variables → Codespaces → New repository secret**  
    
@@ -65,13 +65,17 @@ We’ll use this token to authenticate with GitHub Packages.
    Add:
    - `GH_AUTH_TOKEN` → your Personal Access Token
 
-### For Local Visual Studio Users
+</details>
+
+<details><summary><strong>For Local Visual Studio Users</strong></summary>
 
 1. Go to your repo’s **Settings → Secrets and Variables → Actions → New repository secret**
    
    Add:
    
    `GH_AUTH_TOKEN` → your Personal Access Token
+
+ </details>
 
 #### (Optional) Dependabot Setup
 
