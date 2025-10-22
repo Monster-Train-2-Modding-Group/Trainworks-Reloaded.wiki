@@ -247,7 +247,7 @@ Mods contain:
 
 - **Assets** — images and textures referenced by the `.json` files.
 
-### Building
+## Building
 
 - If you edit any `.cs` file → recompile the mod with:
   
@@ -257,7 +257,7 @@ Mods contain:
 
 - If you edit `.json` or images only → rebuild not required just copy the modified files to the `BepinEx/plugins` folder for testing.
 
-### Committing Changes
+## Committing Changes
 
 <details><summary><strong>In Codespaces:</strong></summary>
 
@@ -277,7 +277,7 @@ Mods contain:
 
 </details>
 
-### Easier Local Testing (Codespaces)
+## Easier Local Testing (Codespaces)
 
 In Codespaces, zip and download your build:
 
