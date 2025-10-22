@@ -353,7 +353,6 @@ Replace `ProjectDirectory` with your project name.
 Run the following command:
 
 ```bash
->>>>>>> d4889c8484d35f47e0badf92cf0fbd47fcd6d269
 dotnet nuget update source --username $GITHUB_USER --password $GH_AUTH_TOKEN monster-train-packages --store-password-in-clear-text
 dotnet build -c Release --output ./dist
 ```
