@@ -96,7 +96,7 @@ If you added or changed Codespace secrets *after* creating the Codespace, rebuil
 </details>
 
 <details>
-<summary>💻 Option 2: Local Visual Studio</summary>
+<summary>Option 2: Local Visual Studio</summary>
 
 1. Clone your repository:
    
