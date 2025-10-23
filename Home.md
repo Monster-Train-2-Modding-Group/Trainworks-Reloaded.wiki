@@ -1,6 +1,7 @@
 Welcome to the Trainworks-Reloaded wiki!
 
 The tutorial should be followed in this order
+
 * Environment Setup
   * [Getting Started](Getting-Setup-for-Modding)
   * [Testing Your Mod](Testing-Your-Mod)
@@ -14,6 +15,7 @@ The tutorial should be followed in this order
   * [Custom Artifacts](Custom-Artifacts)
   * [Custom Enhancers](Custom-Enhancers)
   * [Custom Clans](Custom-Clans)
+    * [Custom Clan Design Guide](Custom-Clan-Design-Guide)
   * [Custom Champions](Custom-Champions)
 
 * Advanced Modding Guide (Requires Coding Knowledge)
