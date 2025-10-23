@@ -1,11 +1,9 @@
 <details open>
-# <summary><a href="Home"><strong>🏠 Home</strong></a></summary>
-
-## - [Mod Setup Guide](Home#guide-for-setting-up-your-first-mod)
-## - [Testing Your Mod](Home#testing-your-mod)
-## - [Development Workflow](Home#development-workflow)
-## - [Releasing Your Mod](Home#releasing-your-mod)
-  
+<summary><a href="Home"><strong>#🏠 Home</strong></a></summary>
+ - [Mod Setup Guide](Home#guide-for-setting-up-your-first-mod)
+ - [Testing Your Mod](Home#testing-your-mod)
+ - [Development Workflow](Home#development-workflow)
+ - [Releasing Your Mod](Home#releasing-your-mod)
 </details>
 
 ---
