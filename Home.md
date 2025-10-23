@@ -1,1 +1,39 @@
 Welcome to the Trainworks-Reloaded wiki!
+
+The tutorial should be followed in this order
+* Environment Setup
+  * [Getting Started](Getting-Setup-for-Modding)
+  * [Testing Your Mod](Testing-Your-Mod)
+  * [Developing Your Mod](Developing-Your-Mod)
+  
+* Content Modding Guide
+  * [Anatomy of a Card](Anatomy-of-a-Card)
+  * [Custom Spell Cards](Custom-Spell-Cards)
+  * [Custom Monster Cards](Custom-Monster-Cards)
+  * [Custom Room and Equipment Cards](Custom-Room-Equipment-Cards)
+  * [Custom Artifacts](Custom-Artifacts)
+  * [Custom Enhancers](Custom-Enhancers)
+  * [Custom Clans](Custom-Clans)
+  * [Custom Champions](Custom-Champions)
+
+* Advanced Modding Guide (Requires Coding Knowledge)
+  * [Custom Status Effects](Custom-Status-Effects)
+  * [Custom Card Traits](Custom-Card-Traits)
+  * [Custom Card Effects](Custom-Card-Effects)
+  * [Custom Room Modifiers](Custom-Room-Modifiers)
+  * [Custom Relic Effects](Custom-Relic-Effects)
+  * [Custom Triggers](Custom-Triggers)
+
+* Miscellaneous
+  * [Harmony Patching]
+
+* Game Effects Reference
+  * [Base game CardEffect subclasses](Base-Game-CardEffects)
+  * [Base game RelicEffect subclasses](Base-Game-RelicEffects)
+  * [Base game CardTrait subclasses](Base-Game-CardTraits)
+  * [Base game RoomModifier subclasses](Base-Game-RoomModifiers)
+  * [Base game CardTriggerEffect subclasses](Base-Game-CardTriggerEffects)
+  * [Base game TrackedValues](Base-Game-TrackedValues)
+
+* Release Process
+  * [Releasing Your Mod](Releasing-Your-Mod)
