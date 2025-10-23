@@ -1,7 +1,7 @@
 # Sidebar
 
 <details open>
-<summary>[🏠 Home](Home)</summary>
+<summary><a href="Home"><strong>🏠 Home</strong></a></summary>
 
 - [Mod Setup Guide](Home#guide-for-setting-up-your-first-mod)
 - [Testing Your Mod](Home#testing-your-mod)
