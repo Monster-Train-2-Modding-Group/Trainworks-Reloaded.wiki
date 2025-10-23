@@ -1,6 +1,4 @@
-# Testing Your Mod
-
-## Step 1: Set Up BepInEx
+# Step 1: Set Up BepInEx
 
 1. **Download BepInEx**  
    Go to [BepInEx Releases](https://github.com/BepInEx/BepInEx/releases) and download the correct version for your operating system and architecture (for most users, this will be the file containing **`win_x64`**).
@@ -14,9 +12,9 @@
 3. **Run the game once**  
   Launch the game once to allow BepInEx to initialize and create its configuration files.
 
-## Step 2: Configure BepInEx
+# Step 2: Configure BepInEx
 
-### Enable console logging
+## Enable console logging
   Edit the file `BepInEx\config\BepInEx.cfg` and locate the `[Logging.Console]` section:
   ```
     [Logging.Console]
@@ -25,7 +23,7 @@
   ```
   This enables an in-game console window where errors will appear in **red** and warnings in **yellow**, making it easy to spot loading issues.
 
-### Enable detailed file logging
+## Enable detailed file logging
     
   In the same configuration file, find the `[Logging.Disk]` section and set:
   ```
@@ -38,19 +36,19 @@
 > [!Note]
 > The logs are very verbose. It’s best to keep the console log levels at Message or Info to avoid excessive spam while testing.
 
-## Step 3: Install Trainworks Reloaded
+# Step 3: Install Trainworks Reloaded
 
 1. Download the [latest release](https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest).
 
 2. Extract it into: ``` ...\Monster Train 2\BepInEx\plugins\Trainworks```
 
-## Step 4: Install Conductor
+# Step 4: Install Conductor
 
 1. Download the [latest release](https://github.com/Monster-Train-2-Modding-Group/Conductor/releases/latest).
 
 2. Extract it into `...\Monster Train 2\BepInEx\plugins\Conductor`
 
-## Step 5: Copy Your Mod Files
+# Step 5: Copy Your Mod Files
 
 From your `dist/` folder:
 
