@@ -1,8 +1,6 @@
-# Releasing Your Mod
+Only follow these steps once your mod is ready for Thunderstore:
 
-Once your mod is ready for Thunderstore:
-
-## Step 1: Verify Tools and Dependencies
+# Step 1: Verify Tools and Dependencies
 
 1. Check that your `csproj` file matches the [latest Trainworks Reloaded release](https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest) and [latest Conductor release](https://github.com/Monster-Train-2-Modding-Group/Conductor/releases/latest)
 
@@ -12,7 +10,7 @@ Once your mod is ready for Thunderstore:
 
 4. Test your mod in-game and check `BepInEx\LogOutput.log` for warning or error messages.
 
-## Step 2: Add Thunderstore Service Account
+# Step 2: Add Thunderstore Service Account
 
 1. Go to **Thunderstore → Settings → Teams → Your Team → Service Accounts → Add Service Account**
 
@@ -22,9 +20,9 @@ Once your mod is ready for Thunderstore:
    
    - `TCLI_AUTH_TOKEN` → Thunderstore token
    
-   - `GH_AUTH_TOKEN` → GitHub token
+   - `GH_AUTH_TOKEN` → GitHub token (back from the Mod setup guide, this should already be present)
 
-## Step 3: Publish Your Mod
+# Step 3: Publish Your Mod
 
 1. Update `thunderstore.toml`:
    
