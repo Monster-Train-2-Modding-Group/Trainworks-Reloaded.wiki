@@ -68,3 +68,7 @@ The exact modifications
 3. It only deals 5 damage
 4. It has it card art replaced
 5. Card description text was updated to reflect these changes.
+
+---
+
+Continue onto [Developing Your Mod](Developing-Your-Mod)
