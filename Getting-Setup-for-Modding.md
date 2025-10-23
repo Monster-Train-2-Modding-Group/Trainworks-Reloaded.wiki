@@ -1,5 +1,3 @@
-# Guide for setting up your first mod
-
 Whether you want to work locally in **Visual Studio** or use **GitHub Codespaces** in the cloud, this guide walks you through setup, testing, and releasing your first mod.
 
 > 💡 **Recommendation:**  
@@ -8,7 +6,7 @@ Whether you want to work locally in **Visual Studio** or use **GitHub Codespaces
 
 ---
 
-## Prerequisites
+# Prerequisites
 
 - A **GitHub account** (required for NuGet package access and automated builds / releasing)
 - Basic familiarity with Git/GitHub (optional but helpful)
@@ -19,7 +17,7 @@ Whether you want to work locally in **Visual Studio** or use **GitHub Codespaces
 
 ---
 
-## Step 1: Create a Public Github Repository
+# Step 1: Create a Public Github Repository
 
 1. Go to [GitHub](https://github.com) and log in or sign up.
 2. Click the **+** icon in the top-right → **New repository**.
@@ -28,14 +26,14 @@ Whether you want to work locally in **Visual Studio** or use **GitHub Codespaces
 5. Check **“Initialize with a README”** (Important if you are planning on using a GitHub Codespace).
 6. Click **Create repository**.
 
-## Step 2: Create a Thunderstore Account and Namespace
+# Step 2: Create a Thunderstore Account and Namespace
 
 1. Go to [Thunderstore.io](https://thunderstore.io).
 2. Sign up and log in.
 3. Navigate to **Settings → Teams → Create Team**.
 4. Create your namespace and **save the name** — you’ll need it later.
 
-## Step 3: Generate a GitHub Personal Access Token (PAT)
+# Step 3: Generate a GitHub Personal Access Token (PAT)
 
 We’ll use this token to authenticate with GitHub Packages.
 
@@ -46,7 +44,7 @@ We’ll use this token to authenticate with GitHub Packages.
    - ✅ `public_repo`
 3. Copy and store your token securely — you’ll need it in the next step.
 
-## Step 4: Add Repository Secrets
+# Step 4: Add Repository Secrets
 
 <details><summary><strong>For GitHub Codespaces</strong></summary>
 
@@ -74,7 +72,7 @@ We’ll use this token to authenticate with GitHub Packages.
    
    </details>
 
-#### (Optional) Dependabot Setup
+## (Optional) Dependabot Setup
 
 To get Pull Requests from Dependabot in case any of the dependencies change:
 
@@ -83,7 +81,7 @@ To get Pull Requests from Dependabot in case any of the dependencies change:
    - `DEPENDABOT_GITHUB_USERNAME` → your GitHub username  
    - `DEPENDABOT_GITHUB_TOKEN` → your Personal Access Token  
 
-## Step 5: Open Your Development Environment
+# Step 5: Open Your Development Environment
 
 <details>
 <summary>Option 1: GitHub Codespaces</summary>
@@ -107,7 +105,7 @@ If you added or changed Codespace secrets *after* creating the Codespace, rebuil
 
 </details>
 
-## Step 6: Install Cookiecutter
+# Step 6: Install Cookiecutter
 
 Cookiecutter is a program that generates your mod’s project structure from our template.
 
@@ -118,7 +116,7 @@ Cookiecutter is a program that generates your mod’s project structure from our
 - **Locally (requires a Python installation):**  
   Run the same command in your terminal.
 
-## Step 7: Generate Your Mod from our Template
+# Step 7: Generate Your Mod from our Template
 
 Run this in your terminal:
 
@@ -138,7 +136,7 @@ mv ProjectDirectory/{*,.*} . 2>/dev/null
 
 Replace `ProjectDirectory` with your project name.
 
-## Step 8: (Codespaces Only) Rebuild the Container
+# Step 8: (Codespaces Only) Rebuild the Container
 
 1. Open the **Command Palette**:
    
@@ -151,7 +149,7 @@ Replace `ProjectDirectory` with your project name.
 2. Search for **“Rebuild Container”** and run it.  
    Your Codespace will rebuild with updated secrets and dependencies.
 
-## Step 9: Test Build
+# Step 9: Test Build
 
 <details>
 <summary>Visual Studio (Local)</summary>
