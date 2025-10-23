@@ -25,7 +25,7 @@ The tutorial should be followed in this order
   * [Custom Triggers](Custom-Triggers)
 
 * Miscellaneous
-  * [Harmony Patching]
+  * [Harmony Patching](Harmony-Patching)
 
 * Game Effects Reference
   * [Base game CardEffect subclasses](Base-Game-CardEffects)
