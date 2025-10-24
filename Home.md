@@ -6,6 +6,7 @@ The tutorial should be followed in this order
   * [Getting Started](Getting-Setup-for-Modding)
   * [Testing Your Mod](Testing-Your-Mod)
   * [Developing Your Mod](Developing-Your-Mod)
+  * [Modding Tools](Modding-Tools)
   
 * Content Modding Guide
   * [Anatomy of a Card](Anatomy-of-a-Card)
