@@ -26,9 +26,13 @@ The tutorial should be followed in this order
   * [Custom Room Modifiers](Custom-Room-Modifiers)
   * [Custom Relic Effects](Custom-Relic-Effects)
   * [Custom Triggers](Custom-Triggers)
+  * [Harmony Patching](Harmony-Patching)
+
+* Asset Guides
+  * [Custom Animated Characters](Custom-Animated-Characters)
 
 * Miscellaneous
-  * [Harmony Patching](Harmony-Patching)
+
 
 * Game Effects Reference
   * [Base game CardEffect subclasses](Base-Game-CardEffects)
