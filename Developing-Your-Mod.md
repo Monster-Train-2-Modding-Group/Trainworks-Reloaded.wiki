@@ -53,4 +53,4 @@ Extract `dist.zip` into your local `BepInEx/plugins` folder.
 > 🚫 Don’t commit the zip file to GitHub.
 
 ---
-Continue onto [Releasing Your Mod](Releasing-Your-Mod)
+Continue onto [Modding Tools](Modding-Tools)
