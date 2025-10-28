@@ -129,7 +129,7 @@ cookiecutter will prompt for the following things:
 1. project_name. Enter your mod's name. This can't be edited easily later.
 2. description. Enter the short description of your mod. Used as the description of your mod on thunderstore and populates the README.md
 3. author. Your name.
-4. mod_namespace. *Important* this is your mod namespace from Thunderstore from Step 2.
+4. mod_namespace. **Important** this is your mod namespace from Thunderstore from Step 2.
 5. generate_minimal_clan. Leave this on the default (1). We are getting introduced to modding. Later when you actually want to make a clan mod you can set this to (2) to get a full clan example.
 6. enable_harmony_patching. Also leave this on the default (1). This just adds code to enable Harmony patches, which we will cover much, much later.
 
