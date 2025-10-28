@@ -124,9 +124,14 @@ Run this in your terminal:
 cookiecutter https://github.com/Monster-Train-2-Modding-Group/Mod-Template.git
 ```
 
-* When prompted for a **Namespace**, use the one from Thunderstore.
+cookiecutter will prompt for the following things:
 
-* Make sure there are no spaces in your mod project name.
+1. project_name. Enter your mod's name. This can't be edited easily later.
+2. description. Enter the short description of your mod. Used as the description of your mod on thunderstore and populates the README.md
+3. author. Your name.
+4. mod_namespace. *Important* this is your mod namespace from Thunderstore from Step 2.
+5. generate_minimal_clan. Leave this on the default (1). We are getting introduced to modding. Later when you actually want to make a clan mod you can set this to (2) to get a full clan example.
+6. enable_harmony_patching. Also leave this on the default (1). This just adds code to enable Harmony patches, which we will cover much, much later.
 
 After the command completes, move the generated project files to your repo's root by running this command.
 
@@ -134,7 +139,7 @@ After the command completes, move the generated project files to your repo's roo
 mv ProjectDirectory/{*,.*} . 2>/dev/null
 ```
 
-Replace `ProjectDirectory` with your project name.
+Replacing `ProjectDirectory` with your project name.
 
 # Step 8: (Codespaces Only) Rebuild the Container
 
