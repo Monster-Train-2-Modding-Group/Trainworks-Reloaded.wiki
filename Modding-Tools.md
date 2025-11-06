@@ -35,6 +35,9 @@ The Runtime Unity Editor by [ManlyMarco](https://github.com/ManlyMarco/RuntimeUn
 
 This is a BepInEx plugin. Install it as you would any other mod. Then, while in game, hit F12, and you should see a Unity GUI. This shows all the objects in the current scene. It's very convenient for both exploration and debugging.
 
+> [!NOTE]  
+> If nothing comes up when hitting F12. Edit the file `BepinEx/config/BepinEx.cfg` and set `HideManagerGameObject` to true
+
 # 4. Any Dev Console mod
 
 A dev console mod allows you options to modify game state, like giving yourself a specific card, artifact, etc. for testing. Pick one and try it out, I wouldn't recommend installing multiple without configurating them as some may use the same hotkey to activate.
@@ -43,4 +46,5 @@ A dev console mod allows you options to modify game state, like giving yourself 
 [Dev Cheat Screen](https://thunderstore.io/c/monster-train-2/p/PattyHoswell_reupload/Dev_Cheat_Screen/)
 [Dev Cheat Console](https://thunderstore.io/c/monster-train-2/p/PattyHoswell_reupload/Dev_Console/)
 
-
+> [!NOTE]  
+> Again if nothing comes up when hitting F12. Edit the file `BepinEx/config/BepinEx.cfg` and set `HideManagerGameObject` to true
