@@ -42,9 +42,10 @@ This is a BepInEx plugin. Install it as you would any other mod. Then, while in 
 
 A dev console mod allows you options to modify game state, like giving yourself a specific card, artifact, etc. for testing. Pick one and try it out, I wouldn't recommend installing multiple without configurating them as some may use the same hotkey to activate.
 
-[Stoker](https://thunderstore.io/c/monster-train-2/p/MT2/Stoker)
-[Dev Cheat Screen](https://thunderstore.io/c/monster-train-2/p/PattyHoswell_reupload/Dev_Cheat_Screen/)
-[Dev Cheat Console](https://thunderstore.io/c/monster-train-2/p/PattyHoswell_reupload/Dev_Console/)
+
+* [Stoker](https://thunderstore.io/c/monster-train-2/p/MT2/Stoker)
+* [Dev Cheat Screen](https://thunderstore.io/c/monster-train-2/p/PattyHoswell_reupload/Dev_Cheat_Screen/)
+* [Dev Cheat Console](https://thunderstore.io/c/monster-train-2/p/PattyHoswell_reupload/Dev_Console/)
 
 > [!NOTE]  
 > Again if nothing comes up when hitting F12. Edit the file `BepinEx/config/BepinEx.cfg` and set `HideManagerGameObject` to true
