@@ -133,13 +133,30 @@ cookiecutter will prompt for the following things:
 5. generate_minimal_clan. Leave this on the default (1). We are getting introduced to modding. Later when you actually want to make a clan mod you can set this to (2) to get a full clan example.
 6. enable_harmony_patching. Also leave this on the default (1). This just adds code to enable Harmony patches, which we will cover much, much later.
 
-After the command completes, move the generated project files to your repo's root by running this command.
+## Move the Generated Files to Your Repository Root
+
+After cookiecutter finishes, you’ll see a new folder created with the same name as your project_name.
+Now move the contents of that folder up one level with the following command
+
+> [!IMPORTANT]
+> Replace `<YourProjectName>` in the command below with the actual folder name that was created.
 
 ```bash
-mv ProjectDirectory/{*,.*} . 2>/dev/null
+mv <YourProjectName>/{*,.*} . 2>/dev/null
 ```
 
-Replacing `ProjectDirectory` with your project name.
+Example: If you named your project CoolMod, run:
+```bash
+mv CoolMod/{*,.*} . 2>/dev/null
+```
+
+If you’re unsure what the folder is called, check with:
+```
+ls
+```
+
+The output should be the folder name and a README.md file. The folder name is the one whose contents you are moving.
+
 
 # Step 8: (Codespaces Only) Rebuild the Container
 
