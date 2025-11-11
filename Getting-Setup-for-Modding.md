@@ -160,6 +160,13 @@ The output should be the folder name and a README.md file. The folder name is th
 
 # Step 8: (Codespaces Only) Rebuild the Container
 
+After successfully moving the folder's contents in the bottom left hand corner should be a popup with the text
+> We've noticed a change to the dev container configuration. Rebuild the container to apply them now.
+
+You can press the green `Rebuild Now` button. And then press `Full Rebuild`
+
+Otherwise here are the steps to do this manually 
+
 1. Open the **Command Palette**:
    
    - Windows/Linux: `Ctrl+Shift+P`
@@ -169,7 +176,7 @@ The output should be the folder name and a README.md file. The folder name is th
    - (In Firefox, use `F1` instead)
 
 2. Search for **“Rebuild Container”** and run it.  
-   Your Codespace will rebuild with updated secrets and dependencies.
+   Your Codespace will rebuild with updated secrets and dependencies
 
 # Step 9: Test Build
 
@@ -194,11 +201,18 @@ The output should be the folder name and a README.md file. The folder name is th
 Run the following command:
 
 ```bash
-dotnet nuget update source --username $GITHUB_USER --password $GH_AUTH_TOKEN monster-train-packages --store-password-in-clear-text
 dotnet build -c Release --output ./dist
 ```
 
 If successful, you will see a new `dist/` folder containing your compiled mod.
+
+If the command fails run the command
+
+```bash
+dotnet nuget update source --username $GITHUB_USER --password $GH_AUTH_TOKEN monster-train-packages --store-password-in-clear-text
+```
+
+Then attempt to build again. If it fails again please report the build failure to #mt2-modding on discord or file a GitHub issue.
 
 </details>
 
