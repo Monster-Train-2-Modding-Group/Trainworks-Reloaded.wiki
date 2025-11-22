@@ -37,7 +37,7 @@ Examples
 * Clan banner image: 420x420 ( not confirmed)
 * Custom Status effect icons: They are sized 50x50 and two needs to be provided one black and white image for tooltips another with white and transparent background for the icon (convert the black to transparent and invert the image)
 * Custom Trigger icons: They are also sized 50x50 and can include color
-* Card art images: (Unfortunately these are static until we reverse engineer the shader for animated art). These are ideally 972x1176 (can be smaller since they are shrunk to fit the card)
+* Card art images: (Unfortunately these are static until we reverse engineer the shader for animated art). This has to be a minimum of 210x250 which is what the game resizes the images to. I would recommend against larger images as it may increase file size and startup time.
 * Character image (or animation): static image any size (say upto 400x400). For animated characters must be a Spine animation exported with Spine Pro 4.2.20, included with a silhouette image must have an Idle, HitReact, and Attack animation at the very least.
 * Artifacts: static image sized 256x256 along with a hud icon sized 96x96
 * Equipment: Icon sized 128x128
