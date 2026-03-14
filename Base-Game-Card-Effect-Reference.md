@@ -1,7 +1,7 @@
 # CardEffect
 
 ## Table of Contents
-- [Targeting Reference](#targetingreference)
+- [Targeting Reference](#targeting-reference)
 - [CardEffectAddBattleCard](#cardeffectaddbattlecard)
 - [CardEffectAddBattleCardPerTarget](#cardeffectaddbattlecardpertarget)
 - [CardEffectAddCardUpgradeToUnitPerGoldSpent](#cardeffectaddcardupgradetounitpergoldspent)
