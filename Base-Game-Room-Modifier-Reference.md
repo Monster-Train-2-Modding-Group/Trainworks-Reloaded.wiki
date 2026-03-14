@@ -1,5 +1,56 @@
 # RoomState
 
+## Table of Contents
+
+- [RoomStateAddEffectOnUnitDeath](#roomstateaddeffectonunitdeath)
+- [RoomStateAddEffectPostCombatModifier](#roomstateaddeffectpostcombatmodifier)
+- [RoomStateAddEffectPreCombatModifier](#roomstateaddeffectprecombatmodifier)
+- [RoomStateAddStatusEffectOnStatusApplied](#roomstateaddstatuseffectonstatusapplied)
+- [RoomStateBuffModifier](#roomstatebuffmodifier)
+- [RoomStateCapacityModifier](#roomstatecapacitymodifier)
+- [RoomStateConduitModifier](#roomstateconduitmodifier)
+- [RoomStateCorruptionModifier](#roomstatecorruptionmodifier)
+- [RoomStateDamageAllPostCombatModifier](#roomstatedamageallpostcombatmodifier)
+- [RoomStateDamageCostModifier](#roomstatedamagecostmodifier)
+- [RoomStateDrawRandomConsumedCardsPreCombatModifier](#roomstatedrawrandomconsumedcardsprecombatmodifier)
+- [RoomStateEmberForCostModifier](#roomstateemberforcostmodifier)
+- [RoomStateEnergyModifier](#roomstateenergymodifier)
+- [RoomStateEquipmentCostModifier](#roomstateequipmentcostmodifier)
+- [RoomStateFirstSpellCostModifier](#roomstatefirstspellcostmodifier)
+- [RoomStateForgePointsForCostModifier](#roomstateforgepointsforcostmodifier)
+- [RoomStateForgeUpgradeModifier](#roomstateforgeupgrademodifier)
+- [RoomStateFriendlyDamageMultiplierModifier](#roomstatefriendlydamagemultipliermodifier)
+- [RoomStateFriendlyDamagePerCorruptionModifier](#roomstatefriendlydamagepercorruptionmodifier)
+- [RoomStateHandSizeModifier](#roomstatehandsizemodifier)
+- [RoomStateHealCostModifier](#roomstatehealcostmodifier)
+- [RoomStateHivemindKillerModifier](#roomstatehivemindkillermodifier)
+- [RoomStateHivemindModifier](#roomstatehivemindmodifier)
+- [RoomStateMagicalPowerModifier](#roomstatemagicalpowermodifier)
+- [RoomStateModifyTriggerCount](#roomstatemodifytriggercount)
+- [RoomStateNewMoonAlwaysActiveModifier](#roomstatenewmoonalwaysactivemodifier)
+- [RoomStatePyreAttackHealthModifier](#roomstatepyreattackhealthmodifier)
+- [RoomStateRecastSpellModifier](#roomstaterecastspellmodifier)
+- [RoomStateRegenModifier](#roomstateregenmodifier)
+- [RoomStateRoomCostModifier](#roomstateroomcostmodifier)
+- [RoomStateSelfDamagePerCorruptionModifier](#roomstateselfdamagepercorruptionmodifier)
+- [RoomStateSelfDamagePerGoldModifier](#roomstateselfdamagepergoldmodifier)
+- [RoomStateSelfDamagePerMagicPowerModifier](#roomstateselfdamagepermagicpowermodifier)
+- [RoomStateSelfDamagePerMissingHp](#roomstateselfdamagepermissinghp)
+- [RoomStateSelfDamagePerStatusEffectStack](#roomstateselfdamageperstatuseffectstack)
+- [RoomStateSelfDamageWhenCorruptionModifier](#roomstateselfdamagewhencorruptionmodifier)
+- [RoomStateSentryAttackModifier](#roomstatesentryattackmodifier)
+- [RoomStateSpawnUnitOnUnitSpawnModifier](#roomstatespawnunitonunitspawnmodifier)
+- [RoomStateSpellCostModifier](#roomstatespellcostmodifier)
+- [RoomStateSpikesDamageModifier](#roomstatespikesdamagemodifier)
+- [RoomStateStatusEffectDamageModifier](#roomstatestatuseffectdamagemodifier)
+- [RoomStateStatusEffectOnSpawnModifier](#roomstatestatuseffectonspawnmodifier)
+- [RoomStateStatusEffectStackModifier](#roomstatestatuseffectstackmodifier)
+- [RoomStateTroopUnitUpgradeModifier](#roomstatetroopunitupgrademodifier)
+- [RoomStateUnitCostModifier](#roomstateunitcostmodifier)
+- [RoomStateUnitPowerupModifier](#roomstateunitpowerupmodifier)
+- [RoomStateValorModifier](#roomstatevalormodifier)
+
+
 ## RoomStateAddEffectOnUnitDeath
 
 ### Parameters
@@ -8,17 +59,20 @@
 
 - `paramCardEffects`: Effects to run when a unit dies, the character that dies is selfTarget when the effects run
 
+
 ## RoomStateAddEffectPostCombatModifier
 
 ### Parameters
 
 - `paramCardEffects`: Effects to run at PostCombat timing.
 
+
 ## RoomStateAddEffectPreCombatModifier
 
 ### Parameters
 
 - `paramCardEffects`: Effects to run at PreCombat timing.
+
 
 ## RoomStateAddStatusEffectOnStatusApplied
 
@@ -28,11 +82,13 @@
 
 - `paramStatusEffects`: Status effects to appliy bonus stacks to.
 
+
 ## RoomStateBuffModifier
 
 ### Parameters
 
 - `paramInt`: Rage Damage modifier.
+
 
 ## RoomStateCapacityModifier
 
@@ -40,9 +96,11 @@
 
 - `paramInt`: Capacity delta.
 
+
 ## RoomStateConduitModifier
 
 _This class has no documented parameters._
+
 
 
 ## RoomStateCorruptionModifier
@@ -53,11 +111,13 @@ _This class has no documented parameters._
 
 - `paramInt2`: Charged Echoes Delta.
 
+
 ## RoomStateDamageAllPostCombatModifier
 
 ### Parameters
 
 - `paramInt`: Amount of damage for each character, both heroes and monsters.
+
 
 ## RoomStateDamageCostModifier
 
@@ -65,11 +125,13 @@ _This class has no documented parameters._
 
 - `paramInt`: Modified cost for damage spells.
 
+
 ## RoomStateDrawRandomConsumedCardsPreCombatModifier
 
 ### Parameters
 
 - `paramInt`: Number oif cards to restore from consume pile.
+
 
 ## RoomStateEmberForCostModifier
 
@@ -77,11 +139,13 @@ _This class has no documented parameters._
 
 - `paramFloat`: Modified Ember for Card Cost.
 
+
 ## RoomStateEnergyModifier
 
 ### Parameters
 
 - `paramInt`: Modified Energy.
+
 
 ## RoomStateEquipmentCostModifier
 
@@ -89,11 +153,13 @@ _This class has no documented parameters._
 
 - `paramInt`: Modified cost for equipment.
 
+
 ## RoomStateFirstSpellCostModifier
 
 ### Parameters
 
 - `paramInt`: Modified cost for first spell played.
+
 
 ## RoomStateForgePointsForCostModifier
 
@@ -101,11 +167,13 @@ _This class has no documented parameters._
 
 - `paramFloat`: Modified Forge Points for cost (smelt yield modifier).
 
+
 ## RoomStateForgeUpgradeModifier
 
 ### Parameters
 
 - `paramCardUpgardeData`: Modified Forge Upgrade.
+
 
 ## RoomStateFriendlyDamageMultiplierModifier
 
@@ -113,11 +181,13 @@ _This class has no documented parameters._
 
 - `paramInt`: Damage multiplier
 
+
 ## RoomStateFriendlyDamagePerCorruptionModifier
 
 ### Parameters
 
 - `paramInt`: Additional damage per Charged Echo.
+
 
 ## RoomStateHandSizeModifier
 
@@ -125,15 +195,18 @@ _This class has no documented parameters._
 
 - `paramInt`: Hand size modifier
 
+
 ## RoomStateHealCostModifier
 
 ### Parameters
 
 - `paramInt`: Modified cost for healing spells.
 
+
 ## RoomStateHivemindKillerModifier
 
 _This class has no documented parameters._
+
 
 
 ## RoomStateHivemindModifier
@@ -141,11 +214,13 @@ _This class has no documented parameters._
 _This class has no documented parameters._
 
 
+
 ## RoomStateMagicalPowerModifier
 
 ### Parameters
 
 - `paramCardUpgardeData`: Upgrade with bonusDamage set.
+
 
 ## RoomStateModifyTriggerCount
 
@@ -155,9 +230,11 @@ _This class has no documented parameters._
 
 - `paramInt`: Trigger count modification.
 
+
 ## RoomStateNewMoonAlwaysActiveModifier
 
 _This class has no documented parameters._
+
 
 
 ## RoomStatePyreAttackHealthModifier
@@ -168,9 +245,11 @@ _This class has no documented parameters._
 
 - `paramInt2`: Health amount
 
+
 ## RoomStateRecastSpellModifier
 
 _This class has no documented parameters._
+
 
 
 ## RoomStateRegenModifier
@@ -179,17 +258,20 @@ _This class has no documented parameters._
 
 - `paramInt`: Modified regen.
 
+
 ## RoomStateRoomCostModifier
 
 ### Parameters
 
 - `paramInt`: Modified cost for rooms.
 
+
 ## RoomStateSelfDamagePerCorruptionModifier
 
 ### Parameters
 
 - `paramInt`: Additional Damage per Charged Echoes
+
 
 ## RoomStateSelfDamagePerGoldModifier
 
@@ -199,17 +281,20 @@ _This class has no documented parameters._
 
 - `paramInt2`: Gold Damage divisor.
 
+
 ## RoomStateSelfDamagePerMagicPowerModifier
 
 ### Parameters
 
 - `paramInt`: Additional damage per magic power
 
+
 ## RoomStateSelfDamagePerMissingHp
 
 ### Parameters
 
 - `paramInt`: Additional damage per missing hp.
+
 
 ## RoomStateSelfDamagePerStatusEffectStack
 
@@ -219,15 +304,18 @@ _This class has no documented parameters._
 
 - `paramStatusEffects`: First status is the status effect to increase self damage by.
 
+
 ## RoomStateSelfDamageWhenCorruptionModifier
 
 ### Parameters
 
 - `paramInt`: Additional damage when there's at least 1 charged echo present.
 
+
 ## RoomStateSentryAttackModifier
 
 _This class has no documented parameters._
+
 
 
 ## RoomStateSpawnUnitOnUnitSpawnModifier
@@ -236,17 +324,20 @@ _This class has no documented parameters._
 
 - `paramSubtype`: Subtype whitelist.
 
+
 ## RoomStateSpellCostModifier
 
 ### Parameters
 
 - `paramInt`: Modified cost for spells.
 
+
 ## RoomStateSpikesDamageModifier
 
 ### Parameters
 
 - `paramInt`: Spikes modified damage.
+
 
 ## RoomStateStatusEffectDamageModifier
 
@@ -256,11 +347,13 @@ _This class has no documented parameters._
 
 - `paramStatusEffects`: If character has any of these status effects the bonus is given.
 
+
 ## RoomStateStatusEffectOnSpawnModifier
 
 ### Parameters
 
 - `paramStatusEffects`: Status effects to add on spawn.
+
 
 ## RoomStateStatusEffectStackModifier
 
@@ -269,6 +362,7 @@ _This class has no documented parameters._
 - `paramInt`: Add stack count.
 
 - `paramStatusEfects`: Status effects whose stacks should be modified.
+
 
 ## RoomStateTroopUnitUpgradeModifier
 
@@ -280,11 +374,13 @@ _This class has no documented parameters._
 
 - `paramStatusEffects`: Status effects to apply
 
+
 ## RoomStateUnitCostModifier
 
 ### Parameters
 
 - `paramInt`: Modified cost for units.
+
 
 ## RoomStateUnitPowerupModifier
 
@@ -293,6 +389,7 @@ _This class has no documented parameters._
 - `paramSubtype`: Target subtype
 
 - `paramCardUpgardeData`: Upgrade to apply
+
 
 ## RoomStateValorModifier
 

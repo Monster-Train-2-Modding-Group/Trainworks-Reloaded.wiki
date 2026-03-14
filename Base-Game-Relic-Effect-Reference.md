@@ -1,8 +1,310 @@
 # RelicEffect
 
+## Table of Contents
+
+- [RelicEffectAddAllChampionsToDeck](#reliceffectaddallchampionstodeck)
+- [RelicEffectAddAlliedChampionToDeck](#reliceffectaddalliedchampiontodeck)
+- [RelicEffectAddAlliedChampionToDeckAndRandomUpgradeItAtLightforge](#reliceffectaddalliedchampiontodeckandrandomupgradeitatlightforge)
+- [RelicEffectAddAttackCardScaling](#reliceffectaddattackcardscaling)
+- [RelicEffectAddBattleCardToHand](#reliceffectaddbattlecardtohand)
+- [RelicEffectAddBattleCardToHandOnUnitTrigger](#reliceffectaddbattlecardtohandonunittrigger)
+- [RelicEffectAddBonusCardToCardDrafts](#reliceffectaddbonuscardtocarddrafts)
+- [RelicEffectAddCardSetStartOfRun](#reliceffectaddcardsetstartofrun)
+- [RelicEffectAddCardUpgradeToExpensiveCards](#reliceffectaddcardupgradetoexpensivecards)
+- [RelicEffectAddCardsNull](#reliceffectaddcardsnull)
+- [RelicEffectAddCardsStartOfBattle](#reliceffectaddcardsstartofbattle)
+- [RelicEffectAddCardsStartOfRun](#reliceffectaddcardsstartofrun)
+- [RelicEffectAddChampionCardToHand](#reliceffectaddchampioncardtohand)
+- [RelicEffectAddEffectOnStatusAdded](#reliceffectaddeffectonstatusadded)
+- [RelicEffectAddEffectOnUnitDeath](#reliceffectaddeffectonunitdeath)
+- [RelicEffectAddEffectOnUnitSpawn](#reliceffectaddeffectonunitspawn)
+- [RelicEffectAddEffectPerPileStartOfTurn](#reliceffectaddeffectperpilestartofturn)
+- [RelicEffectAddEffectStartOfTurn](#reliceffectaddeffectstartofturn)
+- [RelicEffectAddEquipmentLimit](#reliceffectaddequipmentlimit)
+- [RelicEffectAddGoldOnExhaust](#reliceffectaddgoldonexhaust)
+- [RelicEffectAddGoldOnPurge](#reliceffectaddgoldonpurge)
+- [RelicEffectAddGoldOnPyreDamage](#reliceffectaddgoldonpyredamage)
+- [RelicEffectAddPermanentCorruptionStartOfCombat](#reliceffectaddpermanentcorruptionstartofcombat)
+- [RelicEffectAddPostBattleReward](#reliceffectaddpostbattlereward)
+- [RelicEffectAddPostBattleRewardOnBossDeath](#reliceffectaddpostbattlerewardonbossdeath)
+- [RelicEffectAddPrecachedBattleCardToHand](#reliceffectaddprecachedbattlecardtohand)
+- [RelicEffectAddPyreAttackAndHealthPerCardInDeck](#reliceffectaddpyreattackandhealthpercardindeck)
+- [RelicEffectAddRelic](#reliceffectaddrelic)
+- [RelicEffectAddRelicStartOfRun](#reliceffectaddrelicstartofrun)
+- [RelicEffectAddRemoveTempUpgradeOnUnitTrigger](#reliceffectaddremovetempupgradeonunittrigger)
+- [RelicEffectAddSpellUpgradeSlot](#reliceffectaddspellupgradeslot)
+- [RelicEffectAddStartingUpgradeToCardDrafts](#reliceffectaddstartingupgradetocarddrafts)
+- [RelicEffectAddStartingUpgradeToUnitCards](#reliceffectaddstartingupgradetounitcards)
+- [RelicEffectAddStatusEffectMultiplier](#reliceffectaddstatuseffectmultiplier)
+- [RelicEffectAddStatusEffectOnCorruptionAdded](#reliceffectaddstatuseffectoncorruptionadded)
+- [RelicEffectAddStatusEffectOnDamage](#reliceffectaddstatuseffectondamage)
+- [RelicEffectAddStatusEffectOnEnterPyreRoom](#reliceffectaddstatuseffectonenterpyreroom)
+- [RelicEffectAddStatusEffectOnEnterRoomIndex](#reliceffectaddstatuseffectonenterroomindex)
+- [RelicEffectAddStatusEffectOnFirstSpawn](#reliceffectaddstatuseffectonfirstspawn)
+- [RelicEffectAddStatusEffectOnMoonPhase](#reliceffectaddstatuseffectonmoonphase)
+- [RelicEffectAddStatusEffectOnOtherStatusRemoved](#reliceffectaddstatuseffectonotherstatusremoved)
+- [RelicEffectAddStatusEffectOnSpawn](#reliceffectaddstatuseffectonspawn)
+- [RelicEffectAddStatusEffectOnSpawnCov10Hack](#reliceffectaddstatuseffectonspawncov10hack)
+- [RelicEffectAddStatusEffectOnStatusApplied](#reliceffectaddstatuseffectonstatusapplied)
+- [RelicEffectAddStatusEffectOnTurnStart](#reliceffectaddstatuseffectonturnstart)
+- [RelicEffectAddStatusEffectOnUnitMoved](#reliceffectaddstatuseffectonunitmoved)
+- [RelicEffectAddStatusEffectToTeamOnSpawn](#reliceffectaddstatuseffecttoteamonspawn)
+- [RelicEffectAddStatusOnUnitMovedUpDown](#reliceffectaddstatusonunitmovedupdown)
+- [RelicEffectAddTempSoloUnitUpgradeStartOfTurn](#reliceffectaddtempsolounitupgradestartofturn)
+- [RelicEffectAddTempUpgrade](#reliceffectaddtempupgrade)
+- [RelicEffectAddTempUpgradeOnGoldThreshold](#reliceffectaddtempupgradeongoldthreshold)
+- [RelicEffectAddTempUpgradePerRelic](#reliceffectaddtempupgradeperrelic)
+- [RelicEffectAddTempUpgradeToCardsInHandIfCheaper](#reliceffectaddtempupgradetocardsinhandifcheaper)
+- [RelicEffectAddTempUpgradeToRandomCardInHand](#reliceffectaddtempupgradetorandomcardinhand)
+- [RelicEffectAddTrainRoomAttachmentOnMoonPhase](#reliceffectaddtrainroomattachmentonmoonphase)
+- [RelicEffectAddTrainRoomAttachmentOnStartOfCombat](#reliceffectaddtrainroomattachmentonstartofcombat)
+- [RelicEffectAddTrait](#reliceffectaddtrait)
+- [RelicEffectAddTraitToHand](#reliceffectaddtraittohand)
+- [RelicEffectAddTrigger](#reliceffectaddtrigger)
+- [RelicEffectAddTriggerOnEnemySpawn](#reliceffectaddtriggeronenemyspawn)
+- [RelicEffectAddUnitUpgradeOnMoonPhase](#reliceffectaddunitupgradeonmoonphase)
+- [RelicEffectAddUnitUpgradePerPile](#reliceffectaddunitupgradeperpile)
+- [RelicEffectAddUnitUpgradeSlot](#reliceffectaddunitupgradeslot)
+- [RelicEffectAddUnitUpgradeTillEndCombatOnMooncycle](#reliceffectaddunitupgradetillendcombatonmooncycle)
+- [RelicEffectAdditionalDrawDuringRelentless](#reliceffectadditionaldrawduringrelentless)
+- [RelicEffectAdditionalDrawForEnemyOccupiedFloors](#reliceffectadditionaldrawforenemyoccupiedfloors)
+- [RelicEffectAdditionalDrawOnTowerFullHealth](#reliceffectadditionaldrawontowerfullhealth)
+- [RelicEffectAdditionalDrawPerCardType](#reliceffectadditionaldrawpercardtype)
+- [RelicEffectAdditionalForgePoints](#reliceffectadditionalforgepoints)
+- [RelicEffectAdditionalSmeltEmber](#reliceffectadditionalsmeltember)
+- [RelicEffectAdjustAttackByStatusEffect](#reliceffectadjustattackbystatuseffect)
+- [RelicEffectAdjustMixAmount](#reliceffectadjustmixamount)
+- [RelicEffectAllDamageIsPiercing](#reliceffectalldamageispiercing)
+- [RelicEffectApplyCardUpgradeOnCardTraitAdded](#reliceffectapplycardupgradeoncardtraitadded)
+- [RelicEffectApplyCardUpgradeToHandEndOfTurn](#reliceffectapplycardupgradetohandendofturn)
+- [RelicEffectApplyCardUpgradeToHandEndOfTurnOnMoon](#reliceffectapplycardupgradetohandendofturnonmoon)
+- [RelicEffectApplyExtraPyreDamage](#reliceffectapplyextrapyredamage)
+- [RelicEffectAutoselectTrainPath](#reliceffectautoselecttrainpath)
+- [RelicEffectBalatroBananaShake](#reliceffectbalatrobananashake)
+- [RelicEffectBlockRoomSummon](#reliceffectblockroomsummon)
+- [RelicEffectBuffPyreForBossKill](#reliceffectbuffpyreforbosskill)
+- [RelicEffectBumpOnTurnEnd](#reliceffectbumponturnend)
+- [RelicEffectCardDrawOnCardDraw](#reliceffectcarddrawoncarddraw)
+- [RelicEffectCardDrawOnCardPlay](#reliceffectcarddrawoncardplay)
+- [RelicEffectCardDrawOnHeal](#reliceffectcarddrawonheal)
+- [RelicEffectCardDrawPerPileStartOfTurn](#reliceffectcarddrawperpilestartofturn)
+- [RelicEffectCardDuplicator](#reliceffectcardduplicator)
+- [RelicEffectCardUpgrade](#reliceffectcardupgrade)
+- [RelicEffectCardUpgradeRandomCardsInDeck](#reliceffectcardupgraderandomcardsindeck)
+- [RelicEffectCardsFromHandToDeck](#reliceffectcardsfromhandtodeck)
+- [RelicEffectChanceAddEffectAfterSpawn](#reliceffectchanceaddeffectafterspawn)
+- [RelicEffectChanceAddEffectOnDamageCardPlayed](#reliceffectchanceaddeffectondamagecardplayed)
+- [RelicEffectChanceAddEffectOnSpawn](#reliceffectchanceaddeffectonspawn)
+- [RelicEffectChanceBackToFrontOnTrigger](#reliceffectchancebacktofrontontrigger)
+- [RelicEffectChanceToDestroySelf](#reliceffectchancetodestroyself)
+- [RelicEffectChangeFloorCapacity](#reliceffectchangefloorcapacity)
+- [RelicEffectChangeGoldReward](#reliceffectchangegoldreward)
+- [RelicEffectChangeHeroSpawnRoom](#reliceffectchangeherospawnroom)
+- [RelicEffectChangeNumCardsToApplyRandomDraftEnhancerTo](#reliceffectchangenumcardstoapplyrandomdraftenhancerto)
+- [RelicEffectChangeSingleFloorCapacity](#reliceffectchangesinglefloorcapacity)
+- [RelicEffectChangeStartingHandSize](#reliceffectchangestartinghandsize)
+- [RelicEffectChangeTraitCorruption](#reliceffectchangetraitcorruption)
+- [RelicEffectChangeTreasureUnitCount](#reliceffectchangetreasureunitcount)
+- [RelicEffectChooseDiscardsDrawReplacementsOnPostOpeningDraw](#reliceffectchoosediscardsdrawreplacementsonpostopeningdraw)
+- [RelicEffectConserveEnergyEndOfTurn](#reliceffectconserveenergyendofturn)
+- [RelicEffectConserveEnergyEndOfTurnFlatAmount](#reliceffectconserveenergyendofturnflatamount)
+- [RelicEffectConserveEnergyStartOfTurn](#reliceffectconserveenergystartofturn)
+- [RelicEffectConserveForgePoints](#reliceffectconserveforgepoints)
+- [RelicEffectCopyCardOnCardPlay](#reliceffectcopycardoncardplay)
+- [RelicEffectCopyRandomCardFromDeckEndOfBattle](#reliceffectcopyrandomcardfromdeckendofbattle)
+- [RelicEffectCorruptionOnCorruptRestrictedPlayed](#reliceffectcorruptiononcorruptrestrictedplayed)
+- [RelicEffectCurrencyForPyreDamage](#reliceffectcurrencyforpyredamage)
+- [RelicEffectDamageEnemyOnAscend](#reliceffectdamageenemyonascend)
+- [RelicEffectDamageEnemyOnDescend](#reliceffectdamageenemyondescend)
+- [RelicEffectDamageEnemyOnFriendlyTrigger](#reliceffectdamageenemyonfriendlytrigger)
+- [RelicEffectDamageEnemyOnHeal](#reliceffectdamageenemyonheal)
+- [RelicEffectDamageForNumCardsStartOfBattle](#reliceffectdamagefornumcardsstartofbattle)
+- [RelicEffectDamageOnCardPlayed](#reliceffectdamageoncardplayed)
+- [RelicEffectDamageOnCorruptionAdded](#reliceffectdamageoncorruptionadded)
+- [RelicEffectDamageOnExhaust](#reliceffectdamageonexhaust)
+- [RelicEffectDamageOnMonsterSummoned](#reliceffectdamageonmonstersummoned)
+- [RelicEffectDamageOnUnitAbility](#reliceffectdamageonunitability)
+- [RelicEffectDamageOrHealUnitsEndOfTurn](#reliceffectdamageorhealunitsendofturn)
+- [RelicEffectDamagePyreOnMerchantPurchase](#reliceffectdamagepyreonmerchantpurchase)
+- [RelicEffectDamagePyreStartOfRun](#reliceffectdamagepyrestartofrun)
+- [RelicEffectDisableCharacterDespawns](#reliceffectdisablecharacterdespawns)
+- [RelicEffectDisableRoomPreview](#reliceffectdisableroompreview)
+- [RelicEffectDisableShards](#reliceffectdisableshards)
+- [RelicEffectDisableTowerHealing](#reliceffectdisabletowerhealing)
+- [RelicEffectDisableUndo](#reliceffectdisableundo)
+- [RelicEffectDisableUnitAbilities](#reliceffectdisableunitabilities)
+- [RelicEffectDrawCardAfterEachClanPlayed](#reliceffectdrawcardaftereachclanplayed)
+- [RelicEffectDrawCardAndGainEmberOnDrawType](#reliceffectdrawcardandgainemberondrawtype)
+- [RelicEffectDrawOnCardPurged](#reliceffectdrawoncardpurged)
+- [RelicEffectDrawOnCorruptionAdded](#reliceffectdrawoncorruptionadded)
+- [RelicEffectDrawOnPreOpeningDraw](#reliceffectdrawonpreopeningdraw)
+- [RelicEffectDrawOnPreOpeningDrawCascade](#reliceffectdrawonpreopeningdrawcascade)
+- [RelicEffectDrawOnTrigger](#reliceffectdrawontrigger)
+- [RelicEffectDrawToMaxStartOfCombat](#reliceffectdrawtomaxstartofcombat)
+- [RelicEffectEatMorselOnMorselPlayed](#reliceffecteatmorselonmorselplayed)
+- [RelicEffectEmberOnUnitTrigger](#reliceffectemberonunittrigger)
+- [RelicEffectEnableSpecialCharacters](#reliceffectenablespecialcharacters)
+- [RelicEffectEndlessScalingOnSpawn](#reliceffectendlessscalingonspawn)
+- [RelicEffectEnergyAndCardDrawOnCardPlaySequence](#reliceffectenergyandcarddrawoncardplaysequence)
+- [RelicEffectEnergyAndCardDrawOnUnitSpawned](#reliceffectenergyandcarddrawonunitspawned)
+- [RelicEffectEnergyOnCardEarlyDiscard](#reliceffectenergyoncardearlydiscard)
+- [RelicEffectEnergyOnCardPlay](#reliceffectenergyoncardplay)
+- [RelicEffectEnergyOnCardPurged](#reliceffectenergyoncardpurged)
+- [RelicEffectEnergyOnCorruptRestrictedPlayed](#reliceffectenergyoncorruptrestrictedplayed)
+- [RelicEffectEnergyOnUnitSpawned](#reliceffectenergyonunitspawned)
+- [RelicEffectEnhanceOnCardDiscarded](#reliceffectenhanceoncarddiscarded)
+- [RelicEffectEnhanceOnMonsterExhausted](#reliceffectenhanceonmonsterexhausted)
+- [RelicEffectExtraChampionUpgrades](#reliceffectextrachampionupgrades)
+- [RelicEffectExtraSpawnsFirstUnitPerTurn](#reliceffectextraspawnsfirstunitperturn)
+- [RelicEffectFirstRoomCardIsPlayedOnAllFloors](#reliceffectfirstroomcardisplayedonallfloors)
+- [RelicEffectForceBonusEnemyCovenant](#reliceffectforcebonusenemycovenant)
+- [RelicEffectForgeEndOfTurn](#reliceffectforgeendofturn)
+- [RelicEffectForgeEndOfTurnPerEmber](#reliceffectforgeendofturnperember)
+- [RelicEffectFreezeRandomCards](#reliceffectfreezerandomcards)
+- [RelicEffectGainEmberAfterEachClanPlayed](#reliceffectgainemberaftereachclanplayed)
+- [RelicEffectGetCardCopiesOnDeck](#reliceffectgetcardcopiesondeck)
+- [RelicEffectGoldForPyreHealthOnDeparture](#reliceffectgoldforpyrehealthondeparture)
+- [RelicEffectGoldOnTrigger](#reliceffectgoldontrigger)
+- [RelicEffectGoldOnTriggerScaledByStatusCount](#reliceffectgoldontriggerscaledbystatuscount)
+- [RelicEffectGrantRewardStartOfRun](#reliceffectgrantrewardstartofrun)
+- [RelicEffectHealEnemyOnAscend](#reliceffecthealenemyonascend)
+- [RelicEffectHealEnemyOnDescend](#reliceffecthealenemyondescend)
+- [RelicEffectHealOnMoonPhase](#reliceffecthealonmoonphase)
+- [RelicEffectHealStartOfTurn](#reliceffecthealstartofturn)
+- [RelicEffectHealTrainOnPyreKill](#reliceffecthealtrainonpyrekill)
+- [RelicEffectHealthChangeOnExhaust](#reliceffecthealthchangeonexhaust)
+- [RelicEffectIncantTriggeredByUnitAbilities](#reliceffectincanttriggeredbyunitabilities)
+- [RelicEffectIncreasePyreAttack](#reliceffectincreasepyreattack)
+- [RelicEffectIncreasePyreAttackFlat](#reliceffectincreasepyreattackflat)
+- [RelicEffectIncreasePyreHealth](#reliceffectincreasepyrehealth)
+- [RelicEffectIncreasePyreHealthFlat](#reliceffectincreasepyrehealthflat)
+- [RelicEffectModifyBackInRoomCharacterMaxAttackEachTurn](#reliceffectmodifybackinroomcharactermaxattackeachturn)
+- [RelicEffectModifyCardAttack](#reliceffectmodifycardattack)
+- [RelicEffectModifyCardCostIfNoUpgrades](#reliceffectmodifycardcostifnoupgrades)
+- [RelicEffectModifyCardDraftRarity](#reliceffectmodifycarddraftrarity)
+- [RelicEffectModifyCardHealingPower](#reliceffectmodifycardhealingpower)
+- [RelicEffectModifyCardHealth](#reliceffectmodifycardhealth)
+- [RelicEffectModifyCardHealthPerRarityType](#reliceffectmodifycardhealthperraritytype)
+- [RelicEffectModifyCardMagicPowerOnCardPlayed](#reliceffectmodifycardmagicpoweroncardplayed)
+- [RelicEffectModifyCardMagicalPower](#reliceffectmodifycardmagicalpower)
+- [RelicEffectModifyCardMagicalPowerScaling](#reliceffectmodifycardmagicalpowerscaling)
+- [RelicEffectModifyCardPlayedCostStat](#reliceffectmodifycardplayedcoststat)
+- [RelicEffectModifyCardTypeCost](#reliceffectmodifycardtypecost)
+- [RelicEffectModifyCharacterAttackDamage](#reliceffectmodifycharacterattackdamage)
+- [RelicEffectModifyCharacterAttackOrHealthPercentage](#reliceffectmodifycharacterattackorhealthpercentage)
+- [RelicEffectModifyCharacterMaxHealth](#reliceffectmodifycharactermaxhealth)
+- [RelicEffectModifyCharacterMaxHealthPerRarityType](#reliceffectmodifycharactermaxhealthperraritytype)
+- [RelicEffectModifyCharacterMaxHealthPerRarityTypeTrigger](#reliceffectmodifycharactermaxhealthperraritytypetrigger)
+- [RelicEffectModifyCharacterMaxHealthPercentage](#reliceffectmodifycharactermaxhealthpercentage)
+- [RelicEffectModifyCorruptionOnCardPlayed](#reliceffectmodifycorruptiononcardplayed)
+- [RelicEffectModifyCorruptionStartOfCombat](#reliceffectmodifycorruptionstartofcombat)
+- [RelicEffectModifyDraftSkip](#reliceffectmodifydraftskip)
+- [RelicEffectModifyDragonsHoardCap](#reliceffectmodifydragonshoardcap)
+- [RelicEffectModifyDragonsHoardEndOfBattle](#reliceffectmodifydragonshoardendofbattle)
+- [RelicEffectModifyDragonsHoardStartOfCombat](#reliceffectmodifydragonshoardstartofcombat)
+- [RelicEffectModifyEnergy](#reliceffectmodifyenergy)
+- [RelicEffectModifyEnergyDuringDeployment](#reliceffectmodifyenergyduringdeployment)
+- [RelicEffectModifyEnergyOnMoonPhase](#reliceffectmodifyenergyonmoonphase)
+- [RelicEffectModifyEnergyReducingEveryTurn](#reliceffectmodifyenergyreducingeveryturn)
+- [RelicEffectModifyEnergyScaling](#reliceffectmodifyenergyscaling)
+- [RelicEffectModifyEnergyStartOfCombat](#reliceffectmodifyenergystartofcombat)
+- [RelicEffectModifyEnergyWhenFloorsOccupied](#reliceffectmodifyenergywhenfloorsoccupied)
+- [RelicEffectModifyFirstCardCostPerPile](#reliceffectmodifyfirstcardcostperpile)
+- [RelicEffectModifyFloorCapacityByTowerHealth](#reliceffectmodifyfloorcapacitybytowerhealth)
+- [RelicEffectModifyForgeUpgrade](#reliceffectmodifyforgeupgrade)
+- [RelicEffectModifyFrontInRoomCharacterMaxHealthEachTurn](#reliceffectmodifyfrontinroomcharactermaxhealtheachturn)
+- [RelicEffectModifyGoldEndOfBattle](#reliceffectmodifygoldendofbattle)
+- [RelicEffectModifyMagicPowerPerGold](#reliceffectmodifymagicpowerpergold)
+- [RelicEffectModifyMaxCorruption](#reliceffectmodifymaxcorruption)
+- [RelicEffectModifyMerchantAddGoods](#reliceffectmodifymerchantaddgoods)
+- [RelicEffectModifyMerchantAllCosts](#reliceffectmodifymerchantallcosts)
+- [RelicEffectModifyMerchantBlessingCosts](#reliceffectmodifymerchantblessingcosts)
+- [RelicEffectModifyMerchantFrontlineCosts](#reliceffectmodifymerchantfrontlinecosts)
+- [RelicEffectModifyMerchantHealingCosts](#reliceffectmodifymerchanthealingcosts)
+- [RelicEffectModifyMerchantPurgeCosts](#reliceffectmodifymerchantpurgecosts)
+- [RelicEffectModifyMerchantReplaceGoods](#reliceffectmodifymerchantreplacegoods)
+- [RelicEffectModifyMerchantRerollCosts](#reliceffectmodifymerchantrerollcosts)
+- [RelicEffectModifyMonsterCapacity](#reliceffectmodifymonstercapacity)
+- [RelicEffectModifyMonsterCost](#reliceffectmodifymonstercost)
+- [RelicEffectModifyPlayCountForExhaust](#reliceffectmodifyplaycountforexhaust)
+- [RelicEffectModifyRandomRoomCapacity](#reliceffectmodifyrandomroomcapacity)
+- [RelicEffectModifyRandomRoomCapacityAfterBattle](#reliceffectmodifyrandomroomcapacityafterbattle)
+- [RelicEffectModifyRoomCapacityOnCardPlay](#reliceffectmodifyroomcapacityoncardplay)
+- [RelicEffectModifyStatusMagnitude](#reliceffectmodifystatusmagnitude)
+- [RelicEffectModifyTargetsRandom](#reliceffectmodifytargetsrandom)
+- [RelicEffectModifyTowerMaxHealth](#reliceffectmodifytowermaxhealth)
+- [RelicEffectModifyTrainRoomCardCostIfNoUnitsOnFloor](#reliceffectmodifytrainroomcardcostifnounitsonfloor)
+- [RelicEffectModifyTrait](#reliceffectmodifytrait)
+- [RelicEffectModifyTrial](#reliceffectmodifytrial)
+- [RelicEffectModifyTrialGoldRewards](#reliceffectmodifytrialgoldrewards)
+- [RelicEffectModifyTriggerCount](#reliceffectmodifytriggercount)
+- [RelicEffectModifyUnitAbilityCooldown](#reliceffectmodifyunitabilitycooldown)
+- [RelicEffectMonsterSpellSingleToTeamTargeting](#reliceffectmonsterspellsingletoteamtargeting)
+- [RelicEffectMonstersAreAllSubtypes](#reliceffectmonstersareallsubtypes)
+- [RelicEffectMoonPhaseAlwaysActive](#reliceffectmoonphasealwaysactive)
+- [RelicEffectMultiplyAttackLate](#reliceffectmultiplyattacklate)
+- [RelicEffectMultiplyMagicPower](#reliceffectmultiplymagicpower)
+- [RelicEffectNoRespiteWaves](#reliceffectnorespitewaves)
+- [RelicEffectNull](#reliceffectnull)
+- [RelicEffectOnSpawnHeroSubstitution](#reliceffectonspawnherosubstitution)
+- [RelicEffectOnlyTooltips](#reliceffectonlytooltips)
+- [RelicEffectOverrideCardDraftClassType](#reliceffectoverridecarddraftclasstype)
+- [RelicEffectOverrideCardDraftRarity](#reliceffectoverridecarddraftrarity)
+- [RelicEffectOverridePyreHeart](#reliceffectoverridepyreheart)
+- [RelicEffectPayCardCostWithPyreHealth](#reliceffectpaycardcostwithpyrehealth)
+- [RelicEffectPaySkipCostWithPyreHealth](#reliceffectpayskipcostwithpyrehealth)
+- [RelicEffectPersistMonsterHp](#reliceffectpersistmonsterhp)
+- [RelicEffectPreventMonstersDamagingHeroes](#reliceffectpreventmonstersdamagingheroes)
+- [RelicEffectPreventStatusEffectDecay](#reliceffectpreventstatuseffectdecay)
+- [RelicEffectPurgeCards](#reliceffectpurgecards)
+- [RelicEffectPurgeCardsUntilDeckLimitMet](#reliceffectpurgecardsuntildecklimitmet)
+- [RelicEffectPurgeChampion](#reliceffectpurgechampion)
+- [RelicEffectPurgeEquipmentExhaustedMonsterCard](#reliceffectpurgeequipmentexhaustedmonstercard)
+- [RelicEffectPurgeExhaustedMonsterCard](#reliceffectpurgeexhaustedmonstercard)
+- [RelicEffectPurgeStarterDeck](#reliceffectpurgestarterdeck)
+- [RelicEffectPurgeStarterDeckMatchingFilter](#reliceffectpurgestarterdeckmatchingfilter)
+- [RelicEffectPurgeToExhaustUpgrade](#reliceffectpurgetoexhaustupgrade)
+- [RelicEffectPurify](#reliceffectpurify)
+- [RelicEffectPyreHeartResurrection](#reliceffectpyreheartresurrection)
+- [RelicEffectRandomCardCostOnDraw](#reliceffectrandomcardcostondraw)
+- [RelicEffectRandomUpgrade](#reliceffectrandomupgrade)
+- [RelicEffectRandomizeWaveOrder](#reliceffectrandomizewaveorder)
+- [RelicEffectRebalanceUnstable](#reliceffectrebalanceunstable)
+- [RelicEffectRebalanceValor](#reliceffectrebalancevalor)
+- [RelicEffectRemoveSelf](#reliceffectremoveself)
+- [RelicEffectRemoveSpellUpgradeSlot](#reliceffectremovespellupgradeslot)
+- [RelicEffectRemoveStatusEffectOnSpawn](#reliceffectremovestatuseffectonspawn)
+- [RelicEffectRemoveTempTraitFromHandAfterPlay](#reliceffectremovetemptraitfromhandafterplay)
+- [RelicEffectRemoveTempTraitPostDiscard](#reliceffectremovetemptraitpostdiscard)
+- [RelicEffectRemoveUnitUpgradeSlot](#reliceffectremoveunitupgradeslot)
+- [RelicEffectReplaceChampion](#reliceffectreplacechampion)
+- [RelicEffectRoomMonsterCapacityModifier](#reliceffectroommonstercapacitymodifier)
+- [RelicEffectScaleStatusApplicationsOnSpawn](#reliceffectscalestatusapplicationsonspawn)
+- [RelicEffectSetPyreHealthOnDeparture](#reliceffectsetpyrehealthondeparture)
+- [RelicEffectShowtime](#reliceffectshowtime)
+- [RelicEffectShuffleUnitsEndOfTurn](#reliceffectshuffleunitsendofturn)
+- [RelicEffectSortDrawPileByDrawOrder](#reliceffectsortdrawpilebydraworder)
+- [RelicEffectSpawnMonsterOnTurnStart](#reliceffectspawnmonsteronturnstart)
+- [RelicEffectSpawnRandomUnitStartOfCombat](#reliceffectspawnrandomunitstartofcombat)
+- [RelicEffectSpawnUnitFromDeck](#reliceffectspawnunitfromdeck)
+- [RelicEffectSpawnUnitStartOfCombat](#reliceffectspawnunitstartofcombat)
+- [RelicEffectSubstituteTreasureUnitOnSpawn](#reliceffectsubstitutetreasureunitonspawn)
+- [RelicEffectSuppressExhaust](#reliceffectsuppressexhaust)
+- [RelicEffectSuppressHandDiscard](#reliceffectsuppresshanddiscard)
+- [RelicEffectTowerDamageDealtGoldScaling](#reliceffecttowerdamagedealtgoldscaling)
+- [RelicEffectTowerDamageDealtModified](#reliceffecttowerdamagedealtmodified)
+- [RelicEffectTrainHealOnCardPlay](#reliceffecttrainhealoncardplay)
+- [RelicEffectTrainRoomAttachmentsAlwaysEmbedded](#reliceffecttrainroomattachmentsalwaysembedded)
+- [RelicEffectUnlockTrialSins](#reliceffectunlocktrialsins)
+- [RelicEffectUpgradeCardOnGain](#reliceffectupgradecardongain)
+- [RelicEffectUpgradeCardOnPurchasingUpgrade](#reliceffectupgradecardonpurchasingupgrade)
+- [RelicEffectUpgradeMatchingCards](#reliceffectupgradematchingcards)
+
+
 ## RelicEffectAddAllChampionsToDeck
 
 _This class has no documented parameters._
+
 
 
 ## RelicEffectAddAlliedChampionToDeck
@@ -10,11 +312,13 @@ _This class has no documented parameters._
 _This class has no documented parameters._
 
 
+
 ## RelicEffectAddAlliedChampionToDeckAndRandomUpgradeItAtLightforge
 
 ### Parameters
 
 - `paramInt`: Upgrade Count
+
 
 ## RelicEffectAddAttackCardScaling
 
@@ -24,6 +328,7 @@ _This class has no documented parameters._
 
 - `paramInt`: Stat Increase
 
+
 ## RelicEffectAddBattleCardToHand
 
 ### Parameters
@@ -31,6 +336,7 @@ _This class has no documented parameters._
 - `paramCardPool`: Card To Add^ - Randomly choose one of the cards in this pool.
 
 - `paramCardUpgradeData`: Card Upgrade
+
 
 ## RelicEffectAddBattleCardToHandOnUnitTrigger
 
@@ -48,6 +354,7 @@ _This class has no documented parameters._
 
 - `paramCardUpgradeData`: Temp Upgrade
 
+
 ## RelicEffectAddBonusCardToCardDrafts
 
 ### Parameters
@@ -56,6 +363,7 @@ _This class has no documented parameters._
 
 - `paramBool`: Apply to Single Random Card
 
+
 ## RelicEffectAddCardSetStartOfRun
 
 ### Parameters
@@ -63,6 +371,7 @@ _This class has no documented parameters._
 - `paramBool`: Do not show at start?
 
 - `paramCardSetBuilder`: Card Set Builder
+
 
 ## RelicEffectAddCardUpgradeToExpensiveCards
 
@@ -76,11 +385,13 @@ _This class has no documented parameters._
 
 - `paramBool`: Include Consume Energy Types
 
+
 ## RelicEffectAddCardsNull
 
 ### Parameters
 
 - `paramCardPool`: Card Pool
+
 
 ## RelicEffectAddCardsStartOfBattle
 
@@ -96,6 +407,7 @@ _This class has no documented parameters._
 
 - `paramBool3`: Add to Hand?
 
+
 ## RelicEffectAddCardsStartOfRun
 
 ### Parameters
@@ -108,11 +420,13 @@ _This class has no documented parameters._
 
 - `paramBool2`: Include upgrade in relic tooltip?^ - Used to show the full title and description of the optional card upgrade in the tooltip for the relic.
 
+
 ## RelicEffectAddChampionCardToHand
 
 ### Parameters
 
 - `paramRandomChampionPool`: Champion Card Pool
+
 
 ## RelicEffectAddEffectOnStatusAdded
 
@@ -128,12 +442,12 @@ _This class has no documented parameters._
 
 - `paramCardEffects`: Card Effects
 
+
 ## RelicEffectAddEffectOnUnitDeath
 
 ### Parameters
 
 - `paramInt`: From Damage Type
-
 
 **Valid values:**
 
@@ -157,6 +471,7 @@ _This class has no documented parameters._
 
 - `paramCardEffects`: Card Effects
 
+
 ## RelicEffectAddEffectOnUnitSpawn
 
 ### Parameters
@@ -167,12 +482,12 @@ _This class has no documented parameters._
 
 - `paramCardEffects`: Card Effects
 
+
 ## RelicEffectAddEffectPerPileStartOfTurn
 
 ### Parameters
 
 - `paramMinInt`: Target Card Pile^ - Pile to Count cards from
-
 
 **Valid values:**
 
@@ -196,12 +511,12 @@ _This class has no documented parameters._
 
 - `paramStatusEffects`: Status Effects
 
+
 ## RelicEffectAddEffectStartOfTurn
 
 ### Parameters
 
 - `paramInt`: Rooms Affected^ - Which Rooms will be affected when this artifact triggers
-
 
 **Valid values:**
 
@@ -213,6 +528,7 @@ _This class has no documented parameters._
 
 - `paramCardEffects`: Card Effects
 
+
 ## RelicEffectAddEquipmentLimit
 
 ### Parameters
@@ -223,11 +539,13 @@ _This class has no documented parameters._
 
 - `paramCharacterSubtype`: Character Subtypes^ - Character Subtypes
 
+
 ## RelicEffectAddGoldOnExhaust
 
 ### Parameters
 
 - `paramInt`: Gold Amount
+
 
 ## RelicEffectAddGoldOnPurge
 
@@ -237,11 +555,13 @@ _This class has no documented parameters._
 
 - `paramCardType`: Purged Card Type Filter
 
+
 ## RelicEffectAddGoldOnPyreDamage
 
 ### Parameters
 
 - `paramInt`: Gold Amount
+
 
 ## RelicEffectAddPermanentCorruptionStartOfCombat
 
@@ -251,11 +571,13 @@ _This class has no documented parameters._
 
 - `paramFloat`: Floor Index
 
+
 ## RelicEffectAddPostBattleReward
 
 ### Parameters
 
 - `paramReward`: Reward
+
 
 ## RelicEffectAddPostBattleRewardOnBossDeath
 
@@ -267,11 +589,13 @@ _This class has no documented parameters._
 
 - `paramExcludeCharacterSubtypes`: Boss Tags
 
+
 ## RelicEffectAddPrecachedBattleCardToHand
 
 ### Parameters
 
 - `paramCardPool`: Card Pool^ - Randomly choose one of the primary or allied clan cards in this pool.
+
 
 ## RelicEffectAddPyreAttackAndHealthPerCardInDeck
 
@@ -281,17 +605,20 @@ _This class has no documented parameters._
 
 - `paramInt2`: Pyre Health Bonus
 
+
 ## RelicEffectAddRelic
 
 ### Parameters
 
 - `paramRelic`: Relic
 
+
 ## RelicEffectAddRelicStartOfRun
 
 ### Parameters
 
 - `paramRelic`: Starting Relic
+
 
 ## RelicEffectAddRemoveTempUpgradeOnUnitTrigger
 
@@ -309,7 +636,6 @@ _This class has no documented parameters._
 
 - `paramInt2`: Upgrade Lifetime
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -317,9 +643,11 @@ _This class has no documented parameters._
 | 0 | TemporaryUntilEndOfBattle |
 | 1 | TemporaryUntilUnitDeath |
 
+
 ## RelicEffectAddSpellUpgradeSlot
 
 _This class has no documented parameters._
+
 
 
 ## RelicEffectAddStartingUpgradeToCardDrafts
@@ -329,6 +657,7 @@ _This class has no documented parameters._
 - `paramEnhancerPool`: Enhancer Rewards
 
 - `paramBool`: Apply to Single Random Card
+
 
 ## RelicEffectAddStartingUpgradeToUnitCards
 
@@ -340,7 +669,6 @@ _This class has no documented parameters._
 
 - `paramInt2`: Upgrade Selection Method
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -349,6 +677,7 @@ _This class has no documented parameters._
 | 1 | SelectRandomAllowMultiple |
 | 2 | SelectAll |
 
+
 ## RelicEffectAddStatusEffectMultiplier
 
 ### Parameters
@@ -356,6 +685,7 @@ _This class has no documented parameters._
 - `paramInt`: Multiplier
 
 - `paramStatusEffects`: Status Effects
+
 
 ## RelicEffectAddStatusEffectOnCorruptionAdded
 
@@ -369,6 +699,7 @@ _This class has no documented parameters._
 
 - `paramBool`: Apply Only During Monster Turn^ - If true, the status effects will only be applied if corruption is added during the monster turn.
 
+
 ## RelicEffectAddStatusEffectOnDamage
 
 ### Parameters
@@ -379,6 +710,7 @@ _This class has no documented parameters._
 
 - `paramBool`: Allow Negative
 
+
 ## RelicEffectAddStatusEffectOnEnterPyreRoom
 
 ### Parameters
@@ -388,6 +720,7 @@ _This class has no documented parameters._
 - `paramStatusEffects`: Status Effects
 
 - `paramInt`: Max Activations Per Battle
+
 
 ## RelicEffectAddStatusEffectOnEnterRoomIndex
 
@@ -400,6 +733,7 @@ _This class has no documented parameters._
 - `paramSourceTeam`: Source Team
 
 - `paramBool`: First Wave Only
+
 
 ## RelicEffectAddStatusEffectOnFirstSpawn
 
@@ -425,6 +759,7 @@ _This class has no documented parameters._
 
 - `paramCharacters`: Character Filter
 
+
 ## RelicEffectAddStatusEffectOnMoonPhase
 
 ### Parameters
@@ -441,7 +776,6 @@ _This class has no documented parameters._
 
 - `paramInt2`: Active Moon Phases^ - Phases when status effect is applied
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -449,6 +783,7 @@ _This class has no documented parameters._
 | 1 | New |
 | 2 | Full |
 | 4 | None |
+
 
 ## RelicEffectAddStatusEffectOnOtherStatusRemoved
 
@@ -459,6 +794,7 @@ _This class has no documented parameters._
 - `paramSourceTeam`: Target Team
 
 - `paramStatusEffects`: Status Effects
+
 
 ## RelicEffectAddStatusEffectOnSpawn
 
@@ -484,6 +820,7 @@ _This class has no documented parameters._
 
 - `paramCharacters`: Character Filter
 
+
 ## RelicEffectAddStatusEffectOnSpawnCov10Hack
 
 ### Parameters
@@ -502,12 +839,12 @@ _This class has no documented parameters._
 
 - `paramStatusEffects`: Status Effects
 
+
 ## RelicEffectAddStatusEffectOnStatusApplied
 
 ### Parameters
 
 - `paramInt`: Status Effect Conditions^ - Optional filters based on stack counts
-
 
 **Valid values:**
 
@@ -520,6 +857,7 @@ _This class has no documented parameters._
 - `paramSourceTeam`: Target Team
 
 - `paramStatusEffects`: Status Effects
+
 
 ## RelicEffectAddStatusEffectOnTurnStart
 
@@ -535,12 +873,12 @@ _This class has no documented parameters._
 
 - `paramBool`: Do Not Animate?
 
+
 ## RelicEffectAddStatusEffectOnUnitMoved
 
 ### Parameters
 
 - `paramInt`: Restrictions
-
 
 **Valid values:**
 
@@ -557,7 +895,6 @@ _This class has no documented parameters._
 
 - `paramInt2`: Starting Position^ - Position target moved should start from
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -567,6 +904,7 @@ _This class has no documented parameters._
 | 2 | Back |
 
 - `paramCardType`: Source Card Type^ - Card type that triggered move./n/nUse 'Invalid' for any type or card
+
 
 ## RelicEffectAddStatusEffectToTeamOnSpawn
 
@@ -586,12 +924,12 @@ _This class has no documented parameters._
 
 - `paramStatusEffects`: Status Effects
 
+
 ## RelicEffectAddStatusOnUnitMovedUpDown
 
 ### Parameters
 
 - `paramInt`: Restrictions
-
 
 **Valid values:**
 
@@ -605,6 +943,7 @@ _This class has no documented parameters._
 - `paramExcludeCharacterSubtypes`: Excluded Subtypes
 
 - `paramStatusEffects`: Status Effects^ - If more than one, a status will be selected at random
+
 
 ## RelicEffectAddTempSoloUnitUpgradeStartOfTurn
 
@@ -620,6 +959,7 @@ _This class has no documented parameters._
 
 - `paramBool`: Upgrade is Removable^ - Manages upgraded units when team size increases:<br><br>TRUE - Remove upgrade at start of turn.<br>FALSE - Leave as-is
 
+
 ## RelicEffectAddTempUpgrade
 
 ### Parameters
@@ -629,6 +969,7 @@ _This class has no documented parameters._
 - `paramCardUpgradeData`: Temp Upgrade
 
 - `paramBool`: Apply to Cardless Spawns
+
 
 ## RelicEffectAddTempUpgradeOnGoldThreshold
 
@@ -642,6 +983,7 @@ _This class has no documented parameters._
 
 - `paramCardUpgradeData`: Temp Upgrade
 
+
 ## RelicEffectAddTempUpgradePerRelic
 
 ### Parameters
@@ -652,6 +994,7 @@ _This class has no documented parameters._
 
 - `relicScalingCount`: Scaling Count
 
+
 ## RelicEffectAddTempUpgradeToCardsInHandIfCheaper
 
 ### Parameters
@@ -659,6 +1002,7 @@ _This class has no documented parameters._
 - `paramCardType`: Card Type
 
 - `paramCardUpgradeData`: Card Upgrade
+
 
 ## RelicEffectAddTempUpgradeToRandomCardInHand
 
@@ -670,6 +1014,7 @@ _This class has no documented parameters._
 
 - `paramCardUpgradeData`: Temp Upgrade
 
+
 ## RelicEffectAddTrainRoomAttachmentOnMoonPhase
 
 ### Parameters
@@ -679,7 +1024,6 @@ _This class has no documented parameters._
 - `paramCardUpgradeData`: Upgrade to Apply
 
 - `paramInt`: Starting Moon Phase^ - Set Moon Phase on start of combat.
-
 
 **Valid values:**
 
@@ -691,7 +1035,6 @@ _This class has no documented parameters._
 
 - `paramInt2`: Active Moon Phases^ - Phases when attachmemt is applied.
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -701,6 +1044,7 @@ _This class has no documented parameters._
 | 4 | None |
 
 - `paramBool`: Allowed in Pyre Room
+
 
 ## RelicEffectAddTrainRoomAttachmentOnStartOfCombat
 
@@ -714,13 +1058,13 @@ _This class has no documented parameters._
 
 - `paramInt2`: Attachment Type^ - Default = 1 per Room, Swappable<br>Embedded = 1 per Room, not Swappable<br>Unused = ?
 
-
 **Valid values:**
 
 | Value | Meaning |
 |---:|---|
 | 0 | Default |
 | 1 | Embedded |
+
 
 ## RelicEffectAddTrait
 
@@ -734,6 +1078,7 @@ _This class has no documented parameters._
 
 - `excludedTraits`: Excluded Traits
 
+
 ## RelicEffectAddTraitToHand
 
 ### Parameters
@@ -745,6 +1090,7 @@ _This class has no documented parameters._
 - `traits`: Traits
 
 - `excludedTraits`: Excluded Traits
+
 
 ## RelicEffectAddTrigger
 
@@ -760,6 +1106,7 @@ _This class has no documented parameters._
 
 - `paramCharacters`: Character Filter
 
+
 ## RelicEffectAddTriggerOnEnemySpawn
 
 ### Parameters
@@ -771,6 +1118,7 @@ _This class has no documented parameters._
 - `paramSourceTeam`: Source Team
 
 - `paramExcludeCharacterSubtypes`: Exclude Character Subtypes
+
 
 ## RelicEffectAddUnitUpgradeOnMoonPhase
 
@@ -784,7 +1132,6 @@ _This class has no documented parameters._
 
 - `paramInt2`: Active Moon Phases^ - Phases when upgrade is applied.
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -795,12 +1142,12 @@ _This class has no documented parameters._
 
 - `paramBool`: Require Equipment?
 
+
 ## RelicEffectAddUnitUpgradePerPile
 
 ### Parameters
 
 - `paramMinInt`: Target Card Pile^ - Pile to Count cards from
-
 
 **Valid values:**
 
@@ -824,11 +1171,13 @@ _This class has no documented parameters._
 
 - `paramCardUpgradeData`: Upgrade to Apply
 
+
 ## RelicEffectAddUnitUpgradeSlot
 
 ### Parameters
 
 - `paramCharacterSubtype`: Subtype^ - Optional: Only for this subtype
+
 
 ## RelicEffectAddUnitUpgradeTillEndCombatOnMooncycle
 
@@ -842,15 +1191,18 @@ _This class has no documented parameters._
 
 - `paramBool`: Require Equipment?
 
+
 ## RelicEffectAdditionalDrawDuringRelentless
 
 ### Parameters
 
 - `paramInt`: Cards to Draw
 
+
 ## RelicEffectAdditionalDrawForEnemyOccupiedFloors
 
 _This class has no documented parameters._
+
 
 
 ## RelicEffectAdditionalDrawOnTowerFullHealth
@@ -858,6 +1210,7 @@ _This class has no documented parameters._
 ### Parameters
 
 - `paramInt`: Additional Cards to Draw
+
 
 ## RelicEffectAdditionalDrawPerCardType
 
@@ -867,17 +1220,20 @@ _This class has no documented parameters._
 
 - `paramInt`: Number of Cards of Type Per +1 Draw^ - If this is 3, then if you have 8 cards of the type in your deck, you will have +2 draw.
 
+
 ## RelicEffectAdditionalForgePoints
 
 ### Parameters
 
 - `paramInt`: Additional Forge Points
 
+
 ## RelicEffectAdditionalSmeltEmber
 
 ### Parameters
 
 - `paramInt`: Additional Smelt Ember
+
 
 ## RelicEffectAdjustAttackByStatusEffect
 
@@ -889,6 +1245,7 @@ _This class has no documented parameters._
 
 - `paramInt`: Multiplier
 
+
 ## RelicEffectAdjustMixAmount
 
 ### Parameters
@@ -899,9 +1256,11 @@ _This class has no documented parameters._
 
 - `paramMinInt`: Mix amounts for additional mixes^ - For additional mixexs, how much to mix.
 
+
 ## RelicEffectAllDamageIsPiercing
 
 _This class has no documented parameters._
+
 
 
 ## RelicEffectApplyCardUpgradeOnCardTraitAdded
@@ -914,6 +1273,7 @@ _This class has no documented parameters._
 
 - `paramBool`: Remove On Discard
 
+
 ## RelicEffectApplyCardUpgradeToHandEndOfTurn
 
 ### Parameters
@@ -923,6 +1283,7 @@ _This class has no documented parameters._
 - `paramCardUpgradeData`: Card Upgrade
 
 - `paramBool`: Remove On Discard
+
 
 ## RelicEffectApplyCardUpgradeToHandEndOfTurnOnMoon
 
@@ -934,7 +1295,6 @@ _This class has no documented parameters._
 
 - `paramInt2`: Active Moon Phases^ - Phases when status effect is applied
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -943,20 +1303,24 @@ _This class has no documented parameters._
 | 2 | Full |
 | 4 | None |
 
+
 ## RelicEffectApplyExtraPyreDamage
 
 ### Parameters
 
 - `paramInt`: Damage Amount
 
+
 ## RelicEffectAutoselectTrainPath
 
 _This class has no documented parameters._
 
 
+
 ## RelicEffectBalatroBananaShake
 
 _This class has no documented parameters._
+
 
 
 ## RelicEffectBlockRoomSummon
@@ -967,7 +1331,6 @@ _This class has no documented parameters._
 
 - `paramInt`: Rooms
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -975,6 +1338,7 @@ _This class has no documented parameters._
 | 1 | Bottom |
 | 2 | Middle |
 | 4 | Top |
+
 
 ## RelicEffectBuffPyreForBossKill
 
@@ -986,6 +1350,7 @@ _This class has no documented parameters._
 
 - `paramBool`: Only Minibosses
 
+
 ## RelicEffectBumpOnTurnEnd
 
 ### Parameters
@@ -994,11 +1359,13 @@ _This class has no documented parameters._
 
 - `paramSourceTeam`: Afflicted Team
 
+
 ## RelicEffectCardDrawOnCardDraw
 
 ### Parameters
 
 - `paramInt`: Num Cards To Draw
+
 
 ## RelicEffectCardDrawOnCardPlay
 
@@ -1012,6 +1379,7 @@ _This class has no documented parameters._
 
 - `traits`: Optional Traits^ - If a trait is specified, card played must have that trait.
 
+
 ## RelicEffectCardDrawOnHeal
 
 ### Parameters
@@ -1020,12 +1388,12 @@ _This class has no documented parameters._
 
 - `paramInt`: Num Cards To Draw
 
+
 ## RelicEffectCardDrawPerPileStartOfTurn
 
 ### Parameters
 
 - `paramMinInt`: Target Card Pile^ - Pile to Count cards from
-
 
 **Valid values:**
 
@@ -1043,6 +1411,7 @@ _This class has no documented parameters._
 
 - `paramMaxInt`: Pile Count Threshold^ - Ex: 10 = draw extra card for every 10 in pile
 
+
 ## RelicEffectCardDuplicator
 
 ### Parameters
@@ -1054,6 +1423,7 @@ _This class has no documented parameters._
 - `paramCardFilter`: Card Upgrade Mask
 
 - `paramCardUpgradeData`: Card Upgrade
+
 
 ## RelicEffectCardUpgrade
 
@@ -1071,6 +1441,7 @@ _This class has no documented parameters._
 
 - `paramMaxInt`: Max Cost
 
+
 ## RelicEffectCardUpgradeRandomCardsInDeck
 
 ### Parameters
@@ -1081,9 +1452,11 @@ _This class has no documented parameters._
 
 - `paramCardUpgradeMaskData`: Upgrade Mask (optional) - see tooltip^ - Note: Mask on the individual upgrades from the upgrade pool are ignored. Make sure this mask completely covers your needs.
 
+
 ## RelicEffectCardsFromHandToDeck
 
 _This class has no documented parameters._
+
 
 
 ## RelicEffectChanceAddEffectAfterSpawn
@@ -1094,7 +1467,6 @@ _This class has no documented parameters._
 
 - `paramInt2`: Room Restriction^ - Special case handling for triggering by room per turn
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -1109,6 +1481,7 @@ _This class has no documented parameters._
 - `paramExcludeCharacterSubtypes`: Exclude Character Subtypes
 
 - `paramCardEffects`: Card Effects
+
 
 ## RelicEffectChanceAddEffectOnDamageCardPlayed
 
@@ -1118,6 +1491,7 @@ _This class has no documented parameters._
 
 - `paramCardEffects`: Card Effects
 
+
 ## RelicEffectChanceAddEffectOnSpawn
 
 ### Parameters
@@ -1125,7 +1499,6 @@ _This class has no documented parameters._
 - `paramInt`: Percent Chance
 
 - `paramInt2`: Room Restriction^ - Special case handling for triggering by room per turn
-
 
 **Valid values:**
 
@@ -1142,6 +1515,7 @@ _This class has no documented parameters._
 
 - `paramCardEffects`: Card Effects
 
+
 ## RelicEffectChanceBackToFrontOnTrigger
 
 ### Parameters
@@ -1150,11 +1524,13 @@ _This class has no documented parameters._
 
 - `appliedVfx`: Applied VFX
 
+
 ## RelicEffectChanceToDestroySelf
 
 ### Parameters
 
 - `paramInt`: Percent Chance To Destroy Relic (0-100)
+
 
 ## RelicEffectChangeFloorCapacity
 
@@ -1162,18 +1538,19 @@ _This class has no documented parameters._
 
 - `paramInt`: Additional Floor Capacity
 
+
 ## RelicEffectChangeGoldReward
 
 ### Parameters
 
 - `paramFloat`: Gold Reward Multiplier
 
+
 ## RelicEffectChangeHeroSpawnRoom
 
 ### Parameters
 
 - `paramInt2`: Heroes Starter Room
-
 
 **Valid values:**
 
@@ -1183,11 +1560,13 @@ _This class has no documented parameters._
 | 1 | SecondFloor |
 | 2 | ThirdFloor |
 
+
 ## RelicEffectChangeNumCardsToApplyRandomDraftEnhancerTo
 
 ### Parameters
 
 - `paramInt`: Additional Enhanced Cards
+
 
 ## RelicEffectChangeSingleFloorCapacity
 
@@ -1197,11 +1576,13 @@ _This class has no documented parameters._
 
 - `paramInt`: Capacity Amount
 
+
 ## RelicEffectChangeStartingHandSize
 
 ### Parameters
 
 - `paramInt`: Increase Or Decrease To Starting Hand Size
+
 
 ## RelicEffectChangeTraitCorruption
 
@@ -1209,20 +1590,24 @@ _This class has no documented parameters._
 
 - `paramInt`: Corruption Amount
 
+
 ## RelicEffectChangeTreasureUnitCount
 
 ### Parameters
 
 - `paramInt`: Additional Unit Count
 
+
 ## RelicEffectChooseDiscardsDrawReplacementsOnPostOpeningDraw
 
 _This class has no documented parameters._
 
 
+
 ## RelicEffectConserveEnergyEndOfTurn
 
 _This class has no documented parameters._
+
 
 
 ## RelicEffectConserveEnergyEndOfTurnFlatAmount
@@ -1231,9 +1616,11 @@ _This class has no documented parameters._
 
 - `paramInt`: Flat Amount To Conserve Across Turns
 
+
 ## RelicEffectConserveEnergyStartOfTurn
 
 _This class has no documented parameters._
+
 
 
 ## RelicEffectConserveForgePoints
@@ -1244,13 +1631,13 @@ _This class has no documented parameters._
 
 - `paramInt2`: ConserveMode
 
-
 **Valid values:**
 
 | Value | Meaning |
 |---:|---|
 | 0 | FlatMaxAmount |
 | 1 | PercentOfCurrent |
+
 
 ## RelicEffectCopyCardOnCardPlay
 
@@ -1268,17 +1655,20 @@ _This class has no documented parameters._
 
 - `paramBool2`: Exclude Champions^ - If turned on, champions do not get bonus attack.
 
+
 ## RelicEffectCopyRandomCardFromDeckEndOfBattle
 
 ### Parameters
 
 - `paramCardFilter`: Card Filter
 
+
 ## RelicEffectCorruptionOnCorruptRestrictedPlayed
 
 ### Parameters
 
 - `paramInt`: Corruption Amount
+
 
 ## RelicEffectCurrencyForPyreDamage
 
@@ -1288,6 +1678,7 @@ _This class has no documented parameters._
 
 - `paramInt`: Currency Amount
 
+
 ## RelicEffectDamageEnemyOnAscend
 
 ### Parameters
@@ -1296,6 +1687,7 @@ _This class has no documented parameters._
 
 - `appliedVfx`: Applied VFX
 
+
 ## RelicEffectDamageEnemyOnDescend
 
 ### Parameters
@@ -1303,6 +1695,7 @@ _This class has no documented parameters._
 - `paramInt`: Damage Amount
 
 - `appliedVfx`: Applied VFX
+
 
 ## RelicEffectDamageEnemyOnFriendlyTrigger
 
@@ -1322,6 +1715,7 @@ _This class has no documented parameters._
 
 - `appliedVfx`: Applied VFX
 
+
 ## RelicEffectDamageEnemyOnHeal
 
 ### Parameters
@@ -1332,6 +1726,7 @@ _This class has no documented parameters._
 
 - `appliedVfx`: Applied VFX
 
+
 ## RelicEffectDamageForNumCardsStartOfBattle
 
 ### Parameters
@@ -1339,6 +1734,7 @@ _This class has no documented parameters._
 - `paramInt`: Num cards^ - You will take damage for each card under this many cards in your deck at the start of battle.
 
 - `paramInt2`: Damage amount^ - You will take this much damage for each card under Num Cards in your deck at the start of battle.
+
 
 ## RelicEffectDamageOnCardPlayed
 
@@ -1358,6 +1754,7 @@ _This class has no documented parameters._
 
 - `paramInt2`: Required Moon Phase
 
+
 ## RelicEffectDamageOnCorruptionAdded
 
 ### Parameters
@@ -1369,6 +1766,7 @@ _This class has no documented parameters._
 - `paramTargetMode`: Target Mode
 
 - `appliedVfx`: Applied VFX
+
 
 ## RelicEffectDamageOnExhaust
 
@@ -1382,6 +1780,7 @@ _This class has no documented parameters._
 
 - `appliedVfx`: Applied VFX
 
+
 ## RelicEffectDamageOnMonsterSummoned
 
 ### Parameters
@@ -1394,11 +1793,13 @@ _This class has no documented parameters._
 
 - `appliedVfx`: Applied VFX
 
+
 ## RelicEffectDamageOnUnitAbility
 
 ### Parameters
 
 - `paramInt`: Damage Amount
+
 
 ## RelicEffectDamageOrHealUnitsEndOfTurn
 
@@ -1412,11 +1813,13 @@ _This class has no documented parameters._
 
 - `appliedVfx`: Applied VFX
 
+
 ## RelicEffectDamagePyreOnMerchantPurchase
 
 ### Parameters
 
 - `paramInt`: Damage Amount
+
 
 ## RelicEffectDamagePyreStartOfRun
 
@@ -1426,9 +1829,11 @@ _This class has no documented parameters._
 
 - `paramBool`: Percent
 
+
 ## RelicEffectDisableCharacterDespawns
 
 _This class has no documented parameters._
+
 
 
 ## RelicEffectDisableRoomPreview
@@ -1436,9 +1841,11 @@ _This class has no documented parameters._
 _This class has no documented parameters._
 
 
+
 ## RelicEffectDisableShards
 
 _This class has no documented parameters._
+
 
 
 ## RelicEffectDisableTowerHealing
@@ -1446,14 +1853,17 @@ _This class has no documented parameters._
 _This class has no documented parameters._
 
 
+
 ## RelicEffectDisableUndo
 
 _This class has no documented parameters._
 
 
+
 ## RelicEffectDisableUnitAbilities
 
 _This class has no documented parameters._
+
 
 
 ## RelicEffectDrawCardAfterEachClanPlayed
@@ -1463,6 +1873,7 @@ _This class has no documented parameters._
 - `paramInt2`: Num Cards to Draw
 
 - `paramBool`: Draw Card Next Turn
+
 
 ## RelicEffectDrawCardAndGainEmberOnDrawType
 
@@ -1476,6 +1887,7 @@ _This class has no documented parameters._
 
 - `paramInt2`: Num Cards to Draw
 
+
 ## RelicEffectDrawOnCardPurged
 
 ### Parameters
@@ -1484,11 +1896,13 @@ _This class has no documented parameters._
 
 - `paramCardType`: Purged Card Type Filter
 
+
 ## RelicEffectDrawOnCorruptionAdded
 
 ### Parameters
 
 - `paramInt`: Num Cards
+
 
 ## RelicEffectDrawOnPreOpeningDraw
 
@@ -1506,6 +1920,7 @@ _This class has no documented parameters._
 
 - `paramCardUpgradeData`: Card Upgrade^ - Optional upgrade to apply to drawn cards
 
+
 ## RelicEffectDrawOnPreOpeningDrawCascade
 
 ### Parameters
@@ -1522,6 +1937,7 @@ _This class has no documented parameters._
 
 - `paramCardUpgradeData`: Card Upgrade^ - Optional upgrade to apply to drawn cards
 
+
 ## RelicEffectDrawOnTrigger
 
 ### Parameters
@@ -1536,14 +1952,17 @@ _This class has no documented parameters._
 
 - `paramBool`: Hide Character Notification
 
+
 ## RelicEffectDrawToMaxStartOfCombat
 
 _This class has no documented parameters._
 
 
+
 ## RelicEffectEatMorselOnMorselPlayed
 
 _This class has no documented parameters._
+
 
 
 ## RelicEffectEmberOnUnitTrigger
@@ -1558,17 +1977,20 @@ _This class has no documented parameters._
 
 - `paramCharacterSubtype`: Subtype
 
+
 ## RelicEffectEnableSpecialCharacters
 
 ### Parameters
 
 - `paramSpecialCharacterType`: Special Character Type
 
+
 ## RelicEffectEndlessScalingOnSpawn
 
 ### Parameters
 
 - `paramExcludeCharacterSubtypes`: Excluded Subtypes
+
 
 ## RelicEffectEnergyAndCardDrawOnCardPlaySequence
 
@@ -1578,6 +2000,7 @@ _This class has no documented parameters._
 
 - `paramInt2`: Card Draw Count
 
+
 ## RelicEffectEnergyAndCardDrawOnUnitSpawned
 
 ### Parameters
@@ -1586,11 +2009,13 @@ _This class has no documented parameters._
 
 - `paramSourceTeam`: Team Filter
 
+
 ## RelicEffectEnergyOnCardEarlyDiscard
 
 ### Parameters
 
 - `paramInt`: Energy
+
 
 ## RelicEffectEnergyOnCardPlay
 
@@ -1600,6 +2025,7 @@ _This class has no documented parameters._
 
 - `paramCardType`: Played Card Type Filter
 
+
 ## RelicEffectEnergyOnCardPurged
 
 ### Parameters
@@ -1608,11 +2034,13 @@ _This class has no documented parameters._
 
 - `paramCardType`: Purged Card Type Filter
 
+
 ## RelicEffectEnergyOnCorruptRestrictedPlayed
 
 ### Parameters
 
 - `paramInt`: Energy Amount
+
 
 ## RelicEffectEnergyOnUnitSpawned
 
@@ -1622,6 +2050,7 @@ _This class has no documented parameters._
 
 - `paramSourceTeam`: Team Filter
 
+
 ## RelicEffectEnhanceOnCardDiscarded
 
 ### Parameters
@@ -1630,15 +2059,18 @@ _This class has no documented parameters._
 
 - `paramCardType`: Discarded Card Type Filter
 
+
 ## RelicEffectEnhanceOnMonsterExhausted
 
 ### Parameters
 
 - `paramCardUpgradeData`: Card Upgrade
 
+
 ## RelicEffectExtraChampionUpgrades
 
 _This class has no documented parameters._
+
 
 
 ## RelicEffectExtraSpawnsFirstUnitPerTurn
@@ -1649,12 +2081,12 @@ _This class has no documented parameters._
 
 - `paramSourceTeam`: Team Filter
 
+
 ## RelicEffectFirstRoomCardIsPlayedOnAllFloors
 
 ### Parameters
 
 - `paramInt2`: Attachment Type^ - Default = 1 per Room, Swappable<br>Embedded = 1 per Room, not Swappable<br>Unused = ?
-
 
 **Valid values:**
 
@@ -1663,11 +2095,13 @@ _This class has no documented parameters._
 | 0 | Default |
 | 1 | Embedded |
 
+
 ## RelicEffectForceBonusEnemyCovenant
 
 ### Parameters
 
 - `paramCovenant`: Covenant
+
 
 ## RelicEffectForgeEndOfTurn
 
@@ -1681,7 +2115,6 @@ _This class has no documented parameters._
 
 - `paramInt2`: Forge Target Mode^ - How valid Hand/Deck Pile cards should be targeted
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -1695,13 +2128,13 @@ _This class has no documented parameters._
 
 - `paramInt3`: Upgrade Lifetime
 
-
 **Valid values:**
 
 | Value | Meaning |
 |---:|---|
 | 0 | TemporaryUntilEndOfBattle |
 | 1 | Permanent |
+
 
 ## RelicEffectForgeEndOfTurnPerEmber
 
@@ -1715,7 +2148,6 @@ _This class has no documented parameters._
 
 - `paramInt2`: Forge Target Mode^ - How valid Hand/Deck Pile cards should be targeted
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -1729,7 +2161,6 @@ _This class has no documented parameters._
 
 - `paramInt3`: Upgrade Lifetime
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -1737,11 +2168,13 @@ _This class has no documented parameters._
 | 0 | TemporaryUntilEndOfBattle |
 | 1 | Permanent |
 
+
 ## RelicEffectFreezeRandomCards
 
 ### Parameters
 
 - `paramInt`: Num Cards
+
 
 ## RelicEffectGainEmberAfterEachClanPlayed
 
@@ -1749,17 +2182,20 @@ _This class has no documented parameters._
 
 - `paramInt`: Ember Amount
 
+
 ## RelicEffectGetCardCopiesOnDeck
 
 ### Parameters
 
 - `paramInt`: Num Card Copies When Added To Deck
 
+
 ## RelicEffectGoldForPyreHealthOnDeparture
 
 ### Parameters
 
 - `paramInt`: Gold for Above Health
+
 
 ## RelicEffectGoldOnTrigger
 
@@ -1775,6 +2211,7 @@ _This class has no documented parameters._
 
 - `appliedVfx`: Applied VFX
 
+
 ## RelicEffectGoldOnTriggerScaledByStatusCount
 
 ### Parameters
@@ -1789,11 +2226,13 @@ _This class has no documented parameters._
 
 - `appliedVfx`: Applied VFX
 
+
 ## RelicEffectGrantRewardStartOfRun
 
 ### Parameters
 
 - `paramGrantableReward`: Reward
+
 
 ## RelicEffectHealEnemyOnAscend
 
@@ -1803,6 +2242,7 @@ _This class has no documented parameters._
 
 - `paramExcludeCharacterSubtypes`: Exclude Character Subtypes
 
+
 ## RelicEffectHealEnemyOnDescend
 
 ### Parameters
@@ -1810,6 +2250,7 @@ _This class has no documented parameters._
 - `paramInt`: Heal Amount
 
 - `paramExcludeCharacterSubtypes`: Exclude Character Subtypes
+
 
 ## RelicEffectHealOnMoonPhase
 
@@ -1825,7 +2266,6 @@ _This class has no documented parameters._
 
 - `paramInt2`: Active Moon Phases^ - Phases when healing is applied
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -1834,6 +2274,7 @@ _This class has no documented parameters._
 | 2 | Full |
 | 4 | None |
 
+
 ## RelicEffectHealStartOfTurn
 
 ### Parameters
@@ -1841,7 +2282,6 @@ _This class has no documented parameters._
 - `paramInt`: Max Turns To Heal
 
 - `paramInt2`: Healing Behavior^ - How Much Heal Applied
-
 
 **Valid values:**
 
@@ -1856,6 +2296,7 @@ _This class has no documented parameters._
 
 - `paramCharacterSubtype`: Target Subtype
 
+
 ## RelicEffectHealTrainOnPyreKill
 
 ### Parameters
@@ -1864,15 +2305,18 @@ _This class has no documented parameters._
 
 - `appliedVfx`: Applied VFX
 
+
 ## RelicEffectHealthChangeOnExhaust
 
 ### Parameters
 
 - `paramInt`: HP Change
 
+
 ## RelicEffectIncantTriggeredByUnitAbilities
 
 _This class has no documented parameters._
+
 
 
 ## RelicEffectIncreasePyreAttack
@@ -1881,11 +2325,13 @@ _This class has no documented parameters._
 
 - `paramInt2`: Pyre Attack Upgrade Index
 
+
 ## RelicEffectIncreasePyreAttackFlat
 
 ### Parameters
 
 - `paramInt`: Attack
+
 
 ## RelicEffectIncreasePyreHealth
 
@@ -1893,17 +2339,20 @@ _This class has no documented parameters._
 
 - `paramInt2`: Pyre Health Upgrade Index
 
+
 ## RelicEffectIncreasePyreHealthFlat
 
 ### Parameters
 
 - `paramInt`: Health
 
+
 ## RelicEffectModifyBackInRoomCharacterMaxAttackEachTurn
 
 ### Parameters
 
 - `paramInt`: Attack Modifier
+
 
 ## RelicEffectModifyCardAttack
 
@@ -1931,6 +2380,7 @@ _This class has no documented parameters._
 
 - `paramCardFilter`: Card Filter^ - Optional filter applied before all other checks on target cards
 
+
 ## RelicEffectModifyCardCostIfNoUpgrades
 
 ### Parameters
@@ -1938,6 +2388,7 @@ _This class has no documented parameters._
 - `paramInt`: Cost Change Amount
 
 - `paramCardType`: Exclusive Card Type^ - Optional Filter for Specific Card Type
+
 
 ## RelicEffectModifyCardDraftRarity
 
@@ -1947,11 +2398,13 @@ _This class has no documented parameters._
 
 - `paramRarityMultipliers`: Rarity Multipliers^ - How much to multiply the BalanceData value of this rarity type.
 
+
 ## RelicEffectModifyCardHealingPower
 
 ### Parameters
 
 - `paramInt`: Healing Modifier
+
 
 ## RelicEffectModifyCardHealth
 
@@ -1969,6 +2422,7 @@ _This class has no documented parameters._
 
 - `paramBool`: Multiply by Upgrade Count^ - Multiplies the amount by the number of permanent upgrades on the card.
 
+
 ## RelicEffectModifyCardHealthPerRarityType
 
 ### Parameters
@@ -1979,6 +2433,7 @@ _This class has no documented parameters._
 
 - `paramCardRarityType`: Card Rarity Filter^ - The type of card that scales with rarity.
 
+
 ## RelicEffectModifyCardMagicPowerOnCardPlayed
 
 ### Parameters
@@ -1987,11 +2442,13 @@ _This class has no documented parameters._
 
 - `traits`: Required Traits^ - A card with this trait will get more power when it's played.
 
+
 ## RelicEffectModifyCardMagicalPower
 
 ### Parameters
 
 - `paramInt`: Power Modifier
+
 
 ## RelicEffectModifyCardMagicalPowerScaling
 
@@ -2001,11 +2458,13 @@ _This class has no documented parameters._
 
 - `paramCardType`: Card Type^ - Multiplies power by the number of this type of card you have in your deck.
 
+
 ## RelicEffectModifyCardPlayedCostStat
 
 ### Parameters
 
 - `paramInt`: Modifier Amount
+
 
 ## RelicEffectModifyCardTypeCost
 
@@ -2018,6 +2477,7 @@ _This class has no documented parameters._
 - `paramBool`: No Restrictions^ - TRUE - Apply cost mod regardless of the card type<br><br>FALSE - If applying to Monsters, Champs will only accept reductions
 
 - `paramCharacterSubtype`: Character Subtype^ - Optional, only applies if Card Type is 'Monster'
+
 
 ## RelicEffectModifyCharacterAttackDamage
 
@@ -2039,6 +2499,7 @@ _This class has no documented parameters._
 
 - `paramCardUpgradeData`: Card Upgrade
 
+
 ## RelicEffectModifyCharacterAttackOrHealthPercentage
 
 ### Parameters
@@ -2050,6 +2511,7 @@ _This class has no documented parameters._
 - `paramBool`: Apply to Health?
 
 - `paramCharacterSubtype`: Character subtype
+
 
 ## RelicEffectModifyCharacterMaxHealth
 
@@ -2063,6 +2525,7 @@ _This class has no documented parameters._
 
 - `paramTrigger`: Trigger
 
+
 ## RelicEffectModifyCharacterMaxHealthPerRarityType
 
 ### Parameters
@@ -2072,6 +2535,7 @@ _This class has no documented parameters._
 - `paramInt`: Scaling Amount
 
 - `paramCardRarityType`: Card Rarity Filter^ - The type of card that scales with rarity.
+
 
 ## RelicEffectModifyCharacterMaxHealthPerRarityTypeTrigger
 
@@ -2085,6 +2549,7 @@ _This class has no documented parameters._
 
 - `paramTrigger`: Trigger
 
+
 ## RelicEffectModifyCharacterMaxHealthPercentage
 
 ### Parameters
@@ -2097,6 +2562,7 @@ _This class has no documented parameters._
 
 - `paramTrigger`: Trigger
 
+
 ## RelicEffectModifyCorruptionOnCardPlayed
 
 ### Parameters
@@ -2105,11 +2571,13 @@ _This class has no documented parameters._
 
 - `traits`: Required Traits
 
+
 ## RelicEffectModifyCorruptionStartOfCombat
 
 ### Parameters
 
 - `paramInt`: Corruption Modifier
+
 
 ## RelicEffectModifyDraftSkip
 
@@ -2123,11 +2591,13 @@ _This class has no documented parameters._
 
 - `paramInt2`: Pyre Health For Skipping
 
+
 ## RelicEffectModifyDragonsHoardCap
 
 ### Parameters
 
 - `paramInt`: Adjust Dragons Hoard Cap
+
 
 ## RelicEffectModifyDragonsHoardEndOfBattle
 
@@ -2137,11 +2607,13 @@ _This class has no documented parameters._
 
 - `paramBool`: Require No Pyre Damage?
 
+
 ## RelicEffectModifyDragonsHoardStartOfCombat
 
 ### Parameters
 
 - `paramInt`: Dragons Hoard Amount
+
 
 ## RelicEffectModifyEnergy
 
@@ -2149,11 +2621,13 @@ _This class has no documented parameters._
 
 - `paramInt`: Energy
 
+
 ## RelicEffectModifyEnergyDuringDeployment
 
 ### Parameters
 
 - `paramInt`: Energy Amount
+
 
 ## RelicEffectModifyEnergyOnMoonPhase
 
@@ -2163,7 +2637,6 @@ _This class has no documented parameters._
 
 - `paramInt2`: Active Moon Phases^ - Phases when energy is modified.
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -2171,6 +2644,7 @@ _This class has no documented parameters._
 | 1 | New |
 | 2 | Full |
 | 4 | None |
+
 
 ## RelicEffectModifyEnergyReducingEveryTurn
 
@@ -2182,6 +2656,7 @@ _This class has no documented parameters._
 
 - `paramBool`: Allow During Deployment Phase
 
+
 ## RelicEffectModifyEnergyScaling
 
 ### Parameters
@@ -2192,11 +2667,13 @@ _This class has no documented parameters._
 
 - `paramCardType`: Card Type
 
+
 ## RelicEffectModifyEnergyStartOfCombat
 
 ### Parameters
 
 - `paramInt`: Energy Amount
+
 
 ## RelicEffectModifyEnergyWhenFloorsOccupied
 
@@ -2208,12 +2685,12 @@ _This class has no documented parameters._
 
 - `paramInt`: Bonus at Capacity Threshold
 
+
 ## RelicEffectModifyFirstCardCostPerPile
 
 ### Parameters
 
 - `paramMinInt`: Target Card Pile^ - Pile to Count cards from
-
 
 **Valid values:**
 
@@ -2233,6 +2710,7 @@ _This class has no documented parameters._
 
 - `paramCardType`: Card Type
 
+
 ## RelicEffectModifyFloorCapacityByTowerHealth
 
 ### Parameters
@@ -2243,17 +2721,20 @@ _This class has no documented parameters._
 
 - `paramFloat`: Pyre Health Percentage
 
+
 ## RelicEffectModifyForgeUpgrade
 
 ### Parameters
 
 - `paramCardUpgradeData`: Forge Upgrade Mod^ - Upgrade applied additively to the default Forge Upgrade (and scaled by Forge Points)
 
+
 ## RelicEffectModifyFrontInRoomCharacterMaxHealthEachTurn
 
 ### Parameters
 
 - `paramCardUpgradeData`: Card Upgrade
+
 
 ## RelicEffectModifyGoldEndOfBattle
 
@@ -2263,6 +2744,7 @@ _This class has no documented parameters._
 
 - `paramBool`: Require No Pyre Damage?
 
+
 ## RelicEffectModifyMagicPowerPerGold
 
 ### Parameters
@@ -2271,11 +2753,13 @@ _This class has no documented parameters._
 
 - `paramInt2`: Gold Divisor
 
+
 ## RelicEffectModifyMaxCorruption
 
 ### Parameters
 
 - `paramInt`: Corruption Amount
+
 
 ## RelicEffectModifyMerchantAddGoods
 
@@ -2287,11 +2771,13 @@ _This class has no documented parameters._
 
 - `paramBool`: Once Per Visit
 
+
 ## RelicEffectModifyMerchantAllCosts
 
 ### Parameters
 
 - `paramFloat`: Additional Cost Multiplier
+
 
 ## RelicEffectModifyMerchantBlessingCosts
 
@@ -2299,17 +2785,20 @@ _This class has no documented parameters._
 
 - `paramFloat`: Additional Cost Multiplier
 
+
 ## RelicEffectModifyMerchantFrontlineCosts
 
 ### Parameters
 
 - `paramFloat`: Additional Cost Multiplier
 
+
 ## RelicEffectModifyMerchantHealingCosts
 
 ### Parameters
 
 - `paramFloat`: Additional Cost Multiplier
+
 
 ## RelicEffectModifyMerchantPurgeCosts
 
@@ -2319,6 +2808,7 @@ _This class has no documented parameters._
 
 - `paramBool`: Activate Secondary Costs
 
+
 ## RelicEffectModifyMerchantReplaceGoods
 
 ### Parameters
@@ -2327,11 +2817,13 @@ _This class has no documented parameters._
 
 - `paramReward2`: Replacement
 
+
 ## RelicEffectModifyMerchantRerollCosts
 
 ### Parameters
 
 - `paramFloat`: Additional Cost Multiplier
+
 
 ## RelicEffectModifyMonsterCapacity
 
@@ -2345,6 +2837,7 @@ _This class has no documented parameters._
 
 - `paramBool`: Modify All?
 
+
 ## RelicEffectModifyMonsterCost
 
 ### Parameters
@@ -2355,11 +2848,13 @@ _This class has no documented parameters._
 
 - `paramInt`: Cost Modifier
 
+
 ## RelicEffectModifyPlayCountForExhaust
 
 ### Parameters
 
 - `paramInt`: Play Count For Exhaust Modifier
+
 
 ## RelicEffectModifyRandomRoomCapacity
 
@@ -2367,11 +2862,13 @@ _This class has no documented parameters._
 
 - `paramInt`: Capacity Amount
 
+
 ## RelicEffectModifyRandomRoomCapacityAfterBattle
 
 ### Parameters
 
 - `paramInt`: Capacity Amount
+
 
 ## RelicEffectModifyRoomCapacityOnCardPlay
 
@@ -2380,6 +2877,7 @@ _This class has no documented parameters._
 - `paramInt`: Capacity Amount
 
 - `paramCardType`: Played Card Type Filter
+
 
 ## RelicEffectModifyStatusMagnitude
 
@@ -2391,11 +2889,13 @@ _This class has no documented parameters._
 
 - `paramInt`: Modifier Amount
 
+
 ## RelicEffectModifyTargetsRandom
 
 ### Parameters
 
 - `paramCardFilter`: Card Filter
+
 
 ## RelicEffectModifyTowerMaxHealth
 
@@ -2403,11 +2903,13 @@ _This class has no documented parameters._
 
 - `paramInt`: Health Amount
 
+
 ## RelicEffectModifyTrainRoomCardCostIfNoUnitsOnFloor
 
 ### Parameters
 
 - `paramInt`: Cost Reduction
+
 
 ## RelicEffectModifyTrait
 
@@ -2421,17 +2923,20 @@ _This class has no documented parameters._
 
 - `targetCardTraitParam`: Target Card Trait
 
+
 ## RelicEffectModifyTrial
 
 ### Parameters
 
 - `paramBool`: Force Trial On
 
+
 ## RelicEffectModifyTrialGoldRewards
 
 ### Parameters
 
 - `paramInt`: Additional Gold Percent
+
 
 ## RelicEffectModifyTriggerCount
 
@@ -2447,6 +2952,7 @@ _This class has no documented parameters._
 
 - `cardTriggers`: Excluded Card Triggers
 
+
 ## RelicEffectModifyUnitAbilityCooldown
 
 ### Parameters
@@ -2455,7 +2961,6 @@ _This class has no documented parameters._
 
 - `paramInt2`: Applicable Unit Types
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -2463,14 +2968,17 @@ _This class has no documented parameters._
 | 1 | RegularUnits |
 | 2 | PyreHeart |
 
+
 ## RelicEffectMonsterSpellSingleToTeamTargeting
 
 _This class has no documented parameters._
 
 
+
 ## RelicEffectMonstersAreAllSubtypes
 
 _This class has no documented parameters._
+
 
 
 ## RelicEffectMoonPhaseAlwaysActive
@@ -2479,7 +2987,6 @@ _This class has no documented parameters._
 
 - `paramInt`: Moon Phase Active
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -2487,6 +2994,7 @@ _This class has no documented parameters._
 | 1 | New |
 | 2 | Full |
 | 4 | None |
+
 
 ## RelicEffectMultiplyAttackLate
 
@@ -2498,20 +3006,24 @@ _This class has no documented parameters._
 
 - `paramBool`: Ignore Champion
 
+
 ## RelicEffectMultiplyMagicPower
 
 ### Parameters
 
 - `paramInt`: Power Multiplier
 
+
 ## RelicEffectNoRespiteWaves
 
 _This class has no documented parameters._
 
 
+
 ## RelicEffectNull
 
 _This class has no documented parameters._
+
 
 
 ## RelicEffectOnSpawnHeroSubstitution
@@ -2520,18 +3032,19 @@ _This class has no documented parameters._
 
 - `paramCharacterSubstitution`: Substitution
 
+
 ## RelicEffectOnlyTooltips
 
 ### Parameters
 
 - `paramCharacters`: Tooltip Character
 
+
 ## RelicEffectOverrideCardDraftClassType
 
 ### Parameters
 
 - `paramInt`: Replace Type
-
 
 **Valid values:**
 
@@ -2543,7 +3056,6 @@ _This class has no documented parameters._
 
 - `paramInt2`: Override With Type
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -2552,11 +3064,13 @@ _This class has no documented parameters._
 | 2 | SubClass |
 | 4 | NonClass |
 
+
 ## RelicEffectOverrideCardDraftRarity
 
 ### Parameters
 
 - `paramCardRarityType`: Rarity Override^ - The rarity level to force on drafts
+
 
 ## RelicEffectOverridePyreHeart
 
@@ -2564,15 +3078,18 @@ _This class has no documented parameters._
 
 - `paramCharacters`: Replacement pyre heart
 
+
 ## RelicEffectPayCardCostWithPyreHealth
 
 ### Parameters
 
 - `paramInt`: Health for Energy Cost Scale^ - e.g. Scale=3 means if it costs 1 Ember, it takes 3 Pyre Health
 
+
 ## RelicEffectPaySkipCostWithPyreHealth
 
 _This class has no documented parameters._
+
 
 
 ## RelicEffectPersistMonsterHp
@@ -2581,9 +3098,11 @@ _This class has no documented parameters._
 
 - `paramCharacterSubtype`: Required Subtype
 
+
 ## RelicEffectPreventMonstersDamagingHeroes
 
 _This class has no documented parameters._
+
 
 
 ## RelicEffectPreventStatusEffectDecay
@@ -2594,11 +3113,13 @@ _This class has no documented parameters._
 
 - `paramStatusEffects`: Status Effects
 
+
 ## RelicEffectPurgeCards
 
 ### Parameters
 
 - `paramInt`: Num Cards To Purge
+
 
 ## RelicEffectPurgeCardsUntilDeckLimitMet
 
@@ -2608,9 +3129,11 @@ _This class has no documented parameters._
 
 - `paramInt2`: Repeat Bonus Count
 
+
 ## RelicEffectPurgeChampion
 
 _This class has no documented parameters._
+
 
 
 ## RelicEffectPurgeEquipmentExhaustedMonsterCard
@@ -2618,14 +3141,17 @@ _This class has no documented parameters._
 _This class has no documented parameters._
 
 
+
 ## RelicEffectPurgeExhaustedMonsterCard
 
 _This class has no documented parameters._
 
 
+
 ## RelicEffectPurgeStarterDeck
 
 _This class has no documented parameters._
+
 
 
 ## RelicEffectPurgeStarterDeckMatchingFilter
@@ -2636,9 +3162,11 @@ _This class has no documented parameters._
 
 - `paramCardFilterSecondary`: Cards To Purge 2^ - If a card matches either filter, it will be purged
 
+
 ## RelicEffectPurgeToExhaustUpgrade
 
 _This class has no documented parameters._
+
 
 
 ## RelicEffectPurify
@@ -2649,11 +3177,13 @@ _This class has no documented parameters._
 
 - `paramCardUpgradeData`: Card Upgrade
 
+
 ## RelicEffectPyreHeartResurrection
 
 ### Parameters
 
 - `paramFloat`: Health Restore Percentage^ - A value between 0 and 1 (0.5 is 50%)
+
 
 ## RelicEffectRandomCardCostOnDraw
 
@@ -2665,6 +3195,7 @@ _This class has no documented parameters._
 
 - `paramBool`: Special Volatile Gauge Bias^ - If using special Volatile Guage bias, make values 1 and 2 twice as likely as the other numbers
 
+
 ## RelicEffectRandomUpgrade
 
 ### Parameters
@@ -2675,9 +3206,11 @@ _This class has no documented parameters._
 
 - `paramCardUpgradeData`: Card Upgrade
 
+
 ## RelicEffectRandomizeWaveOrder
 
 _This class has no documented parameters._
+
 
 
 ## RelicEffectRebalanceUnstable
@@ -2694,6 +3227,7 @@ _This class has no documented parameters._
 
 - `paramBool`: Require Only One Unit to Have Unstable on Team
 
+
 ## RelicEffectRebalanceValor
 
 ### Parameters
@@ -2704,15 +3238,18 @@ _This class has no documented parameters._
 
 - `paramMaxInt`: Armor Increase
 
+
 ## RelicEffectRemoveSelf
 
 ### Parameters
 
 - `paramInt`: Battle Count
 
+
 ## RelicEffectRemoveSpellUpgradeSlot
 
 _This class has no documented parameters._
+
 
 
 ## RelicEffectRemoveStatusEffectOnSpawn
@@ -2733,6 +3270,7 @@ _This class has no documented parameters._
 
 - `paramString`: NoCard / OnlyFromCard^ - NoCard = The status effect is only removed from characters that aren't summoned from a card. OnlyFromCard = The status effect is only removed from characters that are summoned from a card.
 
+
 ## RelicEffectRemoveTempTraitFromHandAfterPlay
 
 ### Parameters
@@ -2747,6 +3285,7 @@ _This class has no documented parameters._
 
 - `excludedTraits`: Additional Traits that Trigger
 
+
 ## RelicEffectRemoveTempTraitPostDiscard
 
 ### Parameters
@@ -2757,9 +3296,11 @@ _This class has no documented parameters._
 
 - `traits`: Traits
 
+
 ## RelicEffectRemoveUnitUpgradeSlot
 
 _This class has no documented parameters._
+
 
 
 ## RelicEffectReplaceChampion
@@ -2768,11 +3309,13 @@ _This class has no documented parameters._
 
 - `paramCardPool`: Champion Pool
 
+
 ## RelicEffectRoomMonsterCapacityModifier
 
 ### Parameters
 
 - `paramInt`: New Capacity
+
 
 ## RelicEffectScaleStatusApplicationsOnSpawn
 
@@ -2790,11 +3333,13 @@ _This class has no documented parameters._
 
 - `paramStatusEffects`: Statuses to Scale
 
+
 ## RelicEffectSetPyreHealthOnDeparture
 
 ### Parameters
 
 - `paramInt`: Health Amount
+
 
 ## RelicEffectShowtime
 
@@ -2804,9 +3349,11 @@ _This class has no documented parameters._
 
 - `paramCardUpgradeData`: Hidden Train Room
 
+
 ## RelicEffectShuffleUnitsEndOfTurn
 
 _This class has no documented parameters._
+
 
 
 ## RelicEffectSortDrawPileByDrawOrder
@@ -2814,11 +3361,13 @@ _This class has no documented parameters._
 _This class has no documented parameters._
 
 
+
 ## RelicEffectSpawnMonsterOnTurnStart
 
 ### Parameters
 
 - `paramCharacters`: Characters
+
 
 ## RelicEffectSpawnRandomUnitStartOfCombat
 
@@ -2832,11 +3381,13 @@ _This class has no documented parameters._
 
 - `paramCharacters`: Hero Characters^ - If team is Heroes, chooses a random character from this list.
 
+
 ## RelicEffectSpawnUnitFromDeck
 
 ### Parameters
 
 - `paramInt`: Room Index
+
 
 ## RelicEffectSpawnUnitStartOfCombat
 
@@ -2848,11 +3399,13 @@ _This class has no documented parameters._
 
 - `paramCharacters`: Characters
 
+
 ## RelicEffectSubstituteTreasureUnitOnSpawn
 
 ### Parameters
 
 - `paramCharacterSubstitution`: Substitution
+
 
 ## RelicEffectSuppressExhaust
 
@@ -2862,9 +3415,11 @@ _This class has no documented parameters._
 
 - `paramCardType`: Card Type
 
+
 ## RelicEffectSuppressHandDiscard
 
 _This class has no documented parameters._
+
 
 
 ## RelicEffectTowerDamageDealtGoldScaling
@@ -2873,11 +3428,13 @@ _This class has no documented parameters._
 
 - `paramInt`: Gold Per Damage^ - Pyre will add gold divided by this amount to its attack.
 
+
 ## RelicEffectTowerDamageDealtModified
 
 ### Parameters
 
 - `paramInt`: Damage Modifier^ - Pyre will add this amount to the damage it's dealing.
+
 
 ## RelicEffectTrainHealOnCardPlay
 
@@ -2889,14 +3446,17 @@ _This class has no documented parameters._
 
 - `paramCardType`: Card Type
 
+
 ## RelicEffectTrainRoomAttachmentsAlwaysEmbedded
 
 _This class has no documented parameters._
 
 
+
 ## RelicEffectUnlockTrialSins
 
 _This class has no documented parameters._
+
 
 
 ## RelicEffectUpgradeCardOnGain
@@ -2905,11 +3465,13 @@ _This class has no documented parameters._
 
 - `paramCardUpgradeData`: Upgrade
 
+
 ## RelicEffectUpgradeCardOnPurchasingUpgrade
 
 ### Parameters
 
 - `paramCardUpgradeData`: Upgrade
+
 
 ## RelicEffectUpgradeMatchingCards
 

@@ -1,11 +1,92 @@
 # CardTrait
 
+## Table of Contents
+
+- [CardTraitAddCardUpgradeOnMoonPhase](#cardtraitaddcardupgradeonmoonphase)
+- [CardTraitAddDamagePerStatusEffect](#cardtraitadddamageperstatuseffect)
+- [CardTraitAddMagicPowerToAttackDamage](#cardtraitaddmagicpowertoattackdamage)
+- [CardTraitAllowUpgradeOnCardType](#cardtraitallowupgradeoncardtype)
+- [CardTraitCopyOnPlay](#cardtraitcopyonplay)
+- [CardTraitCorruptRestricted](#cardtraitcorruptrestricted)
+- [CardTraitCorruptState](#cardtraitcorruptstate)
+- [CardTraitCostReduceCharactersInTowerState](#cardtraitcostreducecharactersintowerstate)
+- [CardTraitCraftedSpike](#cardtraitcraftedspike)
+- [CardTraitDamageOverflow](#cardtraitdamageoverflow)
+- [CardTraitDistinct](#cardtraitdistinct)
+- [CardTraitDrawInDeploymentPhase](#cardtraitdrawindeploymentphase)
+- [CardTraitDrawOnPlay](#cardtraitdrawonplay)
+- [CardTraitDummy](#cardtraitdummy)
+- [CardTraitEphemeral](#cardtraitephemeral)
+- [CardTraitExhaustState](#cardtraitexhauststate)
+- [CardTraitFreeze](#cardtraitfreeze)
+- [CardTraitGraftedEquipment](#cardtraitgraftedequipment)
+- [CardTraitHeavy](#cardtraitheavy)
+- [CardTraitIgnoreArmor](#cardtraitignorearmor)
+- [CardTraitIncreaseCostOfCardsInHand](#cardtraitincreasecostofcardsinhand)
+- [CardTraitInfusion](#cardtraitinfusion)
+- [CardTraitInscryptionCorpseEater](#cardtraitinscryptioncorpseeater)
+- [CardTraitIntrinsicState](#cardtraitintrinsicstate)
+- [CardTraitJuice](#cardtraitjuice)
+- [CardTraitJuice3](#cardtraitjuice3)
+- [CardTraitJuice4](#cardtraitjuice4)
+- [CardTraitLevelMonsterState](#cardtraitlevelmonsterstate)
+- [CardTraitLimitedRange](#cardtraitlimitedrange)
+- [CardTraitMagneticState](#cardtraitmagneticstate)
+- [CardTraitModifyArmorOnHit](#cardtraitmodifyarmoronhit)
+- [CardTraitModifyCardTriggerSlayFireCount](#cardtraitmodifycardtriggerslayfirecount)
+- [CardTraitModifyDragonsHoardCap](#cardtraitmodifydragonshoardcap)
+- [CardTraitMultiplyDamagePerStatusEffect](#cardtraitmultiplydamageperstatuseffect)
+- [CardTraitPermafrost](#cardtraitpermafrost)
+- [CardTraitPersistent](#cardtraitpersistent)
+- [CardTraitRefine](#cardtraitrefine)
+- [CardTraitResetFullCostReductionUpgrades](#cardtraitresetfullcostreductionupgrades)
+- [CardTraitRetain](#cardtraitretain)
+- [CardTraitReturnToHandEquipment](#cardtraitreturntohandequipment)
+- [CardTraitSalvage](#cardtraitsalvage)
+- [CardTraitScalingAddCardUpgradeAtDragonsHoardThreshold](#cardtraitscalingaddcardupgradeatdragonshoardthreshold)
+- [CardTraitScalingAddCards](#cardtraitscalingaddcards)
+- [CardTraitScalingAddDamage](#cardtraitscalingadddamage)
+- [CardTraitScalingAddDamagePerCard](#cardtraitscalingadddamagepercard)
+- [CardTraitScalingAddEffectApplications](#cardtraitscalingaddeffectapplications)
+- [CardTraitScalingAddEnergy](#cardtraitscalingaddenergy)
+- [CardTraitScalingAddForged](#cardtraitscalingaddforged)
+- [CardTraitScalingAddMagicPower](#cardtraitscalingaddmagicpower)
+- [CardTraitScalingAddStatusEffect](#cardtraitscalingaddstatuseffect)
+- [CardTraitScalingAdjustCapacity](#cardtraitscalingadjustcapacity)
+- [CardTraitScalingAdvanceMoonPhase](#cardtraitscalingadvancemoonphase)
+- [CardTraitScalingBuffDamage](#cardtraitscalingbuffdamage)
+- [CardTraitScalingByConsumedTempCardUpgradeToCard](#cardtraitscalingbyconsumedtempcardupgradetocard)
+- [CardTraitScalingCardDrawCountPerPile](#cardtraitscalingcarddrawcountperpile)
+- [CardTraitScalingDrawAdditionalNextTurn](#cardtraitscalingdrawadditionalnextturn)
+- [CardTraitScalingFeederRules](#cardtraitscalingfeederrules)
+- [CardTraitScalingHeal](#cardtraitscalingheal)
+- [CardTraitScalingHealTrain](#cardtraitscalinghealtrain)
+- [CardTraitScalingMagicPowerOnMoonPhase](#cardtraitscalingmagicpoweronmoonphase)
+- [CardTraitScalingReduceCost](#cardtraitscalingreducecost)
+- [CardTraitScalingRemoveStatusEffect](#cardtraitscalingremovestatuseffect)
+- [CardTraitScalingReturnConsumedCards](#cardtraitscalingreturnconsumedcards)
+- [CardTraitScalingRewardGold](#cardtraitscalingrewardgold)
+- [CardTraitScalingStatusEffectPerPile](#cardtraitscalingstatuseffectperpile)
+- [CardTraitScalingTempCardUpgradeToCard](#cardtraitscalingtempcardupgradetocard)
+- [CardTraitScalingUpgradeUnitAttack](#cardtraitscalingupgradeunitattack)
+- [CardTraitScalingUpgradeUnitHealth](#cardtraitscalingupgradeunithealth)
+- [CardTraitScalingUpgradeUnitSize](#cardtraitscalingupgradeunitsize)
+- [CardTraitScalingUpgradeUnitStatusEffect](#cardtraitscalingupgradeunitstatuseffect)
+- [CardTraitSelfPurge](#cardtraitselfpurge)
+- [CardTraitShowCardTargets](#cardtraitshowcardtargets)
+- [CardTraitSpellAffinity](#cardtraitspellaffinity)
+- [CardTraitStrongerMagicPower](#cardtraitstrongermagicpower)
+- [CardTraitTrample](#cardtraittrample)
+- [CardTraitTreasure](#cardtraittreasure)
+- [CardTraitUnplayable](#cardtraitunplayable)
+- [CardTraitUnpurgable](#cardtraitunpurgable)
+
+
 ## CardTraitAddCardUpgradeOnMoonPhase
 
 ### Parameters
 
 - `paramInt`: Active Moon Phases^ - Phases when upgrade is applied.<br><br>Upgrade will be automatically removed (including any upgrade Traits) when Out-of-Phase.
-
 
 **Valid values:**
 
@@ -16,7 +97,6 @@
 | 4 | None |
 
 - `paramInt2`: Moon Phase Modifier Mode^ - How Moon Phase Modifiers for rooms impact when upgrade is applied.<br><br>Additive - Global Phase and Modifiers are valid.<br>Exclusive - Modifiers override Global Phase<br>Ignore - Modifiers always ignored
-
 
 **Valid values:**
 
@@ -44,6 +124,7 @@
 
 - `paramTeamType`: Team
 
+
 ## CardTraitAddDamagePerStatusEffect
 
 ### Parameters
@@ -56,7 +137,6 @@
 
 - `paramInt2`: Allowed Status Types
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -65,6 +145,7 @@
 | 1 | All |
 | 2 | AllDebuffs |
 | 3 | AllBuffs |
+
 
 ## CardTraitAddMagicPowerToAttackDamage
 
@@ -82,11 +163,13 @@
 
 - `paramTeamType`: Team
 
+
 ## CardTraitAllowUpgradeOnCardType
 
 ### Parameters
 
 - `paramCardType`: Prevent Card Type
+
 
 ## CardTraitCopyOnPlay
 
@@ -96,6 +179,7 @@
 
 - `paramCardUpgradeData`: Card Upgrade
 
+
 ## CardTraitCorruptRestricted
 
 ### Parameters
@@ -104,9 +188,11 @@
 
 - `paramBool`: Check corruption amount from character room^ - The corruption amount will be checked from the room the character is in (not from the destination).
 
+
 ## CardTraitCorruptState
 
 _This class has no documented parameters._
+
 
 
 ## CardTraitCostReduceCharactersInTowerState
@@ -117,9 +203,11 @@ _This class has no documented parameters._
 
 - `paramInt`: Cost Multiplier
 
+
 ## CardTraitCraftedSpike
 
 _This class has no documented parameters._
+
 
 
 ## CardTraitDamageOverflow
@@ -127,7 +215,6 @@ _This class has no documented parameters._
 ### Parameters
 
 - `paramInt`: Overflow targets
-
 
 **Valid values:**
 
@@ -138,14 +225,17 @@ _This class has no documented parameters._
 | 2 | HeroTeam |
 | 3 | MonsterTeam |
 
+
 ## CardTraitDistinct
 
 _This class has no documented parameters._
 
 
+
 ## CardTraitDrawInDeploymentPhase
 
 _This class has no documented parameters._
+
 
 
 ## CardTraitDrawOnPlay
@@ -156,9 +246,11 @@ _This class has no documented parameters._
 
 - `paramCardUpgradeData`: Card Upgrade
 
+
 ## CardTraitDummy
 
 _This class has no documented parameters._
+
 
 
 ## CardTraitEphemeral
@@ -166,9 +258,11 @@ _This class has no documented parameters._
 _This class has no documented parameters._
 
 
+
 ## CardTraitExhaustState
 
 _This class has no documented parameters._
+
 
 
 ## CardTraitFreeze
@@ -176,9 +270,11 @@ _This class has no documented parameters._
 _This class has no documented parameters._
 
 
+
 ## CardTraitGraftedEquipment
 
 _This class has no documented parameters._
+
 
 
 ## CardTraitHeavy
@@ -186,9 +282,11 @@ _This class has no documented parameters._
 _This class has no documented parameters._
 
 
+
 ## CardTraitIgnoreArmor
 
 _This class has no documented parameters._
+
 
 
 ## CardTraitIncreaseCostOfCardsInHand
@@ -199,9 +297,11 @@ _This class has no documented parameters._
 
 - `paramCardType`: Card Type^ - Apply to this type of card in hand.
 
+
 ## CardTraitInfusion
 
 _This class has no documented parameters._
+
 
 
 ## CardTraitInscryptionCorpseEater
@@ -209,9 +309,11 @@ _This class has no documented parameters._
 _This class has no documented parameters._
 
 
+
 ## CardTraitIntrinsicState
 
 _This class has no documented parameters._
+
 
 
 ## CardTraitJuice
@@ -219,9 +321,11 @@ _This class has no documented parameters._
 _This class has no documented parameters._
 
 
+
 ## CardTraitJuice3
 
 _This class has no documented parameters._
+
 
 
 ## CardTraitJuice4
@@ -229,9 +333,11 @@ _This class has no documented parameters._
 _This class has no documented parameters._
 
 
+
 ## CardTraitLevelMonsterState
 
 _This class has no documented parameters._
+
 
 
 ## CardTraitLimitedRange
@@ -239,9 +345,11 @@ _This class has no documented parameters._
 _This class has no documented parameters._
 
 
+
 ## CardTraitMagneticState
 
 _This class has no documented parameters._
+
 
 
 ## CardTraitModifyArmorOnHit
@@ -251,6 +359,7 @@ _This class has no documented parameters._
 - `paramInt`: Max armor loss OnHit
 
 - `paramDescription`: Description
+
 
 ## CardTraitModifyCardTriggerSlayFireCount
 
@@ -272,6 +381,7 @@ _This class has no documented parameters._
 
 - `paramStatusEffects`: Status Effects
 
+
 ## CardTraitModifyDragonsHoardCap
 
 ### Parameters
@@ -290,6 +400,7 @@ _This class has no documented parameters._
 
 - `paramTeamType`: Team
 
+
 ## CardTraitMultiplyDamagePerStatusEffect
 
 ### Parameters
@@ -300,14 +411,17 @@ _This class has no documented parameters._
 
 - `paramBool`: Also Multiply by Stack Count?
 
+
 ## CardTraitPermafrost
 
 _This class has no documented parameters._
 
 
+
 ## CardTraitPersistent
 
 _This class has no documented parameters._
+
 
 
 ## CardTraitRefine
@@ -316,9 +430,11 @@ _This class has no documented parameters._
 
 - `paramInt`: Refine Bonus^ - Additional forge/ember gained when this card is Smelted.
 
+
 ## CardTraitResetFullCostReductionUpgrades
 
 _This class has no documented parameters._
+
 
 
 ## CardTraitRetain
@@ -326,14 +442,17 @@ _This class has no documented parameters._
 _This class has no documented parameters._
 
 
+
 ## CardTraitReturnToHandEquipment
 
 _This class has no documented parameters._
 
 
+
 ## CardTraitSalvage
 
 _This class has no documented parameters._
+
 
 
 ## CardTraitScalingAddCardUpgradeAtDragonsHoardThreshold
@@ -356,6 +475,7 @@ _This class has no documented parameters._
 
 - `paramTeamType`: Team
 
+
 ## CardTraitScalingAddCards
 
 ### Parameters
@@ -375,6 +495,7 @@ _This class has no documented parameters._
 - `paramStatusEffects`: Status Effects
 
 - `paramTeamType`: Team
+
 
 ## CardTraitScalingAddDamage
 
@@ -398,6 +519,7 @@ _This class has no documented parameters._
 
 - `paramTeamType`: Team
 
+
 ## CardTraitScalingAddDamagePerCard
 
 ### Parameters
@@ -420,6 +542,7 @@ _This class has no documented parameters._
 
 - `paramTeamType`: Team
 
+
 ## CardTraitScalingAddEffectApplications
 
 ### Parameters
@@ -437,6 +560,7 @@ _This class has no documented parameters._
 - `paramStatusEffects`: Status Effects
 
 - `paramTeamType`: Team
+
 
 ## CardTraitScalingAddEnergy
 
@@ -458,6 +582,7 @@ _This class has no documented parameters._
 
 - `paramTeamType`: Team
 
+
 ## CardTraitScalingAddForged
 
 ### Parameters
@@ -475,6 +600,7 @@ _This class has no documented parameters._
 - `paramStatusEffects`: Status Effects
 
 - `paramTeamType`: Team
+
 
 ## CardTraitScalingAddMagicPower
 
@@ -500,6 +626,7 @@ _This class has no documented parameters._
 
 - `paramTeamType`: Team
 
+
 ## CardTraitScalingAddStatusEffect
 
 ### Parameters
@@ -507,7 +634,6 @@ _This class has no documented parameters._
 - `paramInt`: Stacks Per Stat
 
 - `paramInt2`: Status Effect Filter^ - Which Status Effects can be affected
-
 
 **Valid values:**
 
@@ -531,6 +657,7 @@ _This class has no documented parameters._
 
 - `paramTeamType`: Team
 
+
 ## CardTraitScalingAdjustCapacity
 
 ### Parameters
@@ -548,6 +675,7 @@ _This class has no documented parameters._
 - `paramStatusEffects`: Status Effects
 
 - `paramTeamType`: Team
+
 
 ## CardTraitScalingAdvanceMoonPhase
 
@@ -567,6 +695,7 @@ _This class has no documented parameters._
 
 - `paramTeamType`: Team
 
+
 ## CardTraitScalingBuffDamage
 
 ### Parameters
@@ -585,11 +714,13 @@ _This class has no documented parameters._
 
 - `paramTeamType`: Team
 
+
 ## CardTraitScalingByConsumedTempCardUpgradeToCard
 
 ### Parameters
 
 - `paramInt`: Amount Per Stat
+
 
 ## CardTraitScalingCardDrawCountPerPile
 
@@ -598,7 +729,6 @@ _This class has no documented parameters._
 - `paramInt`: Modifier Amount
 
 - `paramInt2`: Target Card Pile^ - Pile to Count cards from
-
 
 **Valid values:**
 
@@ -618,6 +748,7 @@ _This class has no documented parameters._
 
 - `paramBool`: Apply Modifier Per Threshold^ - Scale bonus each succesive time it hits the Pile Count Threshold
 
+
 ## CardTraitScalingDrawAdditionalNextTurn
 
 ### Parameters
@@ -636,6 +767,7 @@ _This class has no documented parameters._
 
 - `paramTeamType`: Team
 
+
 ## CardTraitScalingFeederRules
 
 ### Parameters
@@ -653,6 +785,7 @@ _This class has no documented parameters._
 - `paramStatusEffects`: Status Effects
 
 - `paramTeamType`: Team
+
 
 ## CardTraitScalingHeal
 
@@ -674,6 +807,7 @@ _This class has no documented parameters._
 
 - `paramTeamType`: Team
 
+
 ## CardTraitScalingHealTrain
 
 ### Parameters
@@ -694,12 +828,12 @@ _This class has no documented parameters._
 
 - `paramTeamType`: Team
 
+
 ## CardTraitScalingMagicPowerOnMoonPhase
 
 ### Parameters
 
 - `paramInt`: Active Moon Phases^ - Phases when Magic Power is boosted.
-
 
 **Valid values:**
 
@@ -723,6 +857,7 @@ _This class has no documented parameters._
 
 - `paramTeamType`: Team
 
+
 ## CardTraitScalingReduceCost
 
 ### Parameters
@@ -740,6 +875,7 @@ _This class has no documented parameters._
 - `paramStatusEffects`: Status Effects
 
 - `paramTeamType`: Team
+
 
 ## CardTraitScalingRemoveStatusEffect
 
@@ -759,6 +895,7 @@ _This class has no documented parameters._
 
 - `paramTeamType`: Team
 
+
 ## CardTraitScalingReturnConsumedCards
 
 ### Parameters
@@ -776,6 +913,7 @@ _This class has no documented parameters._
 - `paramStatusEffects`: Status Effects
 
 - `paramTeamType`: Team
+
 
 ## CardTraitScalingRewardGold
 
@@ -795,6 +933,7 @@ _This class has no documented parameters._
 
 - `paramTeamType`: Team
 
+
 ## CardTraitScalingStatusEffectPerPile
 
 ### Parameters
@@ -802,7 +941,6 @@ _This class has no documented parameters._
 - `paramInt`: Modifier Amount
 
 - `paramInt2`: Target Card Pile^ - Pile to Count cards from
-
 
 **Valid values:**
 
@@ -824,6 +962,7 @@ _This class has no documented parameters._
 
 - `paramStatusEffects`: Status Effects^ - Status Effects that will be modified by this CardTrait
 
+
 ## CardTraitScalingTempCardUpgradeToCard
 
 ### Parameters
@@ -838,6 +977,7 @@ _This class has no documented parameters._
 
 - `paramSubtype`: Subtype
 
+
 ## CardTraitScalingUpgradeUnitAttack
 
 ### Parameters
@@ -845,7 +985,6 @@ _This class has no documented parameters._
 - `paramInt`: Stacks Per Stat
 
 - `paramInt3`: Upgrade Scaling Restriction^ - Restrictions on when to apply scaling
-
 
 **Valid values:**
 
@@ -866,6 +1005,7 @@ _This class has no documented parameters._
 
 - `paramTeamType`: Team
 
+
 ## CardTraitScalingUpgradeUnitHealth
 
 ### Parameters
@@ -873,7 +1013,6 @@ _This class has no documented parameters._
 - `paramInt`: Stacks Per Stat
 
 - `paramInt3`: Upgrade Scaling Restriction^ - Restrictions on when to apply scaling
-
 
 **Valid values:**
 
@@ -889,6 +1028,7 @@ _This class has no documented parameters._
 - `paramCardType`: Card Type
 
 - `paramSubtype`: Subtype
+
 
 ## CardTraitScalingUpgradeUnitSize
 
@@ -898,7 +1038,6 @@ _This class has no documented parameters._
 
 - `paramInt3`: Upgrade Scaling Restriction^ - Restrictions on when to apply scaling
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -913,6 +1052,7 @@ _This class has no documented parameters._
 - `paramCardType`: Card Type
 
 - `paramSubtype`: Subtype
+
 
 ## CardTraitScalingUpgradeUnitStatusEffect
 
@@ -922,7 +1062,6 @@ _This class has no documented parameters._
 
 - `paramInt3`: Upgrade Scaling Restriction^ - Restrictions on when to apply scaling
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -938,9 +1077,11 @@ _This class has no documented parameters._
 
 - `paramSubtype`: Subtype
 
+
 ## CardTraitSelfPurge
 
 _This class has no documented parameters._
+
 
 
 ## CardTraitShowCardTargets
@@ -948,9 +1089,11 @@ _This class has no documented parameters._
 _This class has no documented parameters._
 
 
+
 ## CardTraitSpellAffinity
 
 _This class has no documented parameters._
+
 
 
 ## CardTraitStrongerMagicPower
@@ -958,9 +1101,11 @@ _This class has no documented parameters._
 _This class has no documented parameters._
 
 
+
 ## CardTraitTrample
 
 _This class has no documented parameters._
+
 
 
 ## CardTraitTreasure
@@ -968,9 +1113,11 @@ _This class has no documented parameters._
 _This class has no documented parameters._
 
 
+
 ## CardTraitUnplayable
 
 _This class has no documented parameters._
+
 
 
 ## CardTraitUnpurgable

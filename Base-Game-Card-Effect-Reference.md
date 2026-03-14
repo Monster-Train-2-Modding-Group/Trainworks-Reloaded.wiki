@@ -1,11 +1,168 @@
 # CardEffect
 
+## Table of Contents
+
+- [CardEffectAddBattleCard](#cardeffectaddbattlecard)
+- [CardEffectAddBattleCardPerTarget](#cardeffectaddbattlecardpertarget)
+- [CardEffectAddCardUpgradeToUnitPerGoldSpent](#cardeffectaddcardupgradetounitpergoldspent)
+- [CardEffectAddCardUpgradeToUnits](#cardeffectaddcardupgradetounits)
+- [CardEffectAddCardUpgradeToUnitsOnMoonPhase](#cardeffectaddcardupgradetounitsonmoonphase)
+- [CardEffectAddCardUpgradeToUnitsPerDragonsHoard](#cardeffectaddcardupgradetounitsperdragonshoard)
+- [CardEffectAddCardUpgradeToUnitsPerStatusEffect](#cardeffectaddcardupgradetounitsperstatuseffect)
+- [CardEffectAddDebuffStatusEffectsFromSelf](#cardeffectadddebuffstatuseffectsfromself)
+- [CardEffectAddPermanentCardUpgradeToCardsInHand](#cardeffectaddpermanentcardupgradetocardsinhand)
+- [CardEffectAddPermanentCorruption](#cardeffectaddpermanentcorruption)
+- [CardEffectAddRunCard](#cardeffectaddruncard)
+- [CardEffectAddStatsAndStatusEffectsFromSelf](#cardeffectaddstatsandstatuseffectsfromself)
+- [CardEffectAddStatsFromSelf](#cardeffectaddstatsfromself)
+- [CardEffectAddStatusEffect](#cardeffectaddstatuseffect)
+- [CardEffectAddStatusEffectBasedOnHealth](#cardeffectaddstatuseffectbasedonhealth)
+- [CardEffectAddStatusEffectDependingOnHealthPercent](#cardeffectaddstatuseffectdependingonhealthpercent)
+- [CardEffectAddStatusEffectIfNoPlayerUnits](#cardeffectaddstatuseffectifnoplayerunits)
+- [CardEffectAddStatusEffectNextMonster](#cardeffectaddstatuseffectnextmonster)
+- [CardEffectAddStatusEffectNull](#cardeffectaddstatuseffectnull)
+- [CardEffectAddStatusEffectOnStatusThreshold](#cardeffectaddstatuseffectonstatusthreshold)
+- [CardEffectAddStatusEffectPerEnergy](#cardeffectaddstatuseffectperenergy)
+- [CardEffectAddStatusEffectPerGoldSpent](#cardeffectaddstatuseffectpergoldspent)
+- [CardEffectAddStatusEffectPerLastAttackDamage](#cardeffectaddstatuseffectperlastattackdamage)
+- [CardEffectAddStatusEffectPerMissingHp](#cardeffectaddstatuseffectpermissinghp)
+- [CardEffectAddStatusEffectPerOtherEffect](#cardeffectaddstatuseffectperothereffect)
+- [CardEffectAddStatusEffectPerSelfAttack](#cardeffectaddstatuseffectperselfattack)
+- [CardEffectAddStatusToRoomScalingByCasterStatusCount](#cardeffectaddstatustoroomscalingbycasterstatuscount)
+- [CardEffectAddTempCardUpgradeToCardsInHand](#cardeffectaddtempcardupgradetocardsinhand)
+- [CardEffectAddTempCardUpgradeToDeckScreenChosenCard](#cardeffectaddtempcardupgradetodeckscreenchosencard)
+- [CardEffectAddTempCardUpgradeToNextAddedCard](#cardeffectaddtempcardupgradetonextaddedcard)
+- [CardEffectAddTempCardUpgradeToNextDrawnCard](#cardeffectaddtempcardupgradetonextdrawncard)
+- [CardEffectAddTempCardUpgradeToRandomCardInHand](#cardeffectaddtempcardupgradetorandomcardinhand)
+- [CardEffectAddTempCardUpgradeToSpellsInDeck](#cardeffectaddtempcardupgradetospellsindeck)
+- [CardEffectAddTempCardUpgradeToUnits](#cardeffectaddtempcardupgradetounits)
+- [CardEffectAddTempCardUpgradeToUnitsWithStatusEffect](#cardeffectaddtempcardupgradetounitswithstatuseffect)
+- [CardEffectAddTempSwapStats](#cardeffectaddtempswapstats)
+- [CardEffectAddTrigger](#cardeffectaddtrigger)
+- [CardEffectAddUnitCard](#cardeffectaddunitcard)
+- [CardEffectAddUpgradeToCurrentCard](#cardeffectaddupgradetocurrentcard)
+- [CardEffectAddUpgradedCopy](#cardeffectaddupgradedcopy)
+- [CardEffectAdjustAbilityCooldown](#cardeffectadjustabilitycooldown)
+- [CardEffectAdjustAllStatusEffects](#cardeffectadjustallstatuseffects)
+- [CardEffectAdjustCorruption](#cardeffectadjustcorruption)
+- [CardEffectAdjustDragonsHoard](#cardeffectadjustdragonshoard)
+- [CardEffectAdjustDragonsHoardPerStatusEffect](#cardeffectadjustdragonshoardperstatuseffect)
+- [CardEffectAdjustEnergy](#cardeffectadjustenergy)
+- [CardEffectAdjustForgePoints](#cardeffectadjustforgepoints)
+- [CardEffectAdjustMaxHealth](#cardeffectadjustmaxhealth)
+- [CardEffectAdjustRoomCapacity](#cardeffectadjustroomcapacity)
+- [CardEffectAdjustRoomMaxCorruption](#cardeffectadjustroommaxcorruption)
+- [CardEffectAdvanceMoonPhase](#cardeffectadvancemoonphase)
+- [CardEffectApplyForgePointsToUnit](#cardeffectapplyforgepointstounit)
+- [CardEffectAttachEquipment](#cardeffectattachequipment)
+- [CardEffectAttachTrainRoomAttachment](#cardeffectattachtrainroomattachment)
+- [CardEffectAttackTargetsWithSelfUnit](#cardeffectattacktargetswithselfunit)
+- [CardEffectAttackWithUnit](#cardeffectattackwithunit)
+- [CardEffectBalatroConvertCard](#cardeffectbalatroconvertcard)
+- [CardEffectBuffDamage](#cardeffectbuffdamage)
+- [CardEffectBuffEquipment](#cardeffectbuffequipment)
+- [CardEffectBuffMaxHealth](#cardeffectbuffmaxhealth)
+- [CardEffectBump](#cardeffectbump)
+- [CardEffectChooseDiscard](#cardeffectchoosediscard)
+- [CardEffectCopyCardUpgradesToUnits](#cardeffectcopycardupgradestounits)
+- [CardEffectCopyUnits](#cardeffectcopyunits)
+- [CardEffectCraftSpike](#cardeffectcraftspike)
+- [CardEffectCreateCopyOfCardPlayedLastTurn](#cardeffectcreatecopyofcardplayedlastturn)
+- [CardEffectDamage](#cardeffectdamage)
+- [CardEffectDamageByPercentRemainingHealth](#cardeffectdamagebypercentremaininghealth)
+- [CardEffectDamageByUnitsKilled](#cardeffectdamagebyunitskilled)
+- [CardEffectDamagePerHp](#cardeffectdamageperhp)
+- [CardEffectDamagePerSourceAttack](#cardeffectdamagepersourceattack)
+- [CardEffectDamagePerTargetAttack](#cardeffectdamagepertargetattack)
+- [CardEffectDamageWithTrample](#cardeffectdamagewithtrample)
+- [CardEffectDebuffDamage](#cardeffectdebuffdamage)
+- [CardEffectDebuffMaxHealth](#cardeffectdebuffmaxhealth)
+- [CardEffectDespawnCharacter](#cardeffectdespawncharacter)
+- [CardEffectDiscardHand](#cardeffectdiscardhand)
+- [CardEffectDraw](#cardeffectdraw)
+- [CardEffectDrawAdditionalNextTurn](#cardeffectdrawadditionalnextturn)
+- [CardEffectDrawOrAddBattleCard](#cardeffectdraworaddbattlecard)
+- [CardEffectDrawType](#cardeffectdrawtype)
+- [CardEffectDuplicateCardInHand](#cardeffectduplicatecardinhand)
+- [CardEffectEnchant](#cardeffectenchant)
+- [CardEffectFeederRules](#cardeffectfeederrules)
+- [CardEffectFloorRearrange](#cardeffectfloorrearrange)
+- [CardEffectForceHatchCheck](#cardeffectforcehatchcheck)
+- [CardEffectForceRelentless](#cardeffectforcerelentless)
+- [CardEffectForgeCard](#cardeffectforgecard)
+- [CardEffectFreezeAllCards](#cardeffectfreezeallcards)
+- [CardEffectFreezeCard](#cardeffectfreezecard)
+- [CardEffectFreezeRandomCard](#cardeffectfreezerandomcard)
+- [CardEffectGainEnergy](#cardeffectgainenergy)
+- [CardEffectGainEnergyEveryTurn](#cardeffectgainenergyeveryturn)
+- [CardEffectGainEnergyNextTurn](#cardeffectgainenergynextturn)
+- [CardEffectGrantEquipmentFromPool](#cardeffectgrantequipmentfrompool)
+- [CardEffectHeal](#cardeffectheal)
+- [CardEffectHealAndDamageRelative](#cardeffecthealanddamagerelative)
+- [CardEffectHealAndHealFriendly](#cardeffecthealandhealfriendly)
+- [CardEffectHealAndOverheal](#cardeffecthealandoverheal)
+- [CardEffectHealPyrePerEmberCost](#cardeffecthealpyreperembercost)
+- [CardEffectHealTrain](#cardeffecthealtrain)
+- [CardEffectKill](#cardeffectkill)
+- [CardEffectMergeEquipment](#cardeffectmergeequipment)
+- [CardEffectMix](#cardeffectmix)
+- [CardEffectMixRandom](#cardeffectmixrandom)
+- [CardEffectModifyCardCost](#cardeffectmodifycardcost)
+- [CardEffectModifyInkVariable](#cardeffectmodifyinkvariable)
+- [CardEffectMultiplyAllPositiveStatusEffects](#cardeffectmultiplyallpositivestatuseffects)
+- [CardEffectMultiplyAllStatusEffects](#cardeffectmultiplyallstatuseffects)
+- [CardEffectMultiplyCorruption](#cardeffectmultiplycorruption)
+- [CardEffectMultiplyStatusEffect](#cardeffectmultiplystatuseffect)
+- [CardEffectNULL](#cardeffectnull)
+- [CardEffectPayCostWithPyreHealth](#cardeffectpaycostwithpyrehealth)
+- [CardEffectPermanentlyAdjustMaxPyreHealth](#cardeffectpermanentlyadjustmaxpyrehealth)
+- [CardEffectPermanentlyAdjustPyreAttack](#cardeffectpermanentlyadjustpyreattack)
+- [CardEffectPlayUnitTrigger](#cardeffectplayunittrigger)
+- [CardEffectPurgeUnitOnDeath](#cardeffectpurgeunitondeath)
+- [CardEffectPyreDamageIfNoPlayerUnits](#cardeffectpyredamageifnoplayerunits)
+- [CardEffectRandomDiscard](#cardeffectrandomdiscard)
+- [CardEffectRecruit](#cardeffectrecruit)
+- [CardEffectRecursion](#cardeffectrecursion)
+- [CardEffectRemoveAbility](#cardeffectremoveability)
+- [CardEffectRemoveAllStatusEffects](#cardeffectremoveallstatuseffects)
+- [CardEffectRemoveEquipment](#cardeffectremoveequipment)
+- [CardEffectRemoveStatusEffect](#cardeffectremovestatuseffect)
+- [CardEffectRemoveStatusEffectOnStatusThreshold](#cardeffectremovestatuseffectonstatusthreshold)
+- [CardEffectRemoveStatusEffectPerCorrupt](#cardeffectremovestatuseffectpercorrupt)
+- [CardEffectRemoveTempUpgradeFromUnit](#cardeffectremovetempupgradefromunit)
+- [CardEffectRemoveTrainRoomAttachment](#cardeffectremovetrainroomattachment)
+- [CardEffectReplayTrigger](#cardeffectreplaytrigger)
+- [CardEffectResetCooldown](#cardeffectresetcooldown)
+- [CardEffectReturnUnitToHand](#cardeffectreturnunittohand)
+- [CardEffectRewardCards](#cardeffectrewardcards)
+- [CardEffectRewardGold](#cardeffectrewardgold)
+- [CardEffectRewardGoldPerDragonHoard](#cardeffectrewardgoldperdragonhoard)
+- [CardEffectRoomAbilityBumpToCurrentRoom](#cardeffectroomabilitybumptocurrentroom)
+- [CardEffectSacrifice](#cardeffectsacrifice)
+- [CardEffectSacrificeOrFeed](#cardeffectsacrificeorfeed)
+- [CardEffectSetHealth](#cardeffectsethealth)
+- [CardEffectSetMoonPhase](#cardeffectsetmoonphase)
+- [CardEffectSetUnitAbility](#cardeffectsetunitability)
+- [CardEffectSpawnHero](#cardeffectspawnhero)
+- [CardEffectSpawnHeroIfNoOtherHeroUnits](#cardeffectspawnheroifnootherherounits)
+- [CardEffectSpawnMonster](#cardeffectspawnmonster)
+- [CardEffectSpawnMonsterOrAddStatusEffect](#cardeffectspawnmonsteroraddstatuseffect)
+- [CardEffectSpawnUnitFromDeck](#cardeffectspawnunitfromdeck)
+- [CardEffectSynergizeStatusEffects](#cardeffectsynergizestatuseffects)
+- [CardEffectTransferAllStatusEffects](#cardeffecttransferallstatuseffects)
+- [CardEffectTransferAllStatusEffectsFromUnit](#cardeffecttransferallstatuseffectsfromunit)
+- [CardEffectTransferAttackFromUnit](#cardeffecttransferattackfromunit)
+- [CardEffectUnboxJackInTheBoxUnitCard](#cardeffectunboxjackintheboxunitcard)
+- [CardEffectUnboxSmallBoxUnitCard](#cardeffectunboxsmallboxunitcard)
+- [CardEffectUnitAbilityTeleport](#cardeffectunitabilityteleport)
+- [CardEffectUpdateMoonPhaseResource](#cardeffectupdatemoonphaseresource)
+
+
 ## CardEffectAddBattleCard
 
 ### Parameters
 
 - `paramInt`: Target Card Pile
-
 
 **Valid values:**
 
@@ -39,12 +196,12 @@
 
 - `paramBool2`: Skip If Already In Hand^ - If enabled, only adds a card when you don't already have it in hand
 
+
 ## CardEffectAddBattleCardPerTarget
 
 ### Parameters
 
 - `paramInt`: Target Card Pile
-
 
 **Valid values:**
 
@@ -78,6 +235,7 @@
 
 - `paramBool2`: Require Unequipped Targets^ - Only counts targets that currently do not have equipment.
 
+
 ## CardEffectAddCardUpgradeToUnitPerGoldSpent
 
 ### Parameters
@@ -85,6 +243,7 @@
 - `paramInt`: Gold Per Upgrade^ - Must be greater than zero
 
 - `paramCardUpgradeData`: Upgrade To Add
+
 
 ## CardEffectAddCardUpgradeToUnits
 
@@ -94,7 +253,6 @@
 
 - `additionalParamInt1`: Upgrade Lifetime
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -103,6 +261,7 @@
 | 1 | TemporaryUntilUnitDeath |
 | 2 | Permanent |
 
+
 ## CardEffectAddCardUpgradeToUnitsOnMoonPhase
 
 ### Parameters
@@ -110,7 +269,6 @@
 - `paramCardUpgradeData`: Card Upgrade
 
 - `paramInt`: Active Moon Phases^ - Phases when upgrade can be applied.
-
 
 **Valid values:**
 
@@ -122,7 +280,6 @@
 
 - `additionalParamInt1`: Upgrade Lifetime
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -130,6 +287,7 @@
 | 0 | TemporaryUntilEndOfBattle |
 | 1 | TemporaryUntilUnitDeath |
 | 2 | Permanent |
+
 
 ## CardEffectAddCardUpgradeToUnitsPerDragonsHoard
 
@@ -139,7 +297,6 @@
 
 - `additionalParamInt1`: Upgrade Lifetime
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -147,6 +304,7 @@
 | 0 | TemporaryUntilEndOfBattle |
 | 1 | TemporaryUntilUnitDeath |
 | 2 | Permanent |
+
 
 ## CardEffectAddCardUpgradeToUnitsPerStatusEffect
 
@@ -158,7 +316,6 @@
 
 - `additionalParamInt1`: Upgrade Lifetime
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -167,9 +324,11 @@
 | 1 | TemporaryUntilUnitDeath |
 | 2 | Permanent |
 
+
 ## CardEffectAddDebuffStatusEffectsFromSelf
 
 _This class has no documented parameters._
+
 
 
 ## CardEffectAddPermanentCardUpgradeToCardsInHand
@@ -178,18 +337,19 @@ _This class has no documented parameters._
 
 - `paramCardUpgradeData`: Card Upgrade
 
+
 ## CardEffectAddPermanentCorruption
 
 ### Parameters
 
 - `paramInt`: Corruption Amount
 
+
 ## CardEffectAddRunCard
 
 ### Parameters
 
 - `paramInt`: Target Card Pile
-
 
 **Valid values:**
 
@@ -213,14 +373,17 @@ _This class has no documented parameters._
 
 - `paramCardFilter`: Card Filter
 
+
 ## CardEffectAddStatsAndStatusEffectsFromSelf
 
 _This class has no documented parameters._
 
 
+
 ## CardEffectAddStatsFromSelf
 
 _This class has no documented parameters._
+
 
 
 ## CardEffectAddStatusEffect
@@ -251,6 +414,7 @@ _This class has no documented parameters._
 
 - `paramBool2`: Ignore Dualism
 
+
 ## CardEffectAddStatusEffectBasedOnHealth
 
 ### Parameters
@@ -261,6 +425,7 @@ _This class has no documented parameters._
 
 - `paramBool`: Apply on Health Above Percent (Default is Below)
 
+
 ## CardEffectAddStatusEffectDependingOnHealthPercent
 
 ### Parameters
@@ -268,6 +433,7 @@ _This class has no documented parameters._
 - `paramStatusEffects`: Status Effects^ - Must specify two. The first is applied when health is above the threshold. The second is applied at or below the threshold
 
 - `paramInt`: Reamining Health Percent For Swap^ - The remaining health percent that will transition to using the second status effect
+
 
 ## CardEffectAddStatusEffectIfNoPlayerUnits
 
@@ -297,6 +463,7 @@ _This class has no documented parameters._
 
 - `paramBool2`: Ignore Dualism
 
+
 ## CardEffectAddStatusEffectNextMonster
 
 ### Parameters
@@ -305,9 +472,11 @@ _This class has no documented parameters._
 
 - `useStatusEffectStackMultiplier`: Use Status Effect Stack Multiplier^ - Multiply the number of stacks added by the number of this type of status effect the target already has.
 
+
 ## CardEffectAddStatusEffectNull
 
 _This class has no documented parameters._
+
 
 
 ## CardEffectAddStatusEffectOnStatusThreshold
@@ -315,6 +484,7 @@ _This class has no documented parameters._
 ### Parameters
 
 - `paramStatusEffects`: Two Status Effects^ - First: Requirement.<br>Second: Status effect to add.
+
 
 ## CardEffectAddStatusEffectPerEnergy
 
@@ -326,13 +496,13 @@ _This class has no documented parameters._
 
 - `additionalParamInt`: Distribution Method^ - Distribute Identically - Each target gets the same number of stacks<br><br>Distribute Evenly - stacks are divided up across all targets
 
-
 **Valid values:**
 
 | Value | Meaning |
 |---:|---|
 | 0 | DistributeIdentically |
 | 1 | DistributeEvenly |
+
 
 ## CardEffectAddStatusEffectPerGoldSpent
 
@@ -344,13 +514,13 @@ _This class has no documented parameters._
 
 - `additionalParamInt`: Distribution Method^ - Distribute Identically - Each target gets the same number of stacks<br><br>Distribute Evenly - stacks are divided up across all targets
 
-
 **Valid values:**
 
 | Value | Meaning |
 |---:|---|
 | 0 | DistributeIdentically |
 | 1 | DistributeEvenly |
+
 
 ## CardEffectAddStatusEffectPerLastAttackDamage
 
@@ -362,11 +532,13 @@ _This class has no documented parameters._
 
 - `paramInt`: Divisor^ - How much to divide the attack value by before applying the status effect.
 
+
 ## CardEffectAddStatusEffectPerMissingHp
 
 ### Parameters
 
 - `paramStatusEffects`: Statuses
+
 
 ## CardEffectAddStatusEffectPerOtherEffect
 
@@ -378,6 +550,7 @@ _This class has no documented parameters._
 
 - `paramBool`: Only Use Effects on Target^ - When adding the effects together, don't consider the entire room, just the target.
 
+
 ## CardEffectAddStatusEffectPerSelfAttack
 
 ### Parameters
@@ -388,6 +561,7 @@ _This class has no documented parameters._
 
 - `paramInt`: Divisor^ - How much to divide the attack value by before applying the status effect.
 
+
 ## CardEffectAddStatusToRoomScalingByCasterStatusCount
 
 ### Parameters
@@ -396,17 +570,20 @@ _This class has no documented parameters._
 
 - `paramInt`: Multiplier^ - Multiply the num stacks of the second effect
 
+
 ## CardEffectAddTempCardUpgradeToCardsInHand
 
 ### Parameters
 
 - `paramCardUpgradeData`: Card Upgrade
 
+
 ## CardEffectAddTempCardUpgradeToDeckScreenChosenCard
 
 ### Parameters
 
 - `paramCardUpgradeData`: Card Upgrade
+
 
 ## CardEffectAddTempCardUpgradeToNextAddedCard
 
@@ -416,13 +593,13 @@ _This class has no documented parameters._
 
 - `additionalParamInt1`: Upgrade Scaling^ - Optional tweaks to applied upgrade
 
-
 **Valid values:**
 
 | Value | Meaning |
 |---:|---|
 | 0 | None |
 | 1 | AddTargetStats |
+
 
 ## CardEffectAddTempCardUpgradeToNextDrawnCard
 
@@ -432,6 +609,7 @@ _This class has no documented parameters._
 
 - `additionalParamInt`: Required Gold^ - Optional Amount of Coin Needed in Order to Apply Upgrade
 
+
 ## CardEffectAddTempCardUpgradeToRandomCardInHand
 
 ### Parameters
@@ -440,11 +618,13 @@ _This class has no documented parameters._
 
 - `paramCardFilter`: Card Filter
 
+
 ## CardEffectAddTempCardUpgradeToSpellsInDeck
 
 ### Parameters
 
 - `paramCardUpgradeData`: Card Upgrade
+
 
 ## CardEffectAddTempCardUpgradeToUnits
 
@@ -454,13 +634,13 @@ _This class has no documented parameters._
 
 - `additionalParamInt1`: Upgrade Lifetime
 
-
 **Valid values:**
 
 | Value | Meaning |
 |---:|---|
 | 0 | TemporaryUntilEndOfBattle |
 | 1 | TemporaryUntilUnitDeath |
+
 
 ## CardEffectAddTempCardUpgradeToUnitsWithStatusEffect
 
@@ -472,7 +652,6 @@ _This class has no documented parameters._
 
 - `additionalParamInt1`: Upgrade Lifetime
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -482,9 +661,11 @@ _This class has no documented parameters._
 
 - `paramStatusEffects`: Status Effects
 
+
 ## CardEffectAddTempSwapStats
 
 _This class has no documented parameters._
+
 
 
 ## CardEffectAddTrigger
@@ -493,12 +674,12 @@ _This class has no documented parameters._
 
 - `paramBool`: No Count Modifiers Allowed^ - Added trigger ignores effects from artifacts that amplify trigger counts
 
+
 ## CardEffectAddUnitCard
 
 ### Parameters
 
 - `paramInt`: Target Card Pile
-
 
 **Valid values:**
 
@@ -526,6 +707,7 @@ _This class has no documented parameters._
 
 - `ignoreTemporaryModifiersFromSource`: Ignore Temporary Modifiers From Source
 
+
 ## CardEffectAddUpgradeToCurrentCard
 
 ### Parameters
@@ -534,7 +716,6 @@ _This class has no documented parameters._
 
 - `additionalParamInt1`: Upgrade Scaling
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -542,12 +723,12 @@ _This class has no documented parameters._
 | 0 | ApplyUpgradeOnce |
 | 1 | ApplyUpgradePerForgePoint |
 
+
 ## CardEffectAddUpgradedCopy
 
 ### Parameters
 
 - `paramInt`: Target Card Pile
-
 
 **Valid values:**
 
@@ -571,6 +752,7 @@ _This class has no documented parameters._
 
 - `ignoreTemporaryModifiersFromSource`: Ignore Temporary Modifiers From Source
 
+
 ## CardEffectAdjustAbilityCooldown
 
 ### Parameters
@@ -578,6 +760,7 @@ _This class has no documented parameters._
 - `paramInt`: Cooldown Amount
 
 - `paramBool`: Is Amount Absolute^ - If true, sets the cooldown to the amount.  If false, adds the amount to the current cooldown value.
+
 
 ## CardEffectAdjustAllStatusEffects
 
@@ -589,7 +772,6 @@ _This class has no documented parameters._
 
 - `additionalParamInt`: Status Effect Filter^ - Which Status Effects can be affected
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -599,6 +781,7 @@ _This class has no documented parameters._
 
 - `paramStatusEffects`: Affected Status Effects^ - Only Status Effects in this list will be affected<br><br>Note: Only valid if 'Status Effect Filter = AnyInStatusEffectParamList'
 
+
 ## CardEffectAdjustCorruption
 
 ### Parameters
@@ -606,6 +789,7 @@ _This class has no documented parameters._
 - `paramInt`: Corruption Amount^ - -1 means fill to max (when adding) or remove all (when removing)
 
 - `paramBool`: Add Amount^ - If true, adds corruption.  If false, removes corruption.
+
 
 ## CardEffectAdjustDragonsHoard
 
@@ -621,6 +805,7 @@ _This class has no documented parameters._
 
 - `paramMultiplier`: Range Multiplier
 
+
 ## CardEffectAdjustDragonsHoardPerStatusEffect
 
 ### Parameters
@@ -628,6 +813,7 @@ _This class has no documented parameters._
 - `paramStatusEffects`: Status Effect^ - The status effect that triggers the award.
 
 - `paramInt`: Dragons Hoard Multiplier^ - The count of Dragon's Hoard to award per award instance.
+
 
 ## CardEffectAdjustEnergy
 
@@ -643,6 +829,7 @@ _This class has no documented parameters._
 
 - `paramMultiplier`: Range Multiplier
 
+
 ## CardEffectAdjustForgePoints
 
 ### Parameters
@@ -656,6 +843,7 @@ _This class has no documented parameters._
 - `paramMaxInt`: Max Forge Point Amount^ - Can be negative
 
 - `paramMultiplier`: Range Multiplier
+
 
 ## CardEffectAdjustMaxHealth
 
@@ -673,6 +861,7 @@ _This class has no documented parameters._
 
 - `paramBool`: Bind to Parent Upgrade^ - Used if this is on a room/equipment and we want the max health to drop when that room/equipment is removed.
 
+
 ## CardEffectAdjustRoomCapacity
 
 ### Parameters
@@ -681,11 +870,13 @@ _This class has no documented parameters._
 
 - `paramBool`: Only Trigger If No Enemies^ - If enabled, this effect will only occur if there are no hero units in the room.
 
+
 ## CardEffectAdjustRoomMaxCorruption
 
 ### Parameters
 
 - `paramInt`: Corruption Amount
+
 
 ## CardEffectAdvanceMoonPhase
 
@@ -693,17 +884,20 @@ _This class has no documented parameters._
 
 - `paramInt`: Amount
 
+
 ## CardEffectApplyForgePointsToUnit
 
 ### Parameters
 
 - `paramSubtype`: Target Subtype
 
+
 ## CardEffectAttachEquipment
 
 ### Parameters
 
 - `paramCardUpgradeData`: Upgrade
+
 
 ## CardEffectAttachTrainRoomAttachment
 
@@ -713,7 +907,6 @@ _This class has no documented parameters._
 
 - `additionalParamInt`: Attachment Type^ - Default/Embedded = 1 per Room (Embedded cannot be replaced)
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -721,11 +914,13 @@ _This class has no documented parameters._
 | 0 | Default |
 | 1 | Embedded |
 
+
 ## CardEffectAttackTargetsWithSelfUnit
 
 ### Parameters
 
 - `paramBool`: Require Equipment
+
 
 ## CardEffectAttackWithUnit
 
@@ -735,6 +930,7 @@ _This class has no documented parameters._
 
 - `paramBool2`: Use Selected Room^ - FALSE - Use Attackers Current Room
 
+
 ## CardEffectBalatroConvertCard
 
 ### Parameters
@@ -742,6 +938,7 @@ _This class has no documented parameters._
 - `paramCardData`: Destination Card
 
 - `paramInt`: Number of Cards
+
 
 ## CardEffectBuffDamage
 
@@ -757,11 +954,13 @@ _This class has no documented parameters._
 
 - `paramMultiplier`: Range Multiplier
 
+
 ## CardEffectBuffEquipment
 
 ### Parameters
 
 - `paramCardUpgradeData`: Upgrade
+
 
 ## CardEffectBuffMaxHealth
 
@@ -779,7 +978,6 @@ _This class has no documented parameters._
 
 - `additionalParamInt1`: Upgrade Lifetime
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -787,18 +985,19 @@ _This class has no documented parameters._
 | 0 | TemporaryUntilEndOfBattle |
 | 1 | TemporaryUntilUnitDeath |
 
+
 ## CardEffectBump
 
 ### Parameters
 
 - `paramInt`: Bump Amount
 
+
 ## CardEffectChooseDiscard
 
 ### Parameters
 
 - `paramInt`: Discard Mode
-
 
 **Valid values:**
 
@@ -810,7 +1009,6 @@ _This class has no documented parameters._
 | 3 | ConsumeAndForge |
 
 - `additionalParamInt`: Effect Condition^ - Requirement in order for this effect to trigger
-
 
 **Valid values:**
 
@@ -827,6 +1025,7 @@ _This class has no documented parameters._
 
 - `paramBool3`: Replacement Must Be Similar
 
+
 ## CardEffectCopyCardUpgradesToUnits
 
 ### Parameters
@@ -834,6 +1033,7 @@ _This class has no documented parameters._
 - `paramFloat`: Multiplier
 
 - `paramBool`: Copy Positive Status Effects
+
 
 ## CardEffectCopyUnits
 
@@ -843,6 +1043,7 @@ _This class has no documented parameters._
 
 - `paramBool`: Copy Hero Stats^ - Only applies when copying hero units - copies status effects after spawning a new unit.
 
+
 ## CardEffectCraftSpike
 
 ### Parameters
@@ -851,6 +1052,7 @@ _This class has no documented parameters._
 
 - `additionalParamInt`: Options per Choice
 
+
 ## CardEffectCreateCopyOfCardPlayedLastTurn
 
 ### Parameters
@@ -858,6 +1060,7 @@ _This class has no documented parameters._
 - `paramCardFilter`: Card Filter
 
 - `paramCardUpgradeData`: Card Upgrade^ - Optional upgrade to apply to the new card copy
+
 
 ## CardEffectDamage
 
@@ -877,6 +1080,7 @@ _This class has no documented parameters._
 
 - `statusEffectStackMultiplier`: Status Effect Stack Multiplier^ - Multiply the damage amount by the number of this type of status effect the target has.
 
+
 ## CardEffectDamageByPercentRemainingHealth
 
 ### Parameters
@@ -893,6 +1097,7 @@ _This class has no documented parameters._
 
 - `paramBool`: Round Up
 
+
 ## CardEffectDamageByUnitsKilled
 
 ### Parameters
@@ -908,6 +1113,7 @@ _This class has no documented parameters._
 - `paramMultiplier`: Range Multiplier
 
 - `paramStr`: Subtype
+
 
 ## CardEffectDamagePerHp
 
@@ -927,6 +1133,7 @@ _This class has no documented parameters._
 
 - `paramBool2`: Include armor
 
+
 ## CardEffectDamagePerSourceAttack
 
 ### Parameters
@@ -943,6 +1150,7 @@ _This class has no documented parameters._
 
 - `paramMultiplier`: Range Multiplier
 
+
 ## CardEffectDamagePerTargetAttack
 
 ### Parameters
@@ -956,6 +1164,7 @@ _This class has no documented parameters._
 - `paramMaxInt`: Max Damage Multiplier
 
 - `paramMultiplier`: Range Multiplier
+
 
 ## CardEffectDamageWithTrample
 
@@ -975,6 +1184,7 @@ _This class has no documented parameters._
 
 - `statusEffectStackMultiplier`: Status Effect Stack Multiplier^ - Multiply the damage amount by the number of this type of status effect the target has.
 
+
 ## CardEffectDebuffDamage
 
 ### Parameters
@@ -989,6 +1199,7 @@ _This class has no documented parameters._
 
 - `paramMultiplier`: Range Multiplier
 
+
 ## CardEffectDebuffMaxHealth
 
 ### Parameters
@@ -1002,6 +1213,7 @@ _This class has no documented parameters._
 - `paramMaxInt`: Max Debuff Amount
 
 - `paramMultiplier`: Range Multiplier
+
 
 ## CardEffectDespawnCharacter
 
@@ -1019,12 +1231,12 @@ _This class has no documented parameters._
 
 - `paramBool`: Respect Disable Character Despawns Effect
 
+
 ## CardEffectDiscardHand
 
 ### Parameters
 
 - `paramInt`: Discard Mode
-
 
 **Valid values:**
 
@@ -1032,6 +1244,7 @@ _This class has no documented parameters._
 |---:|---|
 | 0 | Discard |
 | 1 | Consume |
+
 
 ## CardEffectDraw
 
@@ -1046,6 +1259,7 @@ _This class has no documented parameters._
 - `paramMaxInt`: Max Num Cards
 
 - `paramMultiplier`: Range Multiplier
+
 
 ## CardEffectDrawAdditionalNextTurn
 
@@ -1062,6 +1276,7 @@ _This class has no documented parameters._
 - `paramMultiplier`: Range Multiplier
 
 - `paramCardUpgradeData`: Optional Card Upgrade^ - Applied to additional cards drawn for the next hand
+
 
 ## CardEffectDrawOrAddBattleCard
 
@@ -1081,6 +1296,7 @@ _This class has no documented parameters._
 
 - `paramCardData`: Optional Card to Add^ - If enabled, will add the specified card in hand instead of adding a random card from the CardPool.
 
+
 ## CardEffectDrawType
 
 ### Parameters
@@ -1099,6 +1315,7 @@ _This class has no documented parameters._
 
 - `paramCardFilterSecondary`: Secondary Card Filter^ - Optional. Only used if there is a primary card filter and it failed to find a match
 
+
 ## CardEffectDuplicateCardInHand
 
 ### Parameters
@@ -1106,6 +1323,7 @@ _This class has no documented parameters._
 - `paramCardFilter`: Card Filter
 
 - `paramCardUpgradeData`: Card Upgrade^ - Optional upgrade to apply to the new card copy
+
 
 ## CardEffectEnchant
 
@@ -1115,18 +1333,19 @@ _This class has no documented parameters._
 
 - `useStatusEffectStackMultiplier`: Use Status Effect Stack Multiplier^ - Multiply the number of stacks added by the number of this type of status effect the target already has.
 
+
 ## CardEffectFeederRules
 
 ### Parameters
 
 - `paramBool`: Force Feeder Unit To Be Self^ - The feeder unit will be overriden to be the owner of this effect.
 
+
 ## CardEffectFloorRearrange
 
 ### Parameters
 
 - `paramInt`: Rearrange Destination
-
 
 **Valid values:**
 
@@ -1136,14 +1355,17 @@ _This class has no documented parameters._
 | 1 | BackSlot |
 | 3 | SelectedSlot |
 
+
 ## CardEffectForceHatchCheck
 
 _This class has no documented parameters._
 
 
+
 ## CardEffectForceRelentless
 
 _This class has no documented parameters._
+
 
 
 ## CardEffectForgeCard
@@ -1158,7 +1380,6 @@ _This class has no documented parameters._
 
 - `additionalParamInt`: Forge Target Mode^ - How valid Hand/Deck Pile cards should be targeted
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -1172,7 +1393,6 @@ _This class has no documented parameters._
 
 - `additionalParamInt1`: Upgrade Lifetime
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -1182,20 +1402,24 @@ _This class has no documented parameters._
 
 - `paramCardData`: Optional Card to Add^ - Add the specified card to hand when no other cards are available.
 
+
 ## CardEffectFreezeAllCards
 
 ### Parameters
 
 - `paramCardFilter`: Card Filter
 
+
 ## CardEffectFreezeCard
 
 _This class has no documented parameters._
 
 
+
 ## CardEffectFreezeRandomCard
 
 _This class has no documented parameters._
+
 
 
 ## CardEffectGainEnergy
@@ -1214,6 +1438,7 @@ _This class has no documented parameters._
 
 - `paramBool`: Allow Only During Monster Turn
 
+
 ## CardEffectGainEnergyEveryTurn
 
 ### Parameters
@@ -1227,6 +1452,7 @@ _This class has no documented parameters._
 - `paramMaxInt`: Max Energy Amount^ - Must be positive
 
 - `paramMultiplier`: Range Multiplier
+
 
 ## CardEffectGainEnergyNextTurn
 
@@ -1242,11 +1468,13 @@ _This class has no documented parameters._
 
 - `paramMultiplier`: Range Multiplier
 
+
 ## CardEffectGrantEquipmentFromPool
 
 ### Parameters
 
 - `paramCardPool`: Card Pool
+
 
 ## CardEffectHeal
 
@@ -1261,6 +1489,7 @@ _This class has no documented parameters._
 - `paramMaxInt`: Max Heal Amount
 
 - `paramMultiplier`: Range Multiplier
+
 
 ## CardEffectHealAndDamageRelative
 
@@ -1278,6 +1507,7 @@ _This class has no documented parameters._
 
 - `paramMultiplier`: Range Multiplier
 
+
 ## CardEffectHealAndHealFriendly
 
 ### Parameters
@@ -1291,6 +1521,7 @@ _This class has no documented parameters._
 - `paramMaxInt`: Max Heal Amount
 
 - `paramMultiplier`: Range Multiplier
+
 
 ## CardEffectHealAndOverheal
 
@@ -1312,6 +1543,7 @@ _This class has no documented parameters._
 
 - `additionalParamInt1`: Overheal Bonus Max Health Multiplier
 
+
 ## CardEffectHealPyrePerEmberCost
 
 ### Parameters
@@ -1319,6 +1551,7 @@ _This class has no documented parameters._
 - `paramInt`: Heal Amount
 
 - `paramBool`: Allow Trait Scaling^ - Whether Traits that scale Train Heals should be considered
+
 
 ## CardEffectHealTrain
 
@@ -1328,6 +1561,7 @@ _This class has no documented parameters._
 
 - `paramBool`: Allow Trait Scaling^ - Whether Traits that scale Train Heals should be considered
 
+
 ## CardEffectKill
 
 ### Parameters
@@ -1335,6 +1569,7 @@ _This class has no documented parameters._
 - `paramSubtype`: Target Subtype
 
 - `paramBool3`: Should Fail With No Valid Targets
+
 
 ## CardEffectMergeEquipment
 
@@ -1344,6 +1579,7 @@ _This class has no documented parameters._
 
 - `paramCardUpgradeData`: Card Upgrade
 
+
 ## CardEffectMix
 
 ### Parameters
@@ -1351,6 +1587,7 @@ _This class has no documented parameters._
 - `paramInt`: Amount
 
 - `paramCardPool`: Elixir Pool
+
 
 ## CardEffectMixRandom
 
@@ -1362,11 +1599,13 @@ _This class has no documented parameters._
 
 - `additionalParamInt`: Num Choices
 
+
 ## CardEffectModifyCardCost
 
 ### Parameters
 
 - `paramInt`: Increase Cost Amount^ - If negative, decreases cost
+
 
 ## CardEffectModifyInkVariable
 
@@ -1376,11 +1615,13 @@ _This class has no documented parameters._
 
 - `paramInt`: Increase Value Amount
 
+
 ## CardEffectMultiplyAllPositiveStatusEffects
 
 ### Parameters
 
 - `paramInt`: Multiplier
+
 
 ## CardEffectMultiplyAllStatusEffects
 
@@ -1388,11 +1629,13 @@ _This class has no documented parameters._
 
 - `paramInt`: Multiplier
 
+
 ## CardEffectMultiplyCorruption
 
 ### Parameters
 
 - `paramInt`: Multiplier
+
 
 ## CardEffectMultiplyStatusEffect
 
@@ -1412,6 +1655,7 @@ _This class has no documented parameters._
 
 - `paramMultiplier`: Range Multiplier
 
+
 ## CardEffectNULL
 
 ### Parameters
@@ -1419,7 +1663,6 @@ _This class has no documented parameters._
 - `paramBool`: Ignore Targeting
 
 - `additionalParamInt`: Target Forwarding^ - Optionally pass target collected by this CardEffect to other CardEffects listed on card
-
 
 **Valid values:**
 
@@ -1430,11 +1673,13 @@ _This class has no documented parameters._
 
 - `paramBool2`: Targetless^ - Doesn't need any targets. Used to play VFX in room for scourge cards.
 
+
 ## CardEffectPayCostWithPyreHealth
 
 ### Parameters
 
 - `paramInt`: Damage Reduction
+
 
 ## CardEffectPermanentlyAdjustMaxPyreHealth
 
@@ -1442,11 +1687,13 @@ _This class has no documented parameters._
 
 - `paramInt`: Increase Pyre Health Amount
 
+
 ## CardEffectPermanentlyAdjustPyreAttack
 
 ### Parameters
 
 - `paramInt`: Increase Pyre Attack
+
 
 ## CardEffectPlayUnitTrigger
 
@@ -1454,9 +1701,11 @@ _This class has no documented parameters._
 
 - `paramTrigger`: Trigger
 
+
 ## CardEffectPurgeUnitOnDeath
 
 _This class has no documented parameters._
+
 
 
 ## CardEffectPyreDamageIfNoPlayerUnits
@@ -1475,6 +1724,7 @@ _This class has no documented parameters._
 
 - `useStatusEffectStackMultiplier`: Use Status Effect Stack Multiplier^ - Multiply the damage amount by the number of this type of status effect the target has.
 
+
 ## CardEffectRandomDiscard
 
 ### Parameters
@@ -1489,11 +1739,13 @@ _This class has no documented parameters._
 
 - `paramMultiplier`: Range Multiplier
 
+
 ## CardEffectRecruit
 
 ### Parameters
 
 - `paramCharacterDataPool`: Character Data Pool^ - Chooses one of these at random to spawn
+
 
 ## CardEffectRecursion
 
@@ -1512,7 +1764,6 @@ _This class has no documented parameters._
 - `paramBool2`: Disallow Overflow To Draw Pile
 
 - `additionalParamInt`: No Cards Error Message^ - The error message to use when no cards are available to draw
-
 
 **Valid values:**
 
@@ -1542,6 +1793,7 @@ _This class has no documented parameters._
 | 21 | CardDrawBlocked |
 | 22 | RoomTargetedFull |
 
+
 ## CardEffectRemoveAbility
 
 ### Parameters
@@ -1550,12 +1802,12 @@ _This class has no documented parameters._
 
 - `paramRelicData`: Skip if Relic Active
 
+
 ## CardEffectRemoveAllStatusEffects
 
 ### Parameters
 
 - `paramInt`: Status Effect Type
-
 
 **Valid values:**
 
@@ -1568,9 +1820,11 @@ _This class has no documented parameters._
 
 - `paramBool`: Remove Half
 
+
 ## CardEffectRemoveEquipment
 
 _This class has no documented parameters._
+
 
 
 ## CardEffectRemoveStatusEffect
@@ -1581,17 +1835,20 @@ _This class has no documented parameters._
 
 - `disallowStatusEffectStackModifiers`: Disallow Status Effect Stack Modifiers^ - Ignore bonus stack count effects from Traits and Relics
 
+
 ## CardEffectRemoveStatusEffectOnStatusThreshold
 
 ### Parameters
 
 - `paramStatusEffects`: Two Status Effects^ - First: Requirement.<br>Second: Status effect to remove.
 
+
 ## CardEffectRemoveStatusEffectPerCorrupt
 
 ### Parameters
 
 - `paramStatusEffects`: Status Effect
+
 
 ## CardEffectRemoveTempUpgradeFromUnit
 
@@ -1601,9 +1858,11 @@ _This class has no documented parameters._
 
 - `paramBool`: Should apply dualism when removing
 
+
 ## CardEffectRemoveTrainRoomAttachment
 
 _This class has no documented parameters._
+
 
 
 ## CardEffectReplayTrigger
@@ -1612,11 +1871,13 @@ _This class has no documented parameters._
 
 - `paramTrigger`: Trigger
 
+
 ## CardEffectResetCooldown
 
 ### Parameters
 
 - `paramBool`: Cooldown At Spawn^ - If true, sets cooldown to the Cooldown At Spawn. Otherwise, sets cooldown to Cooldown After Activated
+
 
 ## CardEffectReturnUnitToHand
 
@@ -1627,6 +1888,7 @@ _This class has no documented parameters._
 - `paramBool2`: Allow Overflow To Draw Pile^ - If enabled, units recalled when the hand is full are placed on top of the draw pile instead.
 
 - `paramBool3`: Return Equipment^ - If enabled, equipment on the unit will be returned to either the Hand or Draw pile.
+
 
 ## CardEffectRewardCards
 
@@ -1641,6 +1903,7 @@ _This class has no documented parameters._
 - `paramMaxInt`: Max Num Cards
 
 - `paramMultiplier`: Range Multiplier
+
 
 ## CardEffectRewardGold
 
@@ -1658,15 +1921,18 @@ _This class has no documented parameters._
 
 - `paramBool`: Gold Cost is a Requirement
 
+
 ## CardEffectRewardGoldPerDragonHoard
 
 ### Parameters
 
 - `paramInt`: Gold Reward per Dragon Hoard
 
+
 ## CardEffectRoomAbilityBumpToCurrentRoom
 
 _This class has no documented parameters._
+
 
 
 ## CardEffectSacrifice
@@ -1679,11 +1945,13 @@ _This class has no documented parameters._
 
 - `paramBool`: Do Not Fully Remove^ - Whether to immediately remove the dead unit from the room.
 
+
 ## CardEffectSacrificeOrFeed
 
 ### Parameters
 
 - `paramSubtype`: Target Subtype
+
 
 ## CardEffectSetHealth
 
@@ -1691,12 +1959,12 @@ _This class has no documented parameters._
 
 - `paramInt`: Health
 
+
 ## CardEffectSetMoonPhase
 
 ### Parameters
 
 - `paramInt`: Moon Phase
-
 
 **Valid values:**
 
@@ -1706,11 +1974,13 @@ _This class has no documented parameters._
 | 2 | Full |
 | 4 | None |
 
+
 ## CardEffectSetUnitAbility
 
 ### Parameters
 
 - `paramCardData`: Ability
+
 
 ## CardEffectSpawnHero
 
@@ -1720,6 +1990,7 @@ _This class has no documented parameters._
 
 - `paramCharacterDataPool`: Hero To Spawn Pool
 
+
 ## CardEffectSpawnHeroIfNoOtherHeroUnits
 
 ### Parameters
@@ -1727,6 +1998,7 @@ _This class has no documented parameters._
 - `paramCharacterData`: Hero To Spawn
 
 - `paramCharacterDataPool`: Hero To Spawn Pool
+
 
 ## CardEffectSpawnMonster
 
@@ -1744,6 +2016,7 @@ _This class has no documented parameters._
 
 - `paramCardUpgradeData`: Card Upgrade
 
+
 ## CardEffectSpawnMonsterOrAddStatusEffect
 
 ### Parameters
@@ -1754,9 +2027,11 @@ _This class has no documented parameters._
 
 - `disallowStatusEffectStackModifiers`: Disallow Status Effect Stack Modifiers^ - Ignore bonus stack count effects from Traits and Relics
 
+
 ## CardEffectSpawnUnitFromDeck
 
 _This class has no documented parameters._
+
 
 
 ## CardEffectSynergizeStatusEffects
@@ -1767,6 +2042,7 @@ _This class has no documented parameters._
 
 - `paramBool`: Only Add Single Stack^ - When the first status is added, instead only add a single stack of the second instead of the same amount.
 
+
 ## CardEffectTransferAllStatusEffects
 
 ### Parameters
@@ -1774,6 +2050,7 @@ _This class has no documented parameters._
 - `paramStatusEffects`: Status Effect To Transfer^ - If more than one provided, chooses one at random
 
 - `useStatusEffectStackMultiplier`: Use Status Effect Stack Multiplier^ - Multiply the number of stacks added by the number of this type of status effect the target already has.
+
 
 ## CardEffectTransferAllStatusEffectsFromUnit
 
@@ -1784,7 +2061,6 @@ _This class has no documented parameters._
 - `useStatusEffectStackMultiplier`: Use Status Effect Stack Multiplier^ - Multiply the number of stacks added by the number of this type of status effect the target already has.
 
 - `paramInt`: Transfer Targets
-
 
 **Valid values:**
 
@@ -1806,7 +2082,6 @@ _This class has no documented parameters._
 
 - `additionalParamInt`: Allowed Status Types
 
-
 **Valid values:**
 
 | Value | Meaning |
@@ -1816,7 +2091,6 @@ _This class has no documented parameters._
 | 2 | BuffsOnly |
 
 - `additionalParamInt1`: Allowed Transfer Rooms^ - Which Rooms will Status Effect targets be collected from?
-
 
 **Valid values:**
 
@@ -1831,12 +2105,12 @@ _This class has no documented parameters._
 
 - `paramFloat`: Stack Percentage^ - Multiplier for stack counts before transfer. Defaults to 1.0 (100%). Can exceed 1.0 to increase stacks. Results less than 1 are rounded up to 1.
 
+
 ## CardEffectTransferAttackFromUnit
 
 ### Parameters
 
 - `paramInt`: Transfer Target
-
 
 **Valid values:**
 
@@ -1847,9 +2121,11 @@ _This class has no documented parameters._
 
 - `additionalParamInt`: Attack Multiplier
 
+
 ## CardEffectUnboxJackInTheBoxUnitCard
 
 _This class has no documented parameters._
+
 
 
 ## CardEffectUnboxSmallBoxUnitCard
@@ -1857,9 +2133,11 @@ _This class has no documented parameters._
 _This class has no documented parameters._
 
 
+
 ## CardEffectUnitAbilityTeleport
 
 _This class has no documented parameters._
+
 
 
 ## CardEffectUpdateMoonPhaseResource
