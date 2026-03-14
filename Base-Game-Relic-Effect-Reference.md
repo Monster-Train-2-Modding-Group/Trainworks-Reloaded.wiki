@@ -449,21 +449,21 @@ _This class has no documented parameters._
 
 - `paramInt`: From Damage Type
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | Default |
-| 1 | Spikes |
-| 2 | Poison |
-| 3 | TowerHeart |
-| 4 | DirectAttack |
-| 5 | Splash |
-| 6 | Trample |
-| 7 | CorruptPoison |
-| 8 | Decay |
-| 9 | Corruption |
-| 10 | SpellOverflow |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | Default |
+  | 1 | Spikes |
+  | 2 | Poison |
+  | 3 | TowerHeart |
+  | 4 | DirectAttack |
+  | 5 | Splash |
+  | 6 | Trample |
+  | 7 | CorruptPoison |
+  | 8 | Decay |
+  | 9 | Corruption |
+  | 10 | SpellOverflow |
 
 - `paramSourceTeam`: Source Team
 
@@ -489,19 +489,19 @@ _This class has no documented parameters._
 
 - `paramMinInt`: Target Card Pile^ - Pile to Count cards from
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | DeckPile |
-| 1 | DiscardPile |
-| 2 | ExhaustedPile |
-| 3 | HandPile |
-| 4 | KeepInStandBy |
-| 5 | DeckPileTop |
-| 6 | None |
-| 7 | DeckPileRandom |
-| 8 | EatenPile |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | DeckPile |
+  | 1 | DiscardPile |
+  | 2 | ExhaustedPile |
+  | 3 | HandPile |
+  | 4 | KeepInStandBy |
+  | 5 | DeckPileTop |
+  | 6 | None |
+  | 7 | DeckPileRandom |
+  | 8 | EatenPile |
 
 - `paramMaxInt`: Pile Count Threshold^ - Ex: 10 = trigger CardEffect every 10 cards
 
@@ -518,13 +518,13 @@ _This class has no documented parameters._
 
 - `paramInt`: Rooms Affected^ - Which Rooms will be affected when this artifact triggers
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | ApplyToCurrentRoom |
-| 1 | ApplyToAllRooms |
-| 2 | ApplyToRandomRoom |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | ApplyToCurrentRoom |
+  | 1 | ApplyToAllRooms |
+  | 2 | ApplyToRandomRoom |
 
 - `paramCardEffects`: Card Effects
 
@@ -636,12 +636,12 @@ _This class has no documented parameters._
 
 - `paramInt2`: Upgrade Lifetime
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | TemporaryUntilEndOfBattle |
-| 1 | TemporaryUntilUnitDeath |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | TemporaryUntilEndOfBattle |
+  | 1 | TemporaryUntilUnitDeath |
 
 
 ## RelicEffectAddSpellUpgradeSlot
@@ -669,13 +669,13 @@ _This class has no documented parameters._
 
 - `paramInt2`: Upgrade Selection Method
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | SelectRandom |
-| 1 | SelectRandomAllowMultiple |
-| 2 | SelectAll |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | SelectRandom |
+  | 1 | SelectRandomAllowMultiple |
+  | 2 | SelectAll |
 
 
 ## RelicEffectAddStatusEffectMultiplier
@@ -776,13 +776,13 @@ _This class has no documented parameters._
 
 - `paramInt2`: Active Moon Phases^ - Phases when status effect is applied
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 1 | New |
-| 2 | Full |
-| 4 | None |
+  | Value | Meaning |
+  |---:|---|
+  | 1 | New |
+  | 2 | Full |
+  | 4 | None |
 
 
 ## RelicEffectAddStatusEffectOnOtherStatusRemoved
@@ -846,13 +846,13 @@ _This class has no documented parameters._
 
 - `paramInt`: Status Effect Conditions^ - Optional filters based on stack counts
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | None |
-| 1 | AddOnlyIfNonZeroStacks |
-| 2 | AddOnlyOnFirstTimeApplication |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | None |
+  | 1 | AddOnlyIfNonZeroStacks |
+  | 2 | AddOnlyOnFirstTimeApplication |
 
 - `paramSourceTeam`: Target Team
 
@@ -880,14 +880,14 @@ _This class has no documented parameters._
 
 - `paramInt`: Restrictions
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 1 | AscendOnly |
-| 2 | DescendOnly |
-| 4 | ExcludeAttemptedMovement |
-| 8 | ExcludeNormalMovement |
+  | Value | Meaning |
+  |---:|---|
+  | 1 | AscendOnly |
+  | 2 | DescendOnly |
+  | 4 | ExcludeAttemptedMovement |
+  | 8 | ExcludeNormalMovement |
 
 - `paramExcludeCharacterSubtypes`: Excluded Subtypes
 
@@ -895,13 +895,13 @@ _This class has no documented parameters._
 
 - `paramInt2`: Starting Position^ - Position target moved should start from
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | Any |
-| 1 | Front |
-| 2 | Back |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | Any |
+  | 1 | Front |
+  | 2 | Back |
 
 - `paramCardType`: Source Card Type^ - Card type that triggered move./n/nUse 'Invalid' for any type or card
 
@@ -931,14 +931,14 @@ _This class has no documented parameters._
 
 - `paramInt`: Restrictions
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 1 | AscendOnly |
-| 2 | DescendOnly |
-| 4 | ExcludeAttemptedMovement |
-| 8 | ExcludeNormalMovement |
+  | Value | Meaning |
+  |---:|---|
+  | 1 | AscendOnly |
+  | 2 | DescendOnly |
+  | 4 | ExcludeAttemptedMovement |
+  | 8 | ExcludeNormalMovement |
 
 - `paramExcludeCharacterSubtypes`: Excluded Subtypes
 
@@ -1025,23 +1025,23 @@ _This class has no documented parameters._
 
 - `paramInt`: Starting Moon Phase^ - Set Moon Phase on start of combat.
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 1 | New |
-| 2 | Full |
-| 4 | None |
+  | Value | Meaning |
+  |---:|---|
+  | 1 | New |
+  | 2 | Full |
+  | 4 | None |
 
 - `paramInt2`: Active Moon Phases^ - Phases when attachmemt is applied.
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 1 | New |
-| 2 | Full |
-| 4 | None |
+  | Value | Meaning |
+  |---:|---|
+  | 1 | New |
+  | 2 | Full |
+  | 4 | None |
 
 - `paramBool`: Allowed in Pyre Room
 
@@ -1058,12 +1058,12 @@ _This class has no documented parameters._
 
 - `paramInt2`: Attachment Type^ - Default = 1 per Room, Swappable<br>Embedded = 1 per Room, not Swappable<br>Unused = ?
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | Default |
-| 1 | Embedded |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | Default |
+  | 1 | Embedded |
 
 
 ## RelicEffectAddTrait
@@ -1132,13 +1132,13 @@ _This class has no documented parameters._
 
 - `paramInt2`: Active Moon Phases^ - Phases when upgrade is applied.
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 1 | New |
-| 2 | Full |
-| 4 | None |
+  | Value | Meaning |
+  |---:|---|
+  | 1 | New |
+  | 2 | Full |
+  | 4 | None |
 
 - `paramBool`: Require Equipment?
 
@@ -1149,19 +1149,19 @@ _This class has no documented parameters._
 
 - `paramMinInt`: Target Card Pile^ - Pile to Count cards from
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | DeckPile |
-| 1 | DiscardPile |
-| 2 | ExhaustedPile |
-| 3 | HandPile |
-| 4 | KeepInStandBy |
-| 5 | DeckPileTop |
-| 6 | None |
-| 7 | DeckPileRandom |
-| 8 | EatenPile |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | DeckPile |
+  | 1 | DiscardPile |
+  | 2 | ExhaustedPile |
+  | 3 | HandPile |
+  | 4 | KeepInStandBy |
+  | 5 | DeckPileTop |
+  | 6 | None |
+  | 7 | DeckPileRandom |
+  | 8 | EatenPile |
 
 - `paramMaxInt`: Pile Count Threshold^ - Ex: 10 = Add One Upgrade every 10 cards
 
@@ -1295,13 +1295,13 @@ _This class has no documented parameters._
 
 - `paramInt2`: Active Moon Phases^ - Phases when status effect is applied
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 1 | New |
-| 2 | Full |
-| 4 | None |
+  | Value | Meaning |
+  |---:|---|
+  | 1 | New |
+  | 2 | Full |
+  | 4 | None |
 
 
 ## RelicEffectApplyExtraPyreDamage
@@ -1331,13 +1331,13 @@ _This class has no documented parameters._
 
 - `paramInt`: Rooms
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 1 | Bottom |
-| 2 | Middle |
-| 4 | Top |
+  | Value | Meaning |
+  |---:|---|
+  | 1 | Bottom |
+  | 2 | Middle |
+  | 4 | Top |
 
 
 ## RelicEffectBuffPyreForBossKill
@@ -1395,19 +1395,19 @@ _This class has no documented parameters._
 
 - `paramMinInt`: Target Card Pile^ - Pile to Count cards from
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | DeckPile |
-| 1 | DiscardPile |
-| 2 | ExhaustedPile |
-| 3 | HandPile |
-| 4 | KeepInStandBy |
-| 5 | DeckPileTop |
-| 6 | None |
-| 7 | DeckPileRandom |
-| 8 | EatenPile |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | DeckPile |
+  | 1 | DiscardPile |
+  | 2 | ExhaustedPile |
+  | 3 | HandPile |
+  | 4 | KeepInStandBy |
+  | 5 | DeckPileTop |
+  | 6 | None |
+  | 7 | DeckPileRandom |
+  | 8 | EatenPile |
 
 - `paramMaxInt`: Pile Count Threshold^ - Ex: 10 = draw extra card for every 10 in pile
 
@@ -1467,12 +1467,12 @@ _This class has no documented parameters._
 
 - `paramInt2`: Room Restriction^ - Special case handling for triggering by room per turn
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | None |
-| 1 | OncePerRoom |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | None |
+  | 1 | OncePerRoom |
 
 - `paramSourceTeam`: Target Team
 
@@ -1500,12 +1500,12 @@ _This class has no documented parameters._
 
 - `paramInt2`: Room Restriction^ - Special case handling for triggering by room per turn
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | None |
-| 1 | OncePerRoom |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | None |
+  | 1 | OncePerRoom |
 
 - `paramSourceTeam`: Target Team
 
@@ -1552,13 +1552,13 @@ _This class has no documented parameters._
 
 - `paramInt2`: Heroes Starter Room
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | FirstFloor |
-| 1 | SecondFloor |
-| 2 | ThirdFloor |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | FirstFloor |
+  | 1 | SecondFloor |
+  | 2 | ThirdFloor |
 
 
 ## RelicEffectChangeNumCardsToApplyRandomDraftEnhancerTo
@@ -1631,12 +1631,12 @@ _This class has no documented parameters._
 
 - `paramInt2`: ConserveMode
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | FlatMaxAmount |
-| 1 | PercentOfCurrent |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | FlatMaxAmount |
+  | 1 | PercentOfCurrent |
 
 
 ## RelicEffectCopyCardOnCardPlay
@@ -2088,12 +2088,12 @@ _This class has no documented parameters._
 
 - `paramInt2`: Attachment Type^ - Default = 1 per Room, Swappable<br>Embedded = 1 per Room, not Swappable<br>Unused = ?
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | Default |
-| 1 | Embedded |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | Default |
+  | 1 | Embedded |
 
 
 ## RelicEffectForceBonusEnemyCovenant
@@ -2115,25 +2115,25 @@ _This class has no documented parameters._
 
 - `paramInt2`: Forge Target Mode^ - How valid Hand/Deck Pile cards should be targeted
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | ChooseFromHand |
-| 1 | RandomFromHand |
-| 2 | AllInHand |
-| 3 | RandomFromHandOrDeck |
-| 4 | AllInHandAndDeck |
-| 5 | AdjustForgePoints |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | ChooseFromHand |
+  | 1 | RandomFromHand |
+  | 2 | AllInHand |
+  | 3 | RandomFromHandOrDeck |
+  | 4 | AllInHandAndDeck |
+  | 5 | AdjustForgePoints |
 
 - `paramInt3`: Upgrade Lifetime
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | TemporaryUntilEndOfBattle |
-| 1 | Permanent |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | TemporaryUntilEndOfBattle |
+  | 1 | Permanent |
 
 
 ## RelicEffectForgeEndOfTurnPerEmber
@@ -2148,25 +2148,25 @@ _This class has no documented parameters._
 
 - `paramInt2`: Forge Target Mode^ - How valid Hand/Deck Pile cards should be targeted
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | ChooseFromHand |
-| 1 | RandomFromHand |
-| 2 | AllInHand |
-| 3 | RandomFromHandOrDeck |
-| 4 | AllInHandAndDeck |
-| 5 | AdjustForgePoints |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | ChooseFromHand |
+  | 1 | RandomFromHand |
+  | 2 | AllInHand |
+  | 3 | RandomFromHandOrDeck |
+  | 4 | AllInHandAndDeck |
+  | 5 | AdjustForgePoints |
 
 - `paramInt3`: Upgrade Lifetime
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | TemporaryUntilEndOfBattle |
-| 1 | Permanent |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | TemporaryUntilEndOfBattle |
+  | 1 | Permanent |
 
 
 ## RelicEffectFreezeRandomCards
@@ -2266,13 +2266,13 @@ _This class has no documented parameters._
 
 - `paramInt2`: Active Moon Phases^ - Phases when healing is applied
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 1 | New |
-| 2 | Full |
-| 4 | None |
+  | Value | Meaning |
+  |---:|---|
+  | 1 | New |
+  | 2 | Full |
+  | 4 | None |
 
 
 ## RelicEffectHealStartOfTurn
@@ -2283,12 +2283,12 @@ _This class has no documented parameters._
 
 - `paramInt2`: Healing Behavior^ - How Much Heal Applied
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | HealToFull |
-| 1 | ApplyHealingAmount |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | HealToFull |
+  | 1 | ApplyHealingAmount |
 
 - `paramFloat`: Healing Amount^ - Only used if Behavior = ApplyHealingAmount
 
@@ -2637,13 +2637,13 @@ _This class has no documented parameters._
 
 - `paramInt2`: Active Moon Phases^ - Phases when energy is modified.
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 1 | New |
-| 2 | Full |
-| 4 | None |
+  | Value | Meaning |
+  |---:|---|
+  | 1 | New |
+  | 2 | Full |
+  | 4 | None |
 
 
 ## RelicEffectModifyEnergyReducingEveryTurn
@@ -2692,19 +2692,19 @@ _This class has no documented parameters._
 
 - `paramMinInt`: Target Card Pile^ - Pile to Count cards from
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | DeckPile |
-| 1 | DiscardPile |
-| 2 | ExhaustedPile |
-| 3 | HandPile |
-| 4 | KeepInStandBy |
-| 5 | DeckPileTop |
-| 6 | None |
-| 7 | DeckPileRandom |
-| 8 | EatenPile |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | DeckPile |
+  | 1 | DiscardPile |
+  | 2 | ExhaustedPile |
+  | 3 | HandPile |
+  | 4 | KeepInStandBy |
+  | 5 | DeckPileTop |
+  | 6 | None |
+  | 7 | DeckPileRandom |
+  | 8 | EatenPile |
 
 - `paramMaxInt`: Pile Count Threshold^ - Ex: 10 = cost mod for every 10 cards
 
@@ -2961,12 +2961,12 @@ _This class has no documented parameters._
 
 - `paramInt2`: Applicable Unit Types
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 1 | RegularUnits |
-| 2 | PyreHeart |
+  | Value | Meaning |
+  |---:|---|
+  | 1 | RegularUnits |
+  | 2 | PyreHeart |
 
 
 ## RelicEffectMonsterSpellSingleToTeamTargeting
@@ -2987,13 +2987,13 @@ _This class has no documented parameters._
 
 - `paramInt`: Moon Phase Active
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 1 | New |
-| 2 | Full |
-| 4 | None |
+  | Value | Meaning |
+  |---:|---|
+  | 1 | New |
+  | 2 | Full |
+  | 4 | None |
 
 
 ## RelicEffectMultiplyAttackLate
@@ -3046,23 +3046,23 @@ _This class has no documented parameters._
 
 - `paramInt`: Replace Type
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 1 | MainClass |
-| 2 | SubClass |
-| 4 | NonClass |
+  | Value | Meaning |
+  |---:|---|
+  | 1 | MainClass |
+  | 2 | SubClass |
+  | 4 | NonClass |
 
 - `paramInt2`: Override With Type
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 1 | MainClass |
-| 2 | SubClass |
-| 4 | NonClass |
+  | Value | Meaning |
+  |---:|---|
+  | 1 | MainClass |
+  | 2 | SubClass |
+  | 4 | NonClass |
 
 
 ## RelicEffectOverrideCardDraftRarity

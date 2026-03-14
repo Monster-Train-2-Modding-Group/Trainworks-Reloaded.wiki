@@ -164,19 +164,19 @@
 
 - `paramInt`: Target Card Pile
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | DeckPile |
-| 1 | DiscardPile |
-| 2 | ExhaustedPile |
-| 3 | HandPile |
-| 4 | KeepInStandBy |
-| 5 | DeckPileTop |
-| 6 | None |
-| 7 | DeckPileRandom |
-| 8 | EatenPile |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | DeckPile |
+  | 1 | DiscardPile |
+  | 2 | ExhaustedPile |
+  | 3 | HandPile |
+  | 4 | KeepInStandBy |
+  | 5 | DeckPileTop |
+  | 6 | None |
+  | 7 | DeckPileRandom |
+  | 8 | EatenPile |
 
 - `additionalParamInt`: Num Cards
 
@@ -203,19 +203,19 @@
 
 - `paramInt`: Target Card Pile
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | DeckPile |
-| 1 | DiscardPile |
-| 2 | ExhaustedPile |
-| 3 | HandPile |
-| 4 | KeepInStandBy |
-| 5 | DeckPileTop |
-| 6 | None |
-| 7 | DeckPileRandom |
-| 8 | EatenPile |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | DeckPile |
+  | 1 | DiscardPile |
+  | 2 | ExhaustedPile |
+  | 3 | HandPile |
+  | 4 | KeepInStandBy |
+  | 5 | DeckPileTop |
+  | 6 | None |
+  | 7 | DeckPileRandom |
+  | 8 | EatenPile |
 
 - `additionalParamInt`: Cards Per Target
 
@@ -253,13 +253,13 @@
 
 - `additionalParamInt1`: Upgrade Lifetime
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | TemporaryUntilEndOfBattle |
-| 1 | TemporaryUntilUnitDeath |
-| 2 | Permanent |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | TemporaryUntilEndOfBattle |
+  | 1 | TemporaryUntilUnitDeath |
+  | 2 | Permanent |
 
 
 ## CardEffectAddCardUpgradeToUnitsOnMoonPhase
@@ -270,23 +270,23 @@
 
 - `paramInt`: Active Moon Phases^ - Phases when upgrade can be applied.
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 1 | New |
-| 2 | Full |
-| 4 | None |
+  | Value | Meaning |
+  |---:|---|
+  | 1 | New |
+  | 2 | Full |
+  | 4 | None |
 
 - `additionalParamInt1`: Upgrade Lifetime
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | TemporaryUntilEndOfBattle |
-| 1 | TemporaryUntilUnitDeath |
-| 2 | Permanent |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | TemporaryUntilEndOfBattle |
+  | 1 | TemporaryUntilUnitDeath |
+  | 2 | Permanent |
 
 
 ## CardEffectAddCardUpgradeToUnitsPerDragonsHoard
@@ -297,13 +297,13 @@
 
 - `additionalParamInt1`: Upgrade Lifetime
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | TemporaryUntilEndOfBattle |
-| 1 | TemporaryUntilUnitDeath |
-| 2 | Permanent |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | TemporaryUntilEndOfBattle |
+  | 1 | TemporaryUntilUnitDeath |
+  | 2 | Permanent |
 
 
 ## CardEffectAddCardUpgradeToUnitsPerStatusEffect
@@ -316,13 +316,13 @@
 
 - `additionalParamInt1`: Upgrade Lifetime
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | TemporaryUntilEndOfBattle |
-| 1 | TemporaryUntilUnitDeath |
-| 2 | Permanent |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | TemporaryUntilEndOfBattle |
+  | 1 | TemporaryUntilUnitDeath |
+  | 2 | Permanent |
 
 
 ## CardEffectAddDebuffStatusEffectsFromSelf
@@ -351,19 +351,19 @@ _This class has no documented parameters._
 
 - `paramInt`: Target Card Pile
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | DeckPile |
-| 1 | DiscardPile |
-| 2 | ExhaustedPile |
-| 3 | HandPile |
-| 4 | KeepInStandBy |
-| 5 | DeckPileTop |
-| 6 | None |
-| 7 | DeckPileRandom |
-| 8 | EatenPile |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | DeckPile |
+  | 1 | DiscardPile |
+  | 2 | ExhaustedPile |
+  | 3 | HandPile |
+  | 4 | KeepInStandBy |
+  | 5 | DeckPileTop |
+  | 6 | None |
+  | 7 | DeckPileRandom |
+  | 8 | EatenPile |
 
 - `copyModifiersFromSource`: Copy Modifiers From Source
 
@@ -496,12 +496,12 @@ _This class has no documented parameters._
 
 - `additionalParamInt`: Distribution Method^ - Distribute Identically - Each target gets the same number of stacks<br><br>Distribute Evenly - stacks are divided up across all targets
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | DistributeIdentically |
-| 1 | DistributeEvenly |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | DistributeIdentically |
+  | 1 | DistributeEvenly |
 
 
 ## CardEffectAddStatusEffectPerGoldSpent
@@ -514,12 +514,12 @@ _This class has no documented parameters._
 
 - `additionalParamInt`: Distribution Method^ - Distribute Identically - Each target gets the same number of stacks<br><br>Distribute Evenly - stacks are divided up across all targets
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | DistributeIdentically |
-| 1 | DistributeEvenly |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | DistributeIdentically |
+  | 1 | DistributeEvenly |
 
 
 ## CardEffectAddStatusEffectPerLastAttackDamage
@@ -593,12 +593,12 @@ _This class has no documented parameters._
 
 - `additionalParamInt1`: Upgrade Scaling^ - Optional tweaks to applied upgrade
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | None |
-| 1 | AddTargetStats |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | None |
+  | 1 | AddTargetStats |
 
 
 ## CardEffectAddTempCardUpgradeToNextDrawnCard
@@ -634,12 +634,12 @@ _This class has no documented parameters._
 
 - `additionalParamInt1`: Upgrade Lifetime
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | TemporaryUntilEndOfBattle |
-| 1 | TemporaryUntilUnitDeath |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | TemporaryUntilEndOfBattle |
+  | 1 | TemporaryUntilUnitDeath |
 
 
 ## CardEffectAddTempCardUpgradeToUnitsWithStatusEffect
@@ -652,12 +652,12 @@ _This class has no documented parameters._
 
 - `additionalParamInt1`: Upgrade Lifetime
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | TemporaryUntilEndOfBattle |
-| 1 | TemporaryUntilUnitDeath |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | TemporaryUntilEndOfBattle |
+  | 1 | TemporaryUntilUnitDeath |
 
 - `paramStatusEffects`: Status Effects
 
@@ -681,19 +681,19 @@ _This class has no documented parameters._
 
 - `paramInt`: Target Card Pile
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | DeckPile |
-| 1 | DiscardPile |
-| 2 | ExhaustedPile |
-| 3 | HandPile |
-| 4 | KeepInStandBy |
-| 5 | DeckPileTop |
-| 6 | None |
-| 7 | DeckPileRandom |
-| 8 | EatenPile |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | DeckPile |
+  | 1 | DiscardPile |
+  | 2 | ExhaustedPile |
+  | 3 | HandPile |
+  | 4 | KeepInStandBy |
+  | 5 | DeckPileTop |
+  | 6 | None |
+  | 7 | DeckPileRandom |
+  | 8 | EatenPile |
 
 - `additionalParamInt`: Num Cards
 
@@ -716,12 +716,12 @@ _This class has no documented parameters._
 
 - `additionalParamInt1`: Upgrade Scaling
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | ApplyUpgradeOnce |
-| 1 | ApplyUpgradePerForgePoint |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | ApplyUpgradeOnce |
+  | 1 | ApplyUpgradePerForgePoint |
 
 
 ## CardEffectAddUpgradedCopy
@@ -730,19 +730,19 @@ _This class has no documented parameters._
 
 - `paramInt`: Target Card Pile
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | DeckPile |
-| 1 | DiscardPile |
-| 2 | ExhaustedPile |
-| 3 | HandPile |
-| 4 | KeepInStandBy |
-| 5 | DeckPileTop |
-| 6 | None |
-| 7 | DeckPileRandom |
-| 8 | EatenPile |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | DeckPile |
+  | 1 | DiscardPile |
+  | 2 | ExhaustedPile |
+  | 3 | HandPile |
+  | 4 | KeepInStandBy |
+  | 5 | DeckPileTop |
+  | 6 | None |
+  | 7 | DeckPileRandom |
+  | 8 | EatenPile |
 
 - `paramBool`: Permanent
 
@@ -772,12 +772,12 @@ _This class has no documented parameters._
 
 - `additionalParamInt`: Status Effect Filter^ - Which Status Effects can be affected
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | AnyInStatusEffectParamList |
-| 1 | AnyFlaggedIsPropagatable |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | AnyInStatusEffectParamList |
+  | 1 | AnyFlaggedIsPropagatable |
 
 - `paramStatusEffects`: Affected Status Effects^ - Only Status Effects in this list will be affected<br><br>Note: Only valid if 'Status Effect Filter = AnyInStatusEffectParamList'
 
@@ -907,12 +907,12 @@ _This class has no documented parameters._
 
 - `additionalParamInt`: Attachment Type^ - Default/Embedded = 1 per Room (Embedded cannot be replaced)
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | Default |
-| 1 | Embedded |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | Default |
+  | 1 | Embedded |
 
 
 ## CardEffectAttackTargetsWithSelfUnit
@@ -978,12 +978,12 @@ _This class has no documented parameters._
 
 - `additionalParamInt1`: Upgrade Lifetime
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | TemporaryUntilEndOfBattle |
-| 1 | TemporaryUntilUnitDeath |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | TemporaryUntilEndOfBattle |
+  | 1 | TemporaryUntilUnitDeath |
 
 
 ## CardEffectBump
@@ -999,23 +999,23 @@ _This class has no documented parameters._
 
 - `paramInt`: Discard Mode
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | Discard |
-| 1 | Consume |
-| 2 | ConsumeOthers |
-| 3 | ConsumeAndForge |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | Discard |
+  | 1 | Consume |
+  | 2 | ConsumeOthers |
+  | 3 | ConsumeAndForge |
 
 - `additionalParamInt`: Effect Condition^ - Requirement in order for this effect to trigger
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | MustHaveValidCardTargets |
-| 5 | None |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | MustHaveValidCardTargets |
+  | 5 | None |
 
 - `paramBool`: Exclude Ephemeral Copies of this Card^ - Optionally don't let the player choose to discard Ephemeral copies made via Upgrades, Artifacts, etc
 
@@ -1238,12 +1238,12 @@ _This class has no documented parameters._
 
 - `paramInt`: Discard Mode
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | Discard |
-| 1 | Consume |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | Discard |
+  | 1 | Consume |
 
 
 ## CardEffectDraw
@@ -1347,13 +1347,13 @@ _This class has no documented parameters._
 
 - `paramInt`: Rearrange Destination
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | FrontSlot |
-| 1 | BackSlot |
-| 3 | SelectedSlot |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | FrontSlot |
+  | 1 | BackSlot |
+  | 3 | SelectedSlot |
 
 
 ## CardEffectForceHatchCheck
@@ -1380,25 +1380,25 @@ _This class has no documented parameters._
 
 - `additionalParamInt`: Forge Target Mode^ - How valid Hand/Deck Pile cards should be targeted
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | ChooseFromHand |
-| 1 | RandomFromHand |
-| 2 | AllInHand |
-| 3 | RandomFromHandOrDeck |
-| 4 | AllInHandAndDeck |
-| 5 | AdjustForgePoints |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | ChooseFromHand |
+  | 1 | RandomFromHand |
+  | 2 | AllInHand |
+  | 3 | RandomFromHandOrDeck |
+  | 4 | AllInHandAndDeck |
+  | 5 | AdjustForgePoints |
 
 - `additionalParamInt1`: Upgrade Lifetime
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | TemporaryUntilEndOfBattle |
-| 1 | Permanent |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | TemporaryUntilEndOfBattle |
+  | 1 | Permanent |
 
 - `paramCardData`: Optional Card to Add^ - Add the specified card to hand when no other cards are available.
 
@@ -1664,12 +1664,12 @@ _This class has no documented parameters._
 
 - `additionalParamInt`: Target Forwarding^ - Optionally pass target collected by this CardEffect to other CardEffects listed on card
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | None |
-| 1 | ForwardAsSelfTarget |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | None |
+  | 1 | ForwardAsSelfTarget |
 
 - `paramBool2`: Targetless^ - Doesn't need any targets. Used to play VFX in room for scourge cards.
 
@@ -1765,33 +1765,33 @@ _This class has no documented parameters._
 
 - `additionalParamInt`: No Cards Error Message^ - The error message to use when no cards are available to draw
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | None |
-| 1 | Invalid |
-| 2 | RoomDisabled |
-| 3 | RoomFurnace |
-| 4 | RoomFull |
-| 5 | InsufficientEnergy |
-| 6 | InvalidTarget |
-| 7 | NoCardsDrawn |
-| 8 | LowCardsDrawn |
-| 9 | CardFreeze |
-| 10 | SpellAffinity |
-| 11 | Unplayable |
-| 12 | HandFull |
-| 13 | InsufficientCorruption |
-| 14 | Cooldown |
-| 15 | UnitAbilitiesDisabled |
-| 16 | TrainRoomRoomFurnace |
-| 17 | DeploymentPhase |
-| 18 | InsufficientGold |
-| 19 | NoUnitsToReform |
-| 20 | RoomSummonBlocked |
-| 21 | CardDrawBlocked |
-| 22 | RoomTargetedFull |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | None |
+  | 1 | Invalid |
+  | 2 | RoomDisabled |
+  | 3 | RoomFurnace |
+  | 4 | RoomFull |
+  | 5 | InsufficientEnergy |
+  | 6 | InvalidTarget |
+  | 7 | NoCardsDrawn |
+  | 8 | LowCardsDrawn |
+  | 9 | CardFreeze |
+  | 10 | SpellAffinity |
+  | 11 | Unplayable |
+  | 12 | HandFull |
+  | 13 | InsufficientCorruption |
+  | 14 | Cooldown |
+  | 15 | UnitAbilitiesDisabled |
+  | 16 | TrainRoomRoomFurnace |
+  | 17 | DeploymentPhase |
+  | 18 | InsufficientGold |
+  | 19 | NoUnitsToReform |
+  | 20 | RoomSummonBlocked |
+  | 21 | CardDrawBlocked |
+  | 22 | RoomTargetedFull |
 
 
 ## CardEffectRemoveAbility
@@ -1809,14 +1809,14 @@ _This class has no documented parameters._
 
 - `paramInt`: Status Effect Type
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | Positive |
-| 1 | Negative |
-| 2 | Persistent |
-| 3 | Ability |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | Positive |
+  | 1 | Negative |
+  | 2 | Persistent |
+  | 3 | Ability |
 
 - `paramBool`: Remove Half
 
@@ -1966,13 +1966,13 @@ _This class has no documented parameters._
 
 - `paramInt`: Moon Phase
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 1 | New |
-| 2 | Full |
-| 4 | None |
+  | Value | Meaning |
+  |---:|---|
+  | 1 | New |
+  | 2 | Full |
+  | 4 | None |
 
 
 ## CardEffectSetUnitAbility
@@ -2062,42 +2062,42 @@ _This class has no documented parameters._
 
 - `paramInt`: Transfer Targets
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | RandomSingleUnitOnOpposingTeam |
-| 1 | RandomlyDistributedAcrossOpposingTeam |
-| 2 | FrontFriendlyUnit |
-| 3 | FrontOpposingUnit |
-| 4 | CopyToEachUnitOnOpposingTeam |
-| 5 | RandomlyDistributedAcrossFriendlyTeam |
-| 6 | RandomlyDistributedAcrossHeroTeam |
-| 7 | RandomSingleUnitOnHeroTeam |
-| 8 | CopyToEachUnitOnFriendlyTeam |
-| 9 | CopyToEachUnitOnHeroTeam |
-| 10 | EvenlyDistributedAcrossOpposingTeam |
-| 11 | EvenlyDistributedAcrossFriendlyTeam |
-| 12 | EvenlyDistributedAcrossHeroTeam |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | RandomSingleUnitOnOpposingTeam |
+  | 1 | RandomlyDistributedAcrossOpposingTeam |
+  | 2 | FrontFriendlyUnit |
+  | 3 | FrontOpposingUnit |
+  | 4 | CopyToEachUnitOnOpposingTeam |
+  | 5 | RandomlyDistributedAcrossFriendlyTeam |
+  | 6 | RandomlyDistributedAcrossHeroTeam |
+  | 7 | RandomSingleUnitOnHeroTeam |
+  | 8 | CopyToEachUnitOnFriendlyTeam |
+  | 9 | CopyToEachUnitOnHeroTeam |
+  | 10 | EvenlyDistributedAcrossOpposingTeam |
+  | 11 | EvenlyDistributedAcrossFriendlyTeam |
+  | 12 | EvenlyDistributedAcrossHeroTeam |
 
 - `additionalParamInt`: Allowed Status Types
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | BuffsAndDebuffs |
-| 1 | DebuffsOnly |
-| 2 | BuffsOnly |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | BuffsAndDebuffs |
+  | 1 | DebuffsOnly |
+  | 2 | BuffsOnly |
 
 - `additionalParamInt1`: Allowed Transfer Rooms^ - Which Rooms will Status Effect targets be collected from?
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | SourceRoomOnly |
-| 1 | AllRoomsInTower |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | SourceRoomOnly |
+  | 1 | AllRoomsInTower |
 
 - `paramBool`: Allow Stack Modification on Transfer
 
@@ -2112,12 +2112,12 @@ _This class has no documented parameters._
 
 - `paramInt`: Transfer Target
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | FrontFriendlyUnit |
-| 1 | AbilityUser |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | FrontFriendlyUnit |
+  | 1 | AbilityUser |
 
 - `additionalParamInt`: Attack Multiplier
 

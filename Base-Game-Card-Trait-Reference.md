@@ -88,23 +88,23 @@
 
 - `paramInt`: Active Moon Phases^ - Phases when upgrade is applied.<br><br>Upgrade will be automatically removed (including any upgrade Traits) when Out-of-Phase.
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 1 | New |
-| 2 | Full |
-| 4 | None |
+  | Value | Meaning |
+  |---:|---|
+  | 1 | New |
+  | 2 | Full |
+  | 4 | None |
 
 - `paramInt2`: Moon Phase Modifier Mode^ - How Moon Phase Modifiers for rooms impact when upgrade is applied.<br><br>Additive - Global Phase and Modifiers are valid.<br>Exclusive - Modifiers override Global Phase<br>Ignore - Modifiers always ignored
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | Additive |
-| 1 | Exclusive |
-| 2 | Ignore |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | Additive |
+  | 1 | Exclusive |
+  | 2 | Ignore |
 
 - `paramCardUpgradeData`: Upgrade to Apply^ - Automatically removed (including any upgrade Traits) when Out-of-Phase
 
@@ -137,14 +137,14 @@
 
 - `paramInt2`: Allowed Status Types
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | UseList |
-| 1 | All |
-| 2 | AllDebuffs |
-| 3 | AllBuffs |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | UseList |
+  | 1 | All |
+  | 2 | AllDebuffs |
+  | 3 | AllBuffs |
 
 
 ## CardTraitAddMagicPowerToAttackDamage
@@ -216,14 +216,14 @@ _This class has no documented parameters._
 
 - `paramInt`: Overflow targets
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | FriendlyTeam |
-| 1 | OpposingTeam |
-| 2 | HeroTeam |
-| 3 | MonsterTeam |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | FriendlyTeam |
+  | 1 | OpposingTeam |
+  | 2 | HeroTeam |
+  | 3 | MonsterTeam |
 
 
 ## CardTraitDistinct
@@ -635,13 +635,13 @@ _This class has no documented parameters._
 
 - `paramInt2`: Status Effect Filter^ - Which Status Effects can be affected
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | AnyInStatusEffectParamList |
-| 1 | AnyFlaggedIsPropagatable |
-| 2 | HordeOnly |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | AnyInStatusEffectParamList |
+  | 1 | AnyFlaggedIsPropagatable |
+  | 2 | HordeOnly |
 
 - `paramStatusEffects`: Status Effects
 
@@ -730,19 +730,19 @@ _This class has no documented parameters._
 
 - `paramInt2`: Target Card Pile^ - Pile to Count cards from
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | DeckPile |
-| 1 | DiscardPile |
-| 2 | ExhaustedPile |
-| 3 | HandPile |
-| 4 | KeepInStandBy |
-| 5 | DeckPileTop |
-| 6 | None |
-| 7 | DeckPileRandom |
-| 8 | EatenPile |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | DeckPile |
+  | 1 | DiscardPile |
+  | 2 | ExhaustedPile |
+  | 3 | HandPile |
+  | 4 | KeepInStandBy |
+  | 5 | DeckPileTop |
+  | 6 | None |
+  | 7 | DeckPileRandom |
+  | 8 | EatenPile |
 
 - `paramInt3`: Pile Count Threshold^ - There must be at least this many cards in the target pile in order to add the modifier
 
@@ -835,13 +835,13 @@ _This class has no documented parameters._
 
 - `paramInt`: Active Moon Phases^ - Phases when Magic Power is boosted.
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 1 | New |
-| 2 | Full |
-| 4 | None |
+  | Value | Meaning |
+  |---:|---|
+  | 1 | New |
+  | 2 | Full |
+  | 4 | None |
 
 - `paramFloat`: Scaling Multiplier^ - Result will be rounded to the nearest Int
 
@@ -942,19 +942,19 @@ _This class has no documented parameters._
 
 - `paramInt2`: Target Card Pile^ - Pile to Count cards from
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | DeckPile |
-| 1 | DiscardPile |
-| 2 | ExhaustedPile |
-| 3 | HandPile |
-| 4 | KeepInStandBy |
-| 5 | DeckPileTop |
-| 6 | None |
-| 7 | DeckPileRandom |
-| 8 | EatenPile |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | DeckPile |
+  | 1 | DiscardPile |
+  | 2 | ExhaustedPile |
+  | 3 | HandPile |
+  | 4 | KeepInStandBy |
+  | 5 | DeckPileTop |
+  | 6 | None |
+  | 7 | DeckPileRandom |
+  | 8 | EatenPile |
 
 - `paramInt3`: Pile Count Threshold^ - There must be at least this many cards in the target pile in order to add the modifier
 
@@ -986,12 +986,12 @@ _This class has no documented parameters._
 
 - `paramInt3`: Upgrade Scaling Restriction^ - Restrictions on when to apply scaling
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | None |
-| 1 | ApplyScalingOnSpawnOnly |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | None |
+  | 1 | ApplyScalingOnSpawnOnly |
 
 - `paramTrackedValue`: Tracked Value
 
@@ -1014,12 +1014,12 @@ _This class has no documented parameters._
 
 - `paramInt3`: Upgrade Scaling Restriction^ - Restrictions on when to apply scaling
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | None |
-| 1 | ApplyScalingOnSpawnOnly |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | None |
+  | 1 | ApplyScalingOnSpawnOnly |
 
 - `paramTrackedValue`: Tracked Value
 
@@ -1038,12 +1038,12 @@ _This class has no documented parameters._
 
 - `paramInt3`: Upgrade Scaling Restriction^ - Restrictions on when to apply scaling
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | None |
-| 1 | ApplyScalingOnSpawnOnly |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | None |
+  | 1 | ApplyScalingOnSpawnOnly |
 
 - `paramTrackedValue`: Tracked Value
 
@@ -1062,12 +1062,12 @@ _This class has no documented parameters._
 
 - `paramInt3`: Upgrade Scaling Restriction^ - Restrictions on when to apply scaling
 
-**Valid values:**
+  **Valid values:**
 
-| Value | Meaning |
-|---:|---|
-| 0 | None |
-| 1 | ApplyScalingOnSpawnOnly |
+  | Value | Meaning |
+  |---:|---|
+  | 0 | None |
+  | 1 | ApplyScalingOnSpawnOnly |
 
 - `paramTrackedValue`: Tracked Value
 
