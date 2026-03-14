@@ -2164,9 +2164,9 @@ The combination of `target_mode` and `target_team` will explain exactly what uni
 
 **Examples**
 
-* `"target_mode": "room` `"target_team": "heroes"` - Target all heroes in the room where the effect was played.
-* `"target_mode": "front_in_room` `"target_team": "monster"` - Target the monster (friendly unit) in front of the room where the effect was played.
-* `"target_mode": "random_in_room` `"target_team": "both"` - Target a monster or hero from the room chosen at random. (Picks at random 1 unit from the room it can be a monster or hero) where the effect was played.
+* `"target_mode": "room"` `"target_team": "heroes"` - Target all heroes in the room where the effect was played.
+* `"target_mode": "front_in_room"` `"target_team": "monster"` - Target the monster (friendly unit) in front of the room where the effect was played.
+* `"target_mode": "random_in_room"` `"target_team": "both"` - Target a monster or hero from the room chosen at random. (Picks at random 1 unit from the room it can be a monster or hero) where the effect was played.
 
 If you are targeting cards instead then you'll also need at a minimum.
 * `target_card_type`: Can be set to `"invalid"`, `"spell"`, `"monster"`, `"blight"`, `"junk"`, `"equipment"`, or `"room"`. Note that invalid usually means any card (it is the default value), and for scourges the name internally is junk.
