@@ -32,7 +32,6 @@
 - [CardTraitLevelMonsterState](#cardtraitlevelmonsterstate)
 - [CardTraitLimitedRange](#cardtraitlimitedrange)
 - [CardTraitMagneticState](#cardtraitmagneticstate)
-- [CardTraitModifyArmorOnHit](#cardtraitmodifyarmoronhit)
 - [CardTraitModifyCardTriggerSlayFireCount](#cardtraitmodifycardtriggerslayfirecount)
 - [CardTraitModifyDragonsHoardCap](#cardtraitmodifydragonshoardcap)
 - [CardTraitMultiplyDamagePerStatusEffect](#cardtraitmultiplydamageperstatuseffect)
@@ -336,8 +335,9 @@ _This class has no documented parameters._
 
 ## CardTraitLevelMonsterState
 
-_This class has no documented parameters._
+### Parameters
 
+- `paramCardData`: The card.
 
 
 ## CardTraitLimitedRange
@@ -350,15 +350,6 @@ _This class has no documented parameters._
 
 _This class has no documented parameters._
 
-
-
-## CardTraitModifyArmorOnHit
-
-### Parameters
-
-- `paramInt`: Max armor loss OnHit
-
-- `paramDescription`: Description
 
 
 ## CardTraitModifyCardTriggerSlayFireCount

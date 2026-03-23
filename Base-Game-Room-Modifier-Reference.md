@@ -233,8 +233,9 @@ _This class has no documented parameters._
 
 ## RoomStateNewMoonAlwaysActiveModifier
 
-_This class has no documented parameters._
+### Parameters
 
+- `paramCardData`: Support card. This must be set to Eclipes_SupportCard.
 
 
 ## RoomStatePyreAttackHealthModifier

@@ -261,6 +261,8 @@
   | 1 | TemporaryUntilUnitDeath |
   | 2 | Permanent |
 
+- `paramBool`: Scale Upgrade^ - When applied a second time, scale upgrade instead of applying a new one
+
 
 ## CardEffectAddCardUpgradeToUnitsOnMoonPhase
 
@@ -304,6 +306,8 @@
   | 0 | TemporaryUntilEndOfBattle |
   | 1 | TemporaryUntilUnitDeath |
   | 2 | Permanent |
+
+- `paramBool`: Scale Upgrade^ - When applied a second time, scale upgrade instead of applying a new one
 
 
 ## CardEffectAddCardUpgradeToUnitsPerStatusEffect
@@ -960,6 +964,8 @@ _This class has no documented parameters._
 ### Parameters
 
 - `paramCardUpgradeData`: Upgrade
+
+- `paramBool`: Scale Upgrade^ - When applied a second time, scale upgrade instead of applying a new one
 
 
 ## CardEffectBuffMaxHealth
@@ -1662,6 +1668,8 @@ _This class has no documented parameters._
 
 - `paramBool`: Ignore Targeting
 
+- `paramInt`: Not actually used for anything, just for the substitution text.
+
 - `additionalParamInt`: Target Forwarding^ - Optionally pass target collected by this CardEffect to other CardEffects listed on card
 
   **Valid values:**
@@ -1762,6 +1770,8 @@ _This class has no documented parameters._
 - `paramBool`: Requires Room In Hand
 
 - `paramBool2`: Disallow Overflow To Draw Pile
+
+- `targetCardSelectionMode`: Card selection mode
 
 - `additionalParamInt`: No Cards Error Message^ - The error message to use when no cards are available to draw
 

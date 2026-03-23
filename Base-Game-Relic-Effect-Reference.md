@@ -2,6 +2,7 @@
 
 ## Table of Contents
 
+- [GrosMichelRelicEffectChanceToDestroySelf](#grosmichelreliceffectchancetodestroyself)
 - [RelicEffectAddAllChampionsToDeck](#reliceffectaddallchampionstodeck)
 - [RelicEffectAddAlliedChampionToDeck](#reliceffectaddalliedchampiontodeck)
 - [RelicEffectAddAlliedChampionToDeckAndRandomUpgradeItAtLightforge](#reliceffectaddalliedchampiontodeckandrandomupgradeitatlightforge)
@@ -15,6 +16,7 @@
 - [RelicEffectAddCardsStartOfBattle](#reliceffectaddcardsstartofbattle)
 - [RelicEffectAddCardsStartOfRun](#reliceffectaddcardsstartofrun)
 - [RelicEffectAddChampionCardToHand](#reliceffectaddchampioncardtohand)
+- [RelicEffectAddEffectOnMooncycle](#reliceffectaddeffectonmooncycle)
 - [RelicEffectAddEffectOnStatusAdded](#reliceffectaddeffectonstatusadded)
 - [RelicEffectAddEffectOnUnitDeath](#reliceffectaddeffectonunitdeath)
 - [RelicEffectAddEffectOnUnitSpawn](#reliceffectaddeffectonunitspawn)
@@ -301,6 +303,15 @@
 - [RelicEffectUpgradeMatchingCards](#reliceffectupgradematchingcards)
 
 
+## GrosMichelRelicEffectChanceToDestroySelf
+
+### Parameters
+
+- `paramInt`: Percent Chance To Destroy Relic (0-100)
+
+- `paramInt2`: Number of Turns To Wait Before Applying Effect
+
+
 ## RelicEffectAddAllChampionsToDeck
 
 _This class has no documented parameters._
@@ -426,6 +437,23 @@ _This class has no documented parameters._
 ### Parameters
 
 - `paramRandomChampionPool`: Champion Card Pool
+
+
+## RelicEffectAddEffectOnMooncycle
+
+### Parameters
+
+- `paramInt`: Rooms Affected^ - Which Rooms will be affected when this artifact triggers
+
+  **Valid values:**
+
+  | Value | Meaning |
+  |---:|---|
+  | 0 | ApplyToCurrentRoom |
+  | 1 | ApplyToAllRooms |
+  | 2 | ApplyToRandomRoom |
+
+- `paramCardEffects`: Card Effects
 
 
 ## RelicEffectAddEffectOnStatusAdded
@@ -1955,8 +1983,9 @@ _This class has no documented parameters._
 
 ## RelicEffectDrawToMaxStartOfCombat
 
-_This class has no documented parameters._
+### Parameters
 
+- `paramInt`: Not actually used for anything for the substitution
 
 
 ## RelicEffectEatMorselOnMorselPlayed
@@ -2325,6 +2354,8 @@ _This class has no documented parameters._
 
 - `paramInt2`: Pyre Attack Upgrade Index
 
+- `paramMutatorData`: Required Mutator
+
 
 ## RelicEffectIncreasePyreAttackFlat
 
@@ -2338,6 +2369,8 @@ _This class has no documented parameters._
 ### Parameters
 
 - `paramInt2`: Pyre Health Upgrade Index
+
+- `paramMutatorData`: Required Mutator
 
 
 ## RelicEffectIncreasePyreHealthFlat
@@ -2499,6 +2532,8 @@ _This class has no documented parameters._
 
 - `paramCardUpgradeData`: Card Upgrade
 
+- `paramMutatorData`: Required Mutator
+
 
 ## RelicEffectModifyCharacterAttackOrHealthPercentage
 
@@ -2512,6 +2547,8 @@ _This class has no documented parameters._
 
 - `paramCharacterSubtype`: Character subtype
 
+- `paramMutatorData`: Required Mutator
+
 
 ## RelicEffectModifyCharacterMaxHealth
 
@@ -2524,6 +2561,8 @@ _This class has no documented parameters._
 - `paramInt`: Heal Amount
 
 - `paramTrigger`: Trigger
+
+- `paramMutatorData`: Required Mutator
 
 
 ## RelicEffectModifyCharacterMaxHealthPerRarityType
@@ -3022,8 +3061,9 @@ _This class has no documented parameters._
 
 ## RelicEffectNull
 
-_This class has no documented parameters._
+### Parameters
 
+- `paramInt`: Not actually used for anything, just for the substitution text.
 
 
 ## RelicEffectOnSpawnHeroSubstitution
@@ -3332,6 +3372,8 @@ _This class has no documented parameters._
 - `paramBool3`: Only Scale Statuses in List
 
 - `paramStatusEffects`: Statuses to Scale
+
+- `paramMutatorData`: Required Mutator
 
 
 ## RelicEffectSetPyreHealthOnDeparture
