@@ -55,46 +55,46 @@
 
 ### Parameters
 
-- `paramCardUpgardeData`: Only gets the upgrade mask from this to use as a filter for characters that die
+- `param_upgrade`: Only gets the upgrade mask from this to use as a filter for characters that die
 
-- `paramCardEffects`: Effects to run when a unit dies, the character that dies is selfTarget when the effects run
+- `param_effects`: Effects to run when a unit dies, the character that dies is selfTarget when the effects run
 
 
 ## RoomStateAddEffectPostCombatModifier
 
 ### Parameters
 
-- `paramCardEffects`: Effects to run at PostCombat timing.
+- `param_effects`: Effects to run at PostCombat timing.
 
 
 ## RoomStateAddEffectPreCombatModifier
 
 ### Parameters
 
-- `paramCardEffects`: Effects to run at PreCombat timing.
+- `param_effects`: Effects to run at PreCombat timing.
 
 
 ## RoomStateAddStatusEffectOnStatusApplied
 
 ### Parameters
 
-- `paramInt`: Bonus Stack Count.
+- `param_int`: Bonus Stack Count.
 
-- `paramStatusEffects`: Status effects to appliy bonus stacks to.
+- `param_status_effects`: Status effects to appliy bonus stacks to.
 
 
 ## RoomStateBuffModifier
 
 ### Parameters
 
-- `paramInt`: Rage Damage modifier.
+- `param_int`: Rage Damage modifier.
 
 
 ## RoomStateCapacityModifier
 
 ### Parameters
 
-- `paramInt`: Capacity delta.
+- `param_int`: Capacity delta.
 
 
 ## RoomStateConduitModifier
@@ -107,100 +107,100 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Max Charged Echoes Delta.
+- `param_int`: Max Charged Echoes Delta.
 
-- `paramInt2`: Charged Echoes Delta.
+- `param_int_2`: Charged Echoes Delta.
 
 
 ## RoomStateDamageAllPostCombatModifier
 
 ### Parameters
 
-- `paramInt`: Amount of damage for each character, both heroes and monsters.
+- `param_int`: Amount of damage for each character, both heroes and monsters.
 
 
 ## RoomStateDamageCostModifier
 
 ### Parameters
 
-- `paramInt`: Modified cost for damage spells.
+- `param_int`: Modified cost for damage spells.
 
 
 ## RoomStateDrawRandomConsumedCardsPreCombatModifier
 
 ### Parameters
 
-- `paramInt`: Number oif cards to restore from consume pile.
+- `param_int`: Number oif cards to restore from consume pile.
 
 
 ## RoomStateEmberForCostModifier
 
 ### Parameters
 
-- `paramFloat`: Modified Ember for Card Cost.
+- `param_float`: Modified Ember for Card Cost.
 
 
 ## RoomStateEnergyModifier
 
 ### Parameters
 
-- `paramInt`: Modified Energy.
+- `param_int`: Modified Energy.
 
 
 ## RoomStateEquipmentCostModifier
 
 ### Parameters
 
-- `paramInt`: Modified cost for equipment.
+- `param_int`: Modified cost for equipment.
 
 
 ## RoomStateFirstSpellCostModifier
 
 ### Parameters
 
-- `paramInt`: Modified cost for first spell played.
+- `param_int`: Modified cost for first spell played.
 
 
 ## RoomStateForgePointsForCostModifier
 
 ### Parameters
 
-- `paramFloat`: Modified Forge Points for cost (smelt yield modifier).
+- `param_float`: Modified Forge Points for cost (smelt yield modifier).
 
 
 ## RoomStateForgeUpgradeModifier
 
 ### Parameters
 
-- `paramCardUpgardeData`: Modified Forge Upgrade.
+- `param_upgrade`: Modified Forge Upgrade.
 
 
 ## RoomStateFriendlyDamageMultiplierModifier
 
 ### Parameters
 
-- `paramInt`: Damage multiplier
+- `param_int`: Damage multiplier
 
 
 ## RoomStateFriendlyDamagePerCorruptionModifier
 
 ### Parameters
 
-- `paramInt`: Additional damage per Charged Echo.
+- `param_int`: Additional damage per Charged Echo.
 
 
 ## RoomStateHandSizeModifier
 
 ### Parameters
 
-- `paramInt`: Hand size modifier
+- `param_int`: Hand size modifier
 
 
 ## RoomStateHealCostModifier
 
 ### Parameters
 
-- `paramInt`: Modified cost for healing spells.
+- `param_int`: Modified cost for healing spells.
 
 
 ## RoomStateHivemindKillerModifier
@@ -219,32 +219,32 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramCardUpgardeData`: Upgrade with bonusDamage set.
+- `param_upgrade`: Upgrade with bonusDamage set.
 
 
 ## RoomStateModifyTriggerCount
 
 ### Parameters
 
-- `paramTrigger`: Trigger to modify count of.
+- `param_trigger`: Trigger to modify count of.
 
-- `paramInt`: Trigger count modification.
+- `param_int`: Trigger count modification.
 
 
 ## RoomStateNewMoonAlwaysActiveModifier
 
 ### Parameters
 
-- `paramCardData`: Support card. This must be set to Eclipes_SupportCard.
+- `param_card`: Support card. This must be set to Eclipes_SupportCard.
 
 
 ## RoomStatePyreAttackHealthModifier
 
 ### Parameters
 
-- `paramInt`: Attack amount
+- `param_int`: Attack amount
 
-- `paramInt2`: Health amount
+- `param_int_2`: Health amount
 
 
 ## RoomStateRecastSpellModifier
@@ -257,60 +257,60 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Modified regen.
+- `param_int`: Modified regen.
 
 
 ## RoomStateRoomCostModifier
 
 ### Parameters
 
-- `paramInt`: Modified cost for rooms.
+- `param_int`: Modified cost for rooms.
 
 
 ## RoomStateSelfDamagePerCorruptionModifier
 
 ### Parameters
 
-- `paramInt`: Additional Damage per Charged Echoes
+- `param_int`: Additional Damage per Charged Echoes
 
 
 ## RoomStateSelfDamagePerGoldModifier
 
 ### Parameters
 
-- `paramInt`: Additional damage per gold.
+- `param_int`: Additional damage per gold.
 
-- `paramInt2`: Gold Damage divisor.
+- `param_int_2`: Gold Damage divisor.
 
 
 ## RoomStateSelfDamagePerMagicPowerModifier
 
 ### Parameters
 
-- `paramInt`: Additional damage per magic power
+- `param_int`: Additional damage per magic power
 
 
 ## RoomStateSelfDamagePerMissingHp
 
 ### Parameters
 
-- `paramInt`: Additional damage per missing hp.
+- `param_int`: Additional damage per missing hp.
 
 
 ## RoomStateSelfDamagePerStatusEffectStack
 
 ### Parameters
 
-- `paramInt`: Additional damage per stack
+- `param_int`: Additional damage per stack
 
-- `paramStatusEffects`: First status is the status effect to increase self damage by.
+- `param_status_effects`: First status is the status effect to increase self damage by.
 
 
 ## RoomStateSelfDamageWhenCorruptionModifier
 
 ### Parameters
 
-- `paramInt`: Additional damage when there's at least 1 charged echo present.
+- `param_int`: Additional damage when there's at least 1 charged echo present.
 
 
 ## RoomStateSentryAttackModifier
@@ -323,77 +323,77 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramSubtype`: Subtype whitelist.
+- `param_subtype`: Subtype whitelist.
 
 
 ## RoomStateSpellCostModifier
 
 ### Parameters
 
-- `paramInt`: Modified cost for spells.
+- `param_int`: Modified cost for spells.
 
 
 ## RoomStateSpikesDamageModifier
 
 ### Parameters
 
-- `paramInt`: Spikes modified damage.
+- `param_int`: Spikes modified damage.
 
 
 ## RoomStateStatusEffectDamageModifier
 
 ### Parameters
 
-- `paramInt`: Self modified attack when status effect is present.
+- `param_int`: Self modified attack when status effect is present.
 
-- `paramStatusEffects`: If character has any of these status effects the bonus is given.
+- `param_status_effects`: If character has any of these status effects the bonus is given.
 
 
 ## RoomStateStatusEffectOnSpawnModifier
 
 ### Parameters
 
-- `paramStatusEffects`: Status effects to add on spawn.
+- `param_status_effects`: Status effects to add on spawn.
 
 
 ## RoomStateStatusEffectStackModifier
 
 ### Parameters
 
-- `paramInt`: Add stack count.
+- `param_int`: Add stack count.
 
-- `paramStatusEfects`: Status effects whose stacks should be modified.
+- `param_status_effects`: Status effects whose stacks should be modified.
 
 
 ## RoomStateTroopUnitUpgradeModifier
 
 ### Parameters
 
-- `paramSubtype`: Target Subtype
+- `param_subtype`: Target Subtype
 
-- `paramCardUpgardeData`: Upgrade to apply
+- `param_upgrade`: Upgrade to apply
 
-- `paramStatusEffects`: Status effects to apply
+- `param_status_effects`: Status effects to apply
 
 
 ## RoomStateUnitCostModifier
 
 ### Parameters
 
-- `paramInt`: Modified cost for units.
+- `param_int`: Modified cost for units.
 
 
 ## RoomStateUnitPowerupModifier
 
 ### Parameters
 
-- `paramSubtype`: Target subtype
+- `param_subtype`: Target subtype
 
-- `paramCardUpgardeData`: Upgrade to apply
+- `param_upgrade`: Upgrade to apply
 
 
 ## RoomStateValorModifier
 
 ### Parameters
 
-- `paramInt`: Modified Valor.
+- `param_int`: Modified Valor.

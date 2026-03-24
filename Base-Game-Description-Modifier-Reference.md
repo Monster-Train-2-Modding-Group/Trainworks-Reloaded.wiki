@@ -13,44 +13,44 @@
 
 ### Parameters
 
-- `paramInt`: Multiplier
+- `param_int`: Multiplier
 
-- `paramBool`: Don't count boss relics
+- `param_bool`: Don't count boss relics
 
-- `paramBool2`: Don't count starter artifacts
+- `param_bool_2`: Don't count starter artifacts
 
 
 ## CardCountDescriptionModifier
 
 ### Parameters
 
-- `paramCharacterSubtype`: Subtype filter
+- `param_subtype`: Subtype filter
 
-- `paramCardType`: Card type filter
+- `param_card_type`: Card type filter
 
-- `paramInt`: Divisor, ignored if <= 0
+- `param_int`: Divisor, ignored if <= 0
 
 
 ## CardPoolCountDescriptionModifier
 
 ### Parameters
 
-- `paramCardPool`: Card pool to count cards from
+- `param_card_pool`: Card pool to count cards from
 
-- `paramInt`: Divisor, ignored if <= 0
+- `param_int`: Divisor, ignored if <= 0
 
 
 ## HistoriansRazorDescriptionModifier
 
 ### Parameters
 
-- `paramInt`: Base amount (should be 10) the number of valid artifacts is subtracted from this value.
+- `param_int`: Base amount (should be 10) the number of valid artifacts is subtracted from this value.
 
 
 ## RelicCountDescriptionModifier
 
 ### Parameters
 
-- `paramBool`: Don't include boss relics in count.
+- `param_bool`: Don't include boss relics in count.
 
-- `paramBool2`: Don't include starter relics in count.
+- `param_bool_2`: Don't include starter relics in count.

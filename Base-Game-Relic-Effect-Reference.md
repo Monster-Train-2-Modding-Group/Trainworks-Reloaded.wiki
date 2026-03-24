@@ -307,9 +307,9 @@
 
 ### Parameters
 
-- `paramInt`: Percent Chance To Destroy Relic (0-100)
+- `param_int`: Percent Chance To Destroy Relic (0-100)
 
-- `paramInt2`: Number of Turns To Wait Before Applying Effect
+- `param_int_2`: Number of Turns To Wait Before Applying Effect
 
 
 ## RelicEffectAddAllChampionsToDeck
@@ -328,122 +328,122 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Upgrade Count
+- `param_int`: Upgrade Count
 
 
 ## RelicEffectAddAttackCardScaling
 
 ### Parameters
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramInt`: Stat Increase
+- `param_int`: Stat Increase
 
 
 ## RelicEffectAddBattleCardToHand
 
 ### Parameters
 
-- `paramCardPool`: Card To Add^ - Randomly choose one of the cards in this pool.
+- `param_card_pool`: Card To Add^ - Randomly choose one of the cards in this pool.
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
 
 ## RelicEffectAddBattleCardToHandOnUnitTrigger
 
 ### Parameters
 
-- `paramCardPool`: Card Pool
+- `param_card_pool`: Card Pool
 
-- `paramSourceTeam`: Source Team
+- `param_source_team`: Source Team
 
-- `paramInt`: Count
+- `param_int`: Count
 
-- `paramTrigger`: Trigger
+- `param_trigger`: Trigger
 
-- `paramCharacterSubtype`: Required Subtype
+- `param_subtype`: Required Subtype
 
-- `paramCardUpgradeData`: Temp Upgrade
+- `param_upgrade`: Temp Upgrade
 
 
 ## RelicEffectAddBonusCardToCardDrafts
 
 ### Parameters
 
-- `paramCardPool`: Card Pool
+- `param_card_pool`: Card Pool
 
-- `paramBool`: Apply to Single Random Card
+- `param_bool`: Apply to Single Random Card
 
 
 ## RelicEffectAddCardSetStartOfRun
 
 ### Parameters
 
-- `paramBool`: Do not show at start?
+- `param_bool`: Do not show at start?
 
-- `paramCardSetBuilder`: Card Set Builder
+- `param_card_set_builder`: Card Set Builder
 
 
 ## RelicEffectAddCardUpgradeToExpensiveCards
 
 ### Parameters
 
-- `paramCardUpgradeData`: Upgrade
+- `param_upgrade`: Upgrade
 
-- `paramCardType`: Exclusive Card Type^ - Optional Filter for Specific Card Type
+- `param_card_type`: Exclusive Card Type^ - Optional Filter for Specific Card Type
 
-- `paramInt`: Cost Requirement
+- `param_int`: Cost Requirement
 
-- `paramBool`: Include Consume Energy Types
+- `param_bool`: Include Consume Energy Types
 
 
 ## RelicEffectAddCardsNull
 
 ### Parameters
 
-- `paramCardPool`: Card Pool
+- `param_card_pool`: Card Pool
 
 
 ## RelicEffectAddCardsStartOfBattle
 
 ### Parameters
 
-- `paramBool`: Get All Cards In Pool?
+- `param_bool`: Get All Cards In Pool?
 
-- `paramBool2`: Cards are Permanent?
+- `param_bool_2`: Cards are Permanent?
 
-- `paramCardPool`: Card Pool
+- `param_card_pool`: Card Pool
 
-- `paramCardUpgradeData`: Optional Card Upgrade
+- `param_upgrade`: Optional Card Upgrade
 
-- `paramBool3`: Add to Hand?
+- `param_bool_3`: Add to Hand?
 
 
 ## RelicEffectAddCardsStartOfRun
 
 ### Parameters
 
-- `paramBool`: Get All Cards In Pool?
+- `param_bool`: Get All Cards In Pool?
 
-- `paramCardPool`: Card Pool
+- `param_card_pool`: Card Pool
 
-- `paramCardUpgradeData`: Optional Card Upgrade
+- `param_upgrade`: Optional Card Upgrade
 
-- `paramBool2`: Include upgrade in relic tooltip?^ - Used to show the full title and description of the optional card upgrade in the tooltip for the relic.
+- `param_bool_2`: Include upgrade in relic tooltip?^ - Used to show the full title and description of the optional card upgrade in the tooltip for the relic.
 
 
 ## RelicEffectAddChampionCardToHand
 
 ### Parameters
 
-- `paramRandomChampionPool`: Champion Card Pool
+- `param_random_champion_pool`: Champion Card Pool
 
 
 ## RelicEffectAddEffectOnMooncycle
 
 ### Parameters
 
-- `paramInt`: Rooms Affected^ - Which Rooms will be affected when this artifact triggers
+- `param_int`: Rooms Affected^ - Which Rooms will be affected when this artifact triggers
 
   **Valid values:**
 
@@ -453,29 +453,29 @@ _This class has no documented parameters._
   | 1 | ApplyToAllRooms |
   | 2 | ApplyToRandomRoom |
 
-- `paramCardEffects`: Card Effects
+- `param_effects`: Card Effects
 
 
 ## RelicEffectAddEffectOnStatusAdded
 
 ### Parameters
 
-- `paramInt`: Unique Status Effects Needed^ - If > 0, unit must have this many status effects to fire the Effects
+- `param_int`: Unique Status Effects Needed^ - If > 0, unit must have this many status effects to fire the Effects
 
-- `paramBool`: Only Trigger at Needed Count^ - TRUE - Only triggers when the needed count is reached exactly<br><br>FALSE - trigger at needed count and above
+- `param_bool`: Only Trigger at Needed Count^ - TRUE - Only triggers when the needed count is reached exactly<br><br>FALSE - trigger at needed count and above
 
-- `paramSourceTeam`: Source Team
+- `param_source_team`: Source Team
 
-- `paramCharacterSubtype`: Subtype
+- `param_subtype`: Subtype
 
-- `paramCardEffects`: Card Effects
+- `param_effects`: Card Effects
 
 
 ## RelicEffectAddEffectOnUnitDeath
 
 ### Parameters
 
-- `paramInt`: From Damage Type
+- `param_int`: From Damage Type
 
   **Valid values:**
 
@@ -493,29 +493,29 @@ _This class has no documented parameters._
   | 9 | Corruption |
   | 10 | SpellOverflow |
 
-- `paramSourceTeam`: Source Team
+- `param_source_team`: Source Team
 
-- `paramCharacterSubtype`: Subtype
+- `param_subtype`: Subtype
 
-- `paramCardEffects`: Card Effects
+- `param_effects`: Card Effects
 
 
 ## RelicEffectAddEffectOnUnitSpawn
 
 ### Parameters
 
-- `paramSourceTeam`: Source Team
+- `param_source_team`: Source Team
 
-- `paramCharacterSubtype`: Subtype
+- `param_subtype`: Subtype
 
-- `paramCardEffects`: Card Effects
+- `param_effects`: Card Effects
 
 
 ## RelicEffectAddEffectPerPileStartOfTurn
 
 ### Parameters
 
-- `paramMinInt`: Target Card Pile^ - Pile to Count cards from
+- `param_min_int`: Target Card Pile^ - Pile to Count cards from
 
   **Valid values:**
 
@@ -531,20 +531,20 @@ _This class has no documented parameters._
   | 7 | DeckPileRandom |
   | 8 | EatenPile |
 
-- `paramMaxInt`: Pile Count Threshold^ - Ex: 10 = trigger CardEffect every 10 cards
+- `param_max_int`: Pile Count Threshold^ - Ex: 10 = trigger CardEffect every 10 cards
 
-- `paramBool`: Apply to all Rooms?
+- `param_bool`: Apply to all Rooms?
 
-- `paramCardEffects`: Card Effects
+- `param_effects`: Card Effects
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
 
 ## RelicEffectAddEffectStartOfTurn
 
 ### Parameters
 
-- `paramInt`: Rooms Affected^ - Which Rooms will be affected when this artifact triggers
+- `param_int`: Rooms Affected^ - Which Rooms will be affected when this artifact triggers
 
   **Valid values:**
 
@@ -554,115 +554,115 @@ _This class has no documented parameters._
   | 1 | ApplyToAllRooms |
   | 2 | ApplyToRandomRoom |
 
-- `paramCardEffects`: Card Effects
+- `param_effects`: Card Effects
 
 
 ## RelicEffectAddEquipmentLimit
 
 ### Parameters
 
-- `paramInt`: Add Amount^ - How much to raise the equipment limit
+- `param_int`: Add Amount^ - How much to raise the equipment limit
 
-- `paramBool`: Only Graft Equipment^ - Equipment limit is only raised for graft equipment.
+- `param_bool`: Only Graft Equipment^ - Equipment limit is only raised for graft equipment.
 
-- `paramCharacterSubtype`: Character Subtypes^ - Character Subtypes
+- `param_subtype`: Character Subtypes^ - Character Subtypes
 
 
 ## RelicEffectAddGoldOnExhaust
 
 ### Parameters
 
-- `paramInt`: Gold Amount
+- `param_int`: Gold Amount
 
 
 ## RelicEffectAddGoldOnPurge
 
 ### Parameters
 
-- `paramInt`: Gold Amount
+- `param_int`: Gold Amount
 
-- `paramCardType`: Purged Card Type Filter
+- `param_card_type`: Purged Card Type Filter
 
 
 ## RelicEffectAddGoldOnPyreDamage
 
 ### Parameters
 
-- `paramInt`: Gold Amount
+- `param_int`: Gold Amount
 
 
 ## RelicEffectAddPermanentCorruptionStartOfCombat
 
 ### Parameters
 
-- `paramInt`: Add Permanent Amount
+- `param_int`: Add Permanent Amount
 
-- `paramFloat`: Floor Index
+- `param_float`: Floor Index
 
 
 ## RelicEffectAddPostBattleReward
 
 ### Parameters
 
-- `paramReward`: Reward
+- `param_reward`: Reward
 
 
 ## RelicEffectAddPostBattleRewardOnBossDeath
 
 ### Parameters
 
-- `paramReward`: Reward
+- `param_reward`: Reward
 
-- `paramInt`: Num Applications
+- `param_int`: Num Applications
 
-- `paramExcludeCharacterSubtypes`: Boss Tags
+- `param_excluded_subtypes`: Boss Tags
 
 
 ## RelicEffectAddPrecachedBattleCardToHand
 
 ### Parameters
 
-- `paramCardPool`: Card Pool^ - Randomly choose one of the primary or allied clan cards in this pool.
+- `param_card_pool`: Card Pool^ - Randomly choose one of the primary or allied clan cards in this pool.
 
 
 ## RelicEffectAddPyreAttackAndHealthPerCardInDeck
 
 ### Parameters
 
-- `paramInt`: Pyre Attack Bonus
+- `param_int`: Pyre Attack Bonus
 
-- `paramInt2`: Pyre Health Bonus
+- `param_int_2`: Pyre Health Bonus
 
 
 ## RelicEffectAddRelic
 
 ### Parameters
 
-- `paramRelic`: Relic
+- `param_relic`: Relic
 
 
 ## RelicEffectAddRelicStartOfRun
 
 ### Parameters
 
-- `paramRelic`: Starting Relic
+- `param_relic`: Starting Relic
 
 
 ## RelicEffectAddRemoveTempUpgradeOnUnitTrigger
 
 ### Parameters
 
-- `paramSourceTeam`: Source Team
+- `param_source_team`: Source Team
 
-- `paramTrigger`: Trigger
+- `param_trigger`: Trigger
 
-- `paramCharacterSubtype`: Required Subtype
+- `param_subtype`: Required Subtype
 
-- `paramCardUpgradeData`: Temp Upgrade
+- `param_upgrade`: Temp Upgrade
 
-- `paramBool`: Remove
+- `param_bool`: Remove
 
-- `paramInt2`: Upgrade Lifetime
+- `param_int_2`: Upgrade Lifetime
 
   **Valid values:**
 
@@ -682,20 +682,20 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramEnhancerPool`: Enhancer Rewards
+- `param_enhancer_pool`: Enhancer Rewards
 
-- `paramBool`: Apply to Single Random Card
+- `param_bool`: Apply to Single Random Card
 
 
 ## RelicEffectAddStartingUpgradeToUnitCards
 
 ### Parameters
 
-- `paramEnhancerPool`: Enhancer Rewards
+- `param_enhancer_pool`: Enhancer Rewards
 
-- `paramCardFilter`: Unit Card Filter
+- `param_card_filter`: Unit Card Filter
 
-- `paramInt2`: Upgrade Selection Method
+- `param_int_2`: Upgrade Selection Method
 
   **Valid values:**
 
@@ -710,99 +710,99 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Multiplier
+- `param_int`: Multiplier
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
 
 ## RelicEffectAddStatusEffectOnCorruptionAdded
 
 ### Parameters
 
-- `paramSourceTeam`: Target Team
+- `param_source_team`: Target Team
 
-- `paramTargetMode`: Target Mode
+- `target_mode`: Target Mode
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramBool`: Apply Only During Monster Turn^ - If true, the status effects will only be applied if corruption is added during the monster turn.
+- `param_bool`: Apply Only During Monster Turn^ - If true, the status effects will only be applied if corruption is added during the monster turn.
 
 
 ## RelicEffectAddStatusEffectOnDamage
 
 ### Parameters
 
-- `paramSourceTeam`: Target Team
+- `param_source_team`: Target Team
 
-- `paramStatusEffects`: Status Effects To Apply
+- `param_status_effects`: Status Effects To Apply
 
-- `paramBool`: Allow Negative
+- `param_bool`: Allow Negative
 
 
 ## RelicEffectAddStatusEffectOnEnterPyreRoom
 
 ### Parameters
 
-- `paramBool`: Ignore Bosses?
+- `param_bool`: Ignore Bosses?
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramInt`: Max Activations Per Battle
+- `param_int`: Max Activations Per Battle
 
 
 ## RelicEffectAddStatusEffectOnEnterRoomIndex
 
 ### Parameters
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramInt`: Room Index
+- `param_int`: Room Index
 
-- `paramSourceTeam`: Source Team
+- `param_source_team`: Source Team
 
-- `paramBool`: First Wave Only
+- `param_bool`: First Wave Only
 
 
 ## RelicEffectAddStatusEffectOnFirstSpawn
 
 ### Parameters
 
-- `paramSourceTeam`: Target Team
+- `param_source_team`: Target Team
 
-- `paramInt`: Restrict to Room Index
+- `param_int`: Restrict to Room Index
 
-- `paramInt2`: Max HP % as Stacks^ - Percentage of max health used as the number of stacks to add of the given status effect (overrides the Count on the status effect).<br><br>For example, if this is set to 50, an enemy with max health of 120 will have 60 stacks of the status effect added.
+- `param_int_2`: Max HP % as Stacks^ - Percentage of max health used as the number of stacks to add of the given status effect (overrides the Count on the status effect).<br><br>For example, if this is set to 50, an enemy with max health of 120 will have 60 stacks of the status effect added.
 
-- `paramBool`: Restrict to Room?
+- `param_bool`: Restrict to Room?
 
-- `paramString`: NoCard / OnlyFromCard^ - NoCard = The status effect is only added to characters that aren't summoned from a card. OnlyFromCard = The status effect is only added to characters that are summoned from a card.
+- `param_string`: NoCard / OnlyFromCard^ - NoCard = The status effect is only added to characters that aren't summoned from a card. OnlyFromCard = The status effect is only added to characters that are summoned from a card.
 
-- `paramCharacterSubtype`: Required Subtype
+- `param_subtype`: Required Subtype
 
-- `paramExcludeCharacterSubtypes`: Excluded Subtypes
+- `param_excluded_subtypes`: Excluded Subtypes
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramBool2`: Require Graft
+- `param_bool_2`: Require Graft
 
-- `paramCharacters`: Character Filter
+- `param_characters`: Character Filter
 
 
 ## RelicEffectAddStatusEffectOnMoonPhase
 
 ### Parameters
 
-- `paramSourceTeam`: Target Team
+- `param_source_team`: Target Team
 
-- `paramTargetMode`: Target Mode
+- `target_mode`: Target Mode
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramCharacterSubtype`: Required Subtype
+- `param_subtype`: Required Subtype
 
-- `paramBool`: Do Not Animate?
+- `param_bool`: Do Not Animate?
 
-- `paramInt2`: Active Moon Phases^ - Phases when status effect is applied
+- `param_int_2`: Active Moon Phases^ - Phases when status effect is applied
 
   **Valid values:**
 
@@ -817,62 +817,62 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramString`: Other Status ID
+- `param_string`: Other Status ID
 
-- `paramSourceTeam`: Target Team
+- `param_source_team`: Target Team
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
 
 ## RelicEffectAddStatusEffectOnSpawn
 
 ### Parameters
 
-- `paramSourceTeam`: Target Team
+- `param_source_team`: Target Team
 
-- `paramInt`: Restrict to Room Index
+- `param_int`: Restrict to Room Index
 
-- `paramInt2`: Max HP % as Stacks^ - Percentage of max health used as the number of stacks to add of the given status effect (overrides the Count on the status effect).<br><br>For example, if this is set to 50, an enemy with max health of 120 will have 60 stacks of the status effect added.
+- `param_int_2`: Max HP % as Stacks^ - Percentage of max health used as the number of stacks to add of the given status effect (overrides the Count on the status effect).<br><br>For example, if this is set to 50, an enemy with max health of 120 will have 60 stacks of the status effect added.
 
-- `paramBool`: Restrict to Room?
+- `param_bool`: Restrict to Room?
 
-- `paramString`: NoCard / OnlyFromCard^ - NoCard = The status effect is only added to characters that aren't summoned from a card. OnlyFromCard = The status effect is only added to characters that are summoned from a card.
+- `param_string`: NoCard / OnlyFromCard^ - NoCard = The status effect is only added to characters that aren't summoned from a card. OnlyFromCard = The status effect is only added to characters that are summoned from a card.
 
-- `paramCharacterSubtype`: Required Subtype
+- `param_subtype`: Required Subtype
 
-- `paramExcludeCharacterSubtypes`: Excluded Subtypes
+- `param_excluded_subtypes`: Excluded Subtypes
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramBool2`: Require Graft
+- `param_bool_2`: Require Graft
 
-- `paramCharacters`: Character Filter
+- `param_characters`: Character Filter
 
 
 ## RelicEffectAddStatusEffectOnSpawnCov10Hack
 
 ### Parameters
 
-- `paramSourceTeam`: Target Team
+- `param_source_team`: Target Team
 
-- `paramInt`: Restrict to Room Index
+- `param_int`: Restrict to Room Index
 
-- `paramBool`: Restrict to Room?
+- `param_bool`: Restrict to Room?
 
-- `paramString`: NoCard / OnlyFromCard^ - NoCard = The status effect is only added to characters that aren't summoned from a card. OnlyFromCard = The status effect is only added to characters that are summoned from a card.
+- `param_string`: NoCard / OnlyFromCard^ - NoCard = The status effect is only added to characters that aren't summoned from a card. OnlyFromCard = The status effect is only added to characters that are summoned from a card.
 
-- `paramCharacterSubtype`: Required Subtype
+- `param_subtype`: Required Subtype
 
-- `paramExcludeCharacterSubtypes`: Excluded Subtypes
+- `param_excluded_subtypes`: Excluded Subtypes
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
 
 ## RelicEffectAddStatusEffectOnStatusApplied
 
 ### Parameters
 
-- `paramInt`: Status Effect Conditions^ - Optional filters based on stack counts
+- `param_int`: Status Effect Conditions^ - Optional filters based on stack counts
 
   **Valid values:**
 
@@ -882,31 +882,31 @@ _This class has no documented parameters._
   | 1 | AddOnlyIfNonZeroStacks |
   | 2 | AddOnlyOnFirstTimeApplication |
 
-- `paramSourceTeam`: Target Team
+- `param_source_team`: Target Team
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
 
 ## RelicEffectAddStatusEffectOnTurnStart
 
 ### Parameters
 
-- `paramSourceTeam`: Target Team
+- `param_source_team`: Target Team
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramCharacterSubtype`: Required Subtype
+- `param_subtype`: Required Subtype
 
-- `paramInt`: Turn Count
+- `param_int`: Turn Count
 
-- `paramBool`: Do Not Animate?
+- `param_bool`: Do Not Animate?
 
 
 ## RelicEffectAddStatusEffectOnUnitMoved
 
 ### Parameters
 
-- `paramInt`: Restrictions
+- `param_int`: Restrictions
 
   **Valid values:**
 
@@ -917,11 +917,11 @@ _This class has no documented parameters._
   | 4 | ExcludeAttemptedMovement |
   | 8 | ExcludeNormalMovement |
 
-- `paramExcludeCharacterSubtypes`: Excluded Subtypes
+- `param_excluded_subtypes`: Excluded Subtypes
 
-- `paramStatusEffects`: Status Effects^ - If more than one, a status will be selected at random
+- `param_status_effects`: Status Effects^ - If more than one, a status will be selected at random
 
-- `paramInt2`: Starting Position^ - Position target moved should start from
+- `param_int_2`: Starting Position^ - Position target moved should start from
 
   **Valid values:**
 
@@ -931,33 +931,33 @@ _This class has no documented parameters._
   | 1 | Front |
   | 2 | Back |
 
-- `paramCardType`: Source Card Type^ - Card type that triggered move./n/nUse 'Invalid' for any type or card
+- `param_card_type`: Source Card Type^ - Card type that triggered move./n/nUse 'Invalid' for any type or card
 
 
 ## RelicEffectAddStatusEffectToTeamOnSpawn
 
 ### Parameters
 
-- `paramSourceTeam`: Target Team
+- `param_source_team`: Target Team
 
-- `paramInt`: Restrict to Room Index
+- `param_int`: Restrict to Room Index
 
-- `paramBool`: Restrict to Room?
+- `param_bool`: Restrict to Room?
 
-- `paramString`: NoCard / OnlyFromCard^ - NoCard = The status effect is only added to characters that aren't summoned from a card. OnlyFromCard = The status effect is only added to characters that are summoned from a card.
+- `param_string`: NoCard / OnlyFromCard^ - NoCard = The status effect is only added to characters that aren't summoned from a card. OnlyFromCard = The status effect is only added to characters that are summoned from a card.
 
-- `paramCharacterSubtype`: Required Subtype
+- `param_subtype`: Required Subtype
 
-- `paramExcludeCharacterSubtypes`: Excluded Subtypes
+- `param_excluded_subtypes`: Excluded Subtypes
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
 
 ## RelicEffectAddStatusOnUnitMovedUpDown
 
 ### Parameters
 
-- `paramInt`: Restrictions
+- `param_int`: Restrictions
 
   **Valid values:**
 
@@ -968,100 +968,90 @@ _This class has no documented parameters._
   | 4 | ExcludeAttemptedMovement |
   | 8 | ExcludeNormalMovement |
 
-- `paramExcludeCharacterSubtypes`: Excluded Subtypes
+- `param_excluded_subtypes`: Excluded Subtypes
 
-- `paramStatusEffects`: Status Effects^ - If more than one, a status will be selected at random
+- `param_status_effects`: Status Effects^ - If more than one, a status will be selected at random
 
 
 ## RelicEffectAddTempSoloUnitUpgradeStartOfTurn
 
 ### Parameters
 
-- `paramSourceTeam`: Source Team
+- `param_source_team`: Source Team
 
-- `paramCharacterSubtype`: Subtype
+- `param_subtype`: Subtype
 
-- `paramCardEffects`: Card Effects
+- `param_effects`: Card Effects
 
-- `paramCardUpgradeData`: Temp Upgrade
+- `param_upgrade`: Temp Upgrade
 
-- `paramBool`: Upgrade is Removable^ - Manages upgraded units when team size increases:<br><br>TRUE - Remove upgrade at start of turn.<br>FALSE - Leave as-is
+- `param_bool`: Upgrade is Removable^ - Manages upgraded units when team size increases:<br><br>TRUE - Remove upgrade at start of turn.<br>FALSE - Leave as-is
 
 
 ## RelicEffectAddTempUpgrade
 
 ### Parameters
 
-- `paramSourceTeam`: Source Team
+- `param_source_team`: Source Team
 
-- `paramCardUpgradeData`: Temp Upgrade
+- `param_upgrade`: Temp Upgrade
 
-- `paramBool`: Apply to Cardless Spawns
+- `param_bool`: Apply to Cardless Spawns
 
 
 ## RelicEffectAddTempUpgradeOnGoldThreshold
 
 ### Parameters
 
-- `paramInt`: Gold Threshold
+- `param_int`: Gold Threshold
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramCharacterSubtype`: Required Subtype
+- `param_subtype`: Required Subtype
 
-- `paramCardUpgradeData`: Temp Upgrade
+- `param_upgrade`: Temp Upgrade
 
 
 ## RelicEffectAddTempUpgradePerRelic
 
 ### Parameters
 
-- `paramSourceTeam`: Source Team
+- `param_source_team`: Source Team
 
-- `paramCardUpgradeData`: Temp Upgrade
+- `param_upgrade`: Temp Upgrade
 
-- `relicScalingCount`: Scaling Count
+- `relic_scaling_count`: Scaling Count
 
 
 ## RelicEffectAddTempUpgradeToCardsInHandIfCheaper
 
 ### Parameters
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
 
 ## RelicEffectAddTempUpgradeToRandomCardInHand
 
 ### Parameters
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramInt`: Num Cards to Upgrade
+- `param_int`: Num Cards to Upgrade
 
-- `paramCardUpgradeData`: Temp Upgrade
+- `param_upgrade`: Temp Upgrade
 
 
 ## RelicEffectAddTrainRoomAttachmentOnMoonPhase
 
 ### Parameters
 
-- `paramSourceTeam`: Target Team
+- `param_source_team`: Target Team
 
-- `paramCardUpgradeData`: Upgrade to Apply
+- `param_upgrade`: Upgrade to Apply
 
-- `paramInt`: Starting Moon Phase^ - Set Moon Phase on start of combat.
-
-  **Valid values:**
-
-  | Value | Meaning |
-  |---:|---|
-  | 1 | New |
-  | 2 | Full |
-  | 4 | None |
-
-- `paramInt2`: Active Moon Phases^ - Phases when attachmemt is applied.
+- `param_int`: Starting Moon Phase^ - Set Moon Phase on start of combat.
 
   **Valid values:**
 
@@ -1071,20 +1061,30 @@ _This class has no documented parameters._
   | 2 | Full |
   | 4 | None |
 
-- `paramBool`: Allowed in Pyre Room
+- `param_int_2`: Active Moon Phases^ - Phases when attachmemt is applied.
+
+  **Valid values:**
+
+  | Value | Meaning |
+  |---:|---|
+  | 1 | New |
+  | 2 | Full |
+  | 4 | None |
+
+- `param_bool`: Allowed in Pyre Room
 
 
 ## RelicEffectAddTrainRoomAttachmentOnStartOfCombat
 
 ### Parameters
 
-- `paramSourceTeam`: Target Team
+- `param_source_team`: Target Team
 
-- `paramCardUpgradeData`: Upgrade to Apply
+- `param_upgrade`: Upgrade to Apply
 
-- `paramInt`: Train Room Index^ - Train room to apply upgrade to on start of combat.
+- `param_int`: Train Room Index^ - Train room to apply upgrade to on start of combat.
 
-- `paramInt2`: Attachment Type^ - Default = 1 per Room, Swappable<br>Embedded = 1 per Room, not Swappable<br>Unused = ?
+- `param_int_2`: Attachment Type^ - Default = 1 per Room, Swappable<br>Embedded = 1 per Room, not Swappable<br>Unused = ?
 
   **Valid values:**
 
@@ -1098,41 +1098,41 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSourceTeam`: Team
+- `param_source_team`: Team
 
 - `traits`: Traits
 
-- `excludedTraits`: Excluded Traits
+- `excluded_traits`: Excluded Traits
 
 
 ## RelicEffectAddTraitToHand
 
 ### Parameters
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSourceTeam`: Source Team
+- `param_source_team`: Source Team
 
 - `traits`: Traits
 
-- `excludedTraits`: Excluded Traits
+- `excluded_traits`: Excluded Traits
 
 
 ## RelicEffectAddTrigger
 
 ### Parameters
 
-- `paramSourceTeam`: Source Team
+- `param_source_team`: Source Team
 
-- `paramCharacterSubtype`: Required Subtype
+- `param_subtype`: Required Subtype
 
 - `triggers`: Triggers
 
-- `paramBool`: No Count Modifiers Allowed^ - Added trigger ignores effects from artifacts that amplify trigger counts
+- `param_bool`: No Count Modifiers Allowed^ - Added trigger ignores effects from artifacts that amplify trigger counts
 
-- `paramCharacters`: Character Filter
+- `param_characters`: Character Filter
 
 
 ## RelicEffectAddTriggerOnEnemySpawn
@@ -1141,24 +1141,24 @@ _This class has no documented parameters._
 
 - `triggers`: Triggers
 
-- `paramBool`: No Count Modifiers Allowed^ - Added trigger ignores effects from artifacts that amplify trigger counts
+- `param_bool`: No Count Modifiers Allowed^ - Added trigger ignores effects from artifacts that amplify trigger counts
 
-- `paramSourceTeam`: Source Team
+- `param_source_team`: Source Team
 
-- `paramExcludeCharacterSubtypes`: Exclude Character Subtypes
+- `param_excluded_subtypes`: Exclude Character Subtypes
 
 
 ## RelicEffectAddUnitUpgradeOnMoonPhase
 
 ### Parameters
 
-- `paramSourceTeam`: Target Team
+- `param_source_team`: Target Team
 
-- `paramCharacterSubtype`: Required Subtype
+- `param_subtype`: Required Subtype
 
-- `paramCardUpgradeData`: Upgrade to Apply
+- `param_upgrade`: Upgrade to Apply
 
-- `paramInt2`: Active Moon Phases^ - Phases when upgrade is applied.
+- `param_int_2`: Active Moon Phases^ - Phases when upgrade is applied.
 
   **Valid values:**
 
@@ -1168,14 +1168,14 @@ _This class has no documented parameters._
   | 2 | Full |
   | 4 | None |
 
-- `paramBool`: Require Equipment?
+- `param_bool`: Require Equipment?
 
 
 ## RelicEffectAddUnitUpgradePerPile
 
 ### Parameters
 
-- `paramMinInt`: Target Card Pile^ - Pile to Count cards from
+- `param_min_int`: Target Card Pile^ - Pile to Count cards from
 
   **Valid values:**
 
@@ -1191,40 +1191,40 @@ _This class has no documented parameters._
   | 7 | DeckPileRandom |
   | 8 | EatenPile |
 
-- `paramMaxInt`: Pile Count Threshold^ - Ex: 10 = Add One Upgrade every 10 cards
+- `param_max_int`: Pile Count Threshold^ - Ex: 10 = Add One Upgrade every 10 cards
 
-- `paramSourceTeam`: Target Team
+- `param_source_team`: Target Team
 
-- `paramCharacterSubtype`: Required Subtype
+- `param_subtype`: Required Subtype
 
-- `paramCardUpgradeData`: Upgrade to Apply
+- `param_upgrade`: Upgrade to Apply
 
 
 ## RelicEffectAddUnitUpgradeSlot
 
 ### Parameters
 
-- `paramCharacterSubtype`: Subtype^ - Optional: Only for this subtype
+- `param_subtype`: Subtype^ - Optional: Only for this subtype
 
 
 ## RelicEffectAddUnitUpgradeTillEndCombatOnMooncycle
 
 ### Parameters
 
-- `paramSourceTeam`: Target Team
+- `param_source_team`: Target Team
 
-- `paramCharacterSubtype`: Required Subtype
+- `param_subtype`: Required Subtype
 
-- `paramCardUpgradeData`: Upgrade to Apply
+- `param_upgrade`: Upgrade to Apply
 
-- `paramBool`: Require Equipment?
+- `param_bool`: Require Equipment?
 
 
 ## RelicEffectAdditionalDrawDuringRelentless
 
 ### Parameters
 
-- `paramInt`: Cards to Draw
+- `param_int`: Cards to Draw
 
 
 ## RelicEffectAdditionalDrawForEnemyOccupiedFloors
@@ -1237,52 +1237,52 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Additional Cards to Draw
+- `param_int`: Additional Cards to Draw
 
 
 ## RelicEffectAdditionalDrawPerCardType
 
 ### Parameters
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramInt`: Number of Cards of Type Per +1 Draw^ - If this is 3, then if you have 8 cards of the type in your deck, you will have +2 draw.
+- `param_int`: Number of Cards of Type Per +1 Draw^ - If this is 3, then if you have 8 cards of the type in your deck, you will have +2 draw.
 
 
 ## RelicEffectAdditionalForgePoints
 
 ### Parameters
 
-- `paramInt`: Additional Forge Points
+- `param_int`: Additional Forge Points
 
 
 ## RelicEffectAdditionalSmeltEmber
 
 ### Parameters
 
-- `paramInt`: Additional Smelt Ember
+- `param_int`: Additional Smelt Ember
 
 
 ## RelicEffectAdjustAttackByStatusEffect
 
 ### Parameters
 
-- `paramSourceTeam`: Source Team
+- `param_source_team`: Source Team
 
-- `paramStatusEffects`: Status Effect^ - Only uses the first status effect
+- `param_status_effects`: Status Effect^ - Only uses the first status effect
 
-- `paramInt`: Multiplier
+- `param_int`: Multiplier
 
 
 ## RelicEffectAdjustMixAmount
 
 ### Parameters
 
-- `paramInt`: Add or Remove Amount^ - Whenever mix is performed, the number for the mix will be adjusted by this amount.
+- `param_int`: Add or Remove Amount^ - Whenever mix is performed, the number for the mix will be adjusted by this amount.
 
-- `paramInt2`: Additional Mixes^ - Whenever a mix is performed, follow-up mixes may happen.
+- `param_int_2`: Additional Mixes^ - Whenever a mix is performed, follow-up mixes may happen.
 
-- `paramMinInt`: Mix amounts for additional mixes^ - For additional mixexs, how much to mix.
+- `param_min_int`: Mix amounts for additional mixes^ - For additional mixexs, how much to mix.
 
 
 ## RelicEffectAllDamageIsPiercing
@@ -1297,9 +1297,9 @@ _This class has no documented parameters._
 
 - `traits`: Trigger On Traits Added
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
-- `paramBool`: Remove On Discard
+- `param_bool`: Remove On Discard
 
 
 ## RelicEffectApplyCardUpgradeToHandEndOfTurn
@@ -1308,20 +1308,20 @@ _This class has no documented parameters._
 
 - `traits`: Upgrade Cards That Have These Traits
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
-- `paramBool`: Remove On Discard
+- `param_bool`: Remove On Discard
 
 
 ## RelicEffectApplyCardUpgradeToHandEndOfTurnOnMoon
 
 ### Parameters
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
-- `paramBool`: Remove On Discard
+- `param_bool`: Remove On Discard
 
-- `paramInt2`: Active Moon Phases^ - Phases when status effect is applied
+- `param_int_2`: Active Moon Phases^ - Phases when status effect is applied
 
   **Valid values:**
 
@@ -1336,7 +1336,7 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Damage Amount
+- `param_int`: Damage Amount
 
 
 ## RelicEffectAutoselectTrainPath
@@ -1355,9 +1355,9 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramBool`: Only During Deployment Phase
+- `param_bool`: Only During Deployment Phase
 
-- `paramInt`: Rooms
+- `param_int`: Rooms
 
   **Valid values:**
 
@@ -1372,38 +1372,38 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Attack
+- `param_int`: Attack
 
-- `paramInt2`: Health
+- `param_int_2`: Health
 
-- `paramBool`: Only Minibosses
+- `param_bool`: Only Minibosses
 
 
 ## RelicEffectBumpOnTurnEnd
 
 ### Parameters
 
-- `paramInt`: Bump Direction
+- `param_int`: Bump Direction
 
-- `paramSourceTeam`: Afflicted Team
+- `param_source_team`: Afflicted Team
 
 
 ## RelicEffectCardDrawOnCardDraw
 
 ### Parameters
 
-- `paramInt`: Num Cards To Draw
+- `param_int`: Num Cards To Draw
 
 
 ## RelicEffectCardDrawOnCardPlay
 
 ### Parameters
 
-- `paramInt`: Num Cards To Draw
+- `param_int`: Num Cards To Draw
 
-- `paramCharacterSubtype`: Character Subtype^ - If card played spawns a unit, the unit must be of this subtype.
+- `param_subtype`: Character Subtype^ - If card played spawns a unit, the unit must be of this subtype.
 
-- `paramCardType`: Card Type^ - If a type is specified, card played must be of this type.
+- `param_card_type`: Card Type^ - If a type is specified, card played must be of this type.
 
 - `traits`: Optional Traits^ - If a trait is specified, card played must have that trait.
 
@@ -1412,16 +1412,16 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramSourceTeam`: Source Team
+- `param_source_team`: Source Team
 
-- `paramInt`: Num Cards To Draw
+- `param_int`: Num Cards To Draw
 
 
 ## RelicEffectCardDrawPerPileStartOfTurn
 
 ### Parameters
 
-- `paramMinInt`: Target Card Pile^ - Pile to Count cards from
+- `param_min_int`: Target Card Pile^ - Pile to Count cards from
 
   **Valid values:**
 
@@ -1437,48 +1437,48 @@ _This class has no documented parameters._
   | 7 | DeckPileRandom |
   | 8 | EatenPile |
 
-- `paramMaxInt`: Pile Count Threshold^ - Ex: 10 = draw extra card for every 10 in pile
+- `param_max_int`: Pile Count Threshold^ - Ex: 10 = draw extra card for every 10 in pile
 
 
 ## RelicEffectCardDuplicator
 
 ### Parameters
 
-- `paramInt`: Number of Copies
+- `param_int`: Number of Copies
 
-- `paramBool`: Remove Original
+- `param_bool`: Remove Original
 
-- `paramCardFilter`: Card Upgrade Mask
+- `param_card_filter`: Card Upgrade Mask
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
 
 ## RelicEffectCardUpgrade
 
 ### Parameters
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
-- `paramCardType`: Applicable Card Type
+- `param_card_type`: Applicable Card Type
 
-- `paramCharacterSubtype`: Applicable Card Character Subtype
+- `param_subtype`: Applicable Card Character Subtype
 
-- `paramUseIntRange`: Filter By Cost Range
+- `use_int_range`: Filter By Cost Range
 
-- `paramMinInt`: Min Cost
+- `param_min_int`: Min Cost
 
-- `paramMaxInt`: Max Cost
+- `param_max_int`: Max Cost
 
 
 ## RelicEffectCardUpgradeRandomCardsInDeck
 
 ### Parameters
 
-- `paramInt`: Count of Upgrades to Apply
+- `param_int`: Count of Upgrades to Apply
 
-- `paramCardUpgradePool`: Upgrade Pool
+- `param_card_upgrade_pool`: Upgrade Pool
 
-- `paramCardUpgradeMaskData`: Upgrade Mask (optional) - see tooltip^ - Note: Mask on the individual upgrades from the upgrade pool are ignored. Make sure this mask completely covers your needs.
+- `param_card_upgrade_mask`: Upgrade Mask (optional) - see tooltip^ - Note: Mask on the individual upgrades from the upgrade pool are ignored. Make sure this mask completely covers your needs.
 
 
 ## RelicEffectCardsFromHandToDeck
@@ -1491,9 +1491,9 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Percent Chance
+- `param_int`: Percent Chance
 
-- `paramInt2`: Room Restriction^ - Special case handling for triggering by room per turn
+- `param_int_2`: Room Restriction^ - Special case handling for triggering by room per turn
 
   **Valid values:**
 
@@ -1502,31 +1502,31 @@ _This class has no documented parameters._
   | 0 | None |
   | 1 | OncePerRoom |
 
-- `paramSourceTeam`: Target Team
+- `param_source_team`: Target Team
 
-- `paramCharacterSubtype`: Character Subtype
+- `param_subtype`: Character Subtype
 
-- `paramExcludeCharacterSubtypes`: Exclude Character Subtypes
+- `param_excluded_subtypes`: Exclude Character Subtypes
 
-- `paramCardEffects`: Card Effects
+- `param_effects`: Card Effects
 
 
 ## RelicEffectChanceAddEffectOnDamageCardPlayed
 
 ### Parameters
 
-- `paramInt`: % Chance (out of 100)
+- `param_int`: % Chance (out of 100)
 
-- `paramCardEffects`: Card Effects
+- `param_effects`: Card Effects
 
 
 ## RelicEffectChanceAddEffectOnSpawn
 
 ### Parameters
 
-- `paramInt`: Percent Chance
+- `param_int`: Percent Chance
 
-- `paramInt2`: Room Restriction^ - Special case handling for triggering by room per turn
+- `param_int_2`: Room Restriction^ - Special case handling for triggering by room per turn
 
   **Valid values:**
 
@@ -1535,50 +1535,50 @@ _This class has no documented parameters._
   | 0 | None |
   | 1 | OncePerRoom |
 
-- `paramSourceTeam`: Target Team
+- `param_source_team`: Target Team
 
-- `paramCharacterSubtype`: Character Subtype
+- `param_subtype`: Character Subtype
 
-- `paramExcludeCharacterSubtypes`: Exclude Character Subtypes
+- `param_excluded_subtypes`: Exclude Character Subtypes
 
-- `paramCardEffects`: Card Effects
+- `param_effects`: Card Effects
 
 
 ## RelicEffectChanceBackToFrontOnTrigger
 
 ### Parameters
 
-- `paramInt`: Percent Chance
+- `param_int`: Percent Chance
 
-- `appliedVfx`: Applied VFX
+- `applied_vfx`: Applied VFX
 
 
 ## RelicEffectChanceToDestroySelf
 
 ### Parameters
 
-- `paramInt`: Percent Chance To Destroy Relic (0-100)
+- `param_int`: Percent Chance To Destroy Relic (0-100)
 
 
 ## RelicEffectChangeFloorCapacity
 
 ### Parameters
 
-- `paramInt`: Additional Floor Capacity
+- `param_int`: Additional Floor Capacity
 
 
 ## RelicEffectChangeGoldReward
 
 ### Parameters
 
-- `paramFloat`: Gold Reward Multiplier
+- `param_float`: Gold Reward Multiplier
 
 
 ## RelicEffectChangeHeroSpawnRoom
 
 ### Parameters
 
-- `paramInt2`: Heroes Starter Room
+- `param_int_2`: Heroes Starter Room
 
   **Valid values:**
 
@@ -1593,37 +1593,37 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Additional Enhanced Cards
+- `param_int`: Additional Enhanced Cards
 
 
 ## RelicEffectChangeSingleFloorCapacity
 
 ### Parameters
 
-- `paramFloat`: Floor Index
+- `param_float`: Floor Index
 
-- `paramInt`: Capacity Amount
+- `param_int`: Capacity Amount
 
 
 ## RelicEffectChangeStartingHandSize
 
 ### Parameters
 
-- `paramInt`: Increase Or Decrease To Starting Hand Size
+- `param_int`: Increase Or Decrease To Starting Hand Size
 
 
 ## RelicEffectChangeTraitCorruption
 
 ### Parameters
 
-- `paramInt`: Corruption Amount
+- `param_int`: Corruption Amount
 
 
 ## RelicEffectChangeTreasureUnitCount
 
 ### Parameters
 
-- `paramInt`: Additional Unit Count
+- `param_int`: Additional Unit Count
 
 
 ## RelicEffectChooseDiscardsDrawReplacementsOnPostOpeningDraw
@@ -1642,7 +1642,7 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Flat Amount To Conserve Across Turns
+- `param_int`: Flat Amount To Conserve Across Turns
 
 
 ## RelicEffectConserveEnergyStartOfTurn
@@ -1655,9 +1655,9 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Conserved Amount^ - FlatMaxAmount - value used as cap<br><br>PercentOfCurrent - value [0 - 100]%
+- `param_int`: Conserved Amount^ - FlatMaxAmount - value used as cap<br><br>PercentOfCurrent - value [0 - 100]%
 
-- `paramInt2`: ConserveMode
+- `param_int_2`: ConserveMode
 
   **Valid values:**
 
@@ -1671,191 +1671,191 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramCardUpgradeData`: Card Upgrade^ - Applied to copied card
+- `param_upgrade`: Card Upgrade^ - Applied to copied card
 
 - `traits`: Required Traits
 
-- `paramInt`: Number of Copies
+- `param_int`: Number of Copies
 
-- `paramBool`: Copy is Permanent
+- `param_bool`: Copy is Permanent
 
-- `paramBool2`: Exclude Champions^ - If turned on, champions do not get bonus attack.
+- `param_bool_2`: Exclude Champions^ - If turned on, champions do not get bonus attack.
 
 
 ## RelicEffectCopyRandomCardFromDeckEndOfBattle
 
 ### Parameters
 
-- `paramCardFilter`: Card Filter
+- `param_card_filter`: Card Filter
 
 
 ## RelicEffectCorruptionOnCorruptRestrictedPlayed
 
 ### Parameters
 
-- `paramInt`: Corruption Amount
+- `param_int`: Corruption Amount
 
 
 ## RelicEffectCurrencyForPyreDamage
 
 ### Parameters
 
-- `paramBool`: DEPRECATED MT1 DLC - IGNORE
+- `param_bool`: DEPRECATED MT1 DLC - IGNORE
 
-- `paramInt`: Currency Amount
+- `param_int`: Currency Amount
 
 
 ## RelicEffectDamageEnemyOnAscend
 
 ### Parameters
 
-- `paramInt`: Damage Amount
+- `param_int`: Damage Amount
 
-- `appliedVfx`: Applied VFX
+- `applied_vfx`: Applied VFX
 
 
 ## RelicEffectDamageEnemyOnDescend
 
 ### Parameters
 
-- `paramInt`: Damage Amount
+- `param_int`: Damage Amount
 
-- `appliedVfx`: Applied VFX
+- `applied_vfx`: Applied VFX
 
 
 ## RelicEffectDamageEnemyOnFriendlyTrigger
 
 ### Parameters
 
-- `paramTrigger`: Trigger
+- `param_trigger`: Trigger
 
-- `paramSourceTeam`: Source Team
+- `param_source_team`: Source Team
 
-- `paramInt`: Damage Amount
+- `param_int`: Damage Amount
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramCharacterSubtype`: Character Subtype
+- `param_subtype`: Character Subtype
 
-- `paramTargetMode`: Target Mode
+- `target_mode`: Target Mode
 
-- `appliedVfx`: Applied VFX
+- `applied_vfx`: Applied VFX
 
 
 ## RelicEffectDamageEnemyOnHeal
 
 ### Parameters
 
-- `paramSourceTeam`: Source Team
+- `param_source_team`: Source Team
 
-- `paramInt`: Heal To Damage Multiplier
+- `param_int`: Heal To Damage Multiplier
 
-- `appliedVfx`: Applied VFX
+- `applied_vfx`: Applied VFX
 
 
 ## RelicEffectDamageForNumCardsStartOfBattle
 
 ### Parameters
 
-- `paramInt`: Num cards^ - You will take damage for each card under this many cards in your deck at the start of battle.
+- `param_int`: Num cards^ - You will take damage for each card under this many cards in your deck at the start of battle.
 
-- `paramInt2`: Damage amount^ - You will take this much damage for each card under Num Cards in your deck at the start of battle.
+- `param_int_2`: Damage amount^ - You will take this much damage for each card under Num Cards in your deck at the start of battle.
 
 
 ## RelicEffectDamageOnCardPlayed
 
 ### Parameters
 
-- `paramInt`: Damage
+- `param_int`: Damage
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSourceTeam`: Team
+- `param_source_team`: Team
 
-- `paramTargetMode`: Target Mode
+- `target_mode`: Target Mode
 
 - `traits`: Required Traits
 
-- `appliedVfx`: Applied VFX
+- `applied_vfx`: Applied VFX
 
-- `paramInt2`: Required Moon Phase
+- `param_int_2`: Required Moon Phase
 
 
 ## RelicEffectDamageOnCorruptionAdded
 
 ### Parameters
 
-- `paramInt`: Damage Amount
+- `param_int`: Damage Amount
 
-- `paramSourceTeam`: Target Team
+- `param_source_team`: Target Team
 
-- `paramTargetMode`: Target Mode
+- `target_mode`: Target Mode
 
-- `appliedVfx`: Applied VFX
+- `applied_vfx`: Applied VFX
 
 
 ## RelicEffectDamageOnExhaust
 
 ### Parameters
 
-- `paramInt`: Damage
+- `param_int`: Damage
 
-- `paramSourceTeam`: Target Team
+- `param_source_team`: Target Team
 
-- `paramTargetMode`: Target Mode
+- `target_mode`: Target Mode
 
-- `appliedVfx`: Applied VFX
+- `applied_vfx`: Applied VFX
 
 
 ## RelicEffectDamageOnMonsterSummoned
 
 ### Parameters
 
-- `paramInt`: Damage
+- `param_int`: Damage
 
-- `paramSourceTeam`: Team
+- `param_source_team`: Team
 
-- `paramTargetMode`: Target Mode
+- `target_mode`: Target Mode
 
-- `appliedVfx`: Applied VFX
+- `applied_vfx`: Applied VFX
 
 
 ## RelicEffectDamageOnUnitAbility
 
 ### Parameters
 
-- `paramInt`: Damage Amount
+- `param_int`: Damage Amount
 
 
 ## RelicEffectDamageOrHealUnitsEndOfTurn
 
 ### Parameters
 
-- `paramSourceTeam`: Source Team (NONE for ALL)
+- `param_source_team`: Source Team (NONE for ALL)
 
-- `paramInt`: HP Delta
+- `param_int`: HP Delta
 
-- `paramBool`: Is Heal?
+- `param_bool`: Is Heal?
 
-- `appliedVfx`: Applied VFX
+- `applied_vfx`: Applied VFX
 
 
 ## RelicEffectDamagePyreOnMerchantPurchase
 
 ### Parameters
 
-- `paramInt`: Damage Amount
+- `param_int`: Damage Amount
 
 
 ## RelicEffectDamagePyreStartOfRun
 
 ### Parameters
 
-- `paramInt`: Damage Amount
+- `param_int`: Damage Amount
 
-- `paramBool`: Percent
+- `param_bool`: Percent
 
 
 ## RelicEffectDisableCharacterDespawns
@@ -1898,94 +1898,94 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt2`: Num Cards to Draw
+- `param_int_2`: Num Cards to Draw
 
-- `paramBool`: Draw Card Next Turn
+- `param_bool`: Draw Card Next Turn
 
 
 ## RelicEffectDrawCardAndGainEmberOnDrawType
 
 ### Parameters
 
-- `paramCardFilter`: Card Trigger Type Filter
+- `param_card_filter`: Card Trigger Type Filter
 
-- `paramCardFilterSecondary`: Card Draw Type Filter
+- `param_card_filter_2`: Card Draw Type Filter
 
-- `paramInt`: Ember Amount
+- `param_int`: Ember Amount
 
-- `paramInt2`: Num Cards to Draw
+- `param_int_2`: Num Cards to Draw
 
 
 ## RelicEffectDrawOnCardPurged
 
 ### Parameters
 
-- `paramInt`: Num Cards To Draw
+- `param_int`: Num Cards To Draw
 
-- `paramCardType`: Purged Card Type Filter
+- `param_card_type`: Purged Card Type Filter
 
 
 ## RelicEffectDrawOnCorruptionAdded
 
 ### Parameters
 
-- `paramInt`: Num Cards
+- `param_int`: Num Cards
 
 
 ## RelicEffectDrawOnPreOpeningDraw
 
 ### Parameters
 
-- `paramInt`: Num Card Type 1 To Draw
+- `param_int`: Num Card Type 1 To Draw
 
-- `paramInt2`: Num Card Type 2 To Draw
+- `param_int_2`: Num Card Type 2 To Draw
 
-- `paramCardFilter`: Card Type 1 Filter^ - If no filter is specified, any card can be drawn
+- `param_card_filter`: Card Type 1 Filter^ - If no filter is specified, any card can be drawn
 
-- `paramCardFilterSecondary`: Card Type 2 Filter^ - If no filter is specified, any card can be drawn
+- `param_card_filter_2`: Card Type 2 Filter^ - If no filter is specified, any card can be drawn
 
-- `paramBool`: Expand Opening Draw Count^ - If TRUE, opening hand card count expands to 'normal count' + 'bonus count'
+- `param_bool`: Expand Opening Draw Count^ - If TRUE, opening hand card count expands to 'normal count' + 'bonus count'
 
-- `paramCardUpgradeData`: Card Upgrade^ - Optional upgrade to apply to drawn cards
+- `param_upgrade`: Card Upgrade^ - Optional upgrade to apply to drawn cards
 
 
 ## RelicEffectDrawOnPreOpeningDrawCascade
 
 ### Parameters
 
-- `paramInt`: Num Card Type 1 To Draw
+- `param_int`: Num Card Type 1 To Draw
 
-- `paramInt2`: Num Card Type 2 To Draw
+- `param_int_2`: Num Card Type 2 To Draw
 
-- `paramCardFilter`: Card Type 1 Filter^ - If no filter is specified, any card can be drawn
+- `param_card_filter`: Card Type 1 Filter^ - If no filter is specified, any card can be drawn
 
-- `paramCardFilterSecondary`: Card Type 2 Filter^ - If no filter is specified, any card can be drawn
+- `param_card_filter_2`: Card Type 2 Filter^ - If no filter is specified, any card can be drawn
 
-- `paramBool`: Expand Opening Draw Count^ - If TRUE, opening hand card count expands to 'normal count' + 'bonus count'
+- `param_bool`: Expand Opening Draw Count^ - If TRUE, opening hand card count expands to 'normal count' + 'bonus count'
 
-- `paramCardUpgradeData`: Card Upgrade^ - Optional upgrade to apply to drawn cards
+- `param_upgrade`: Card Upgrade^ - Optional upgrade to apply to drawn cards
 
 
 ## RelicEffectDrawOnTrigger
 
 ### Parameters
 
-- `paramInt`: Num Cards
+- `param_int`: Num Cards
 
-- `paramTrigger`: Trigger
+- `param_trigger`: Trigger
 
-- `paramSourceTeam`: Source Team
+- `param_source_team`: Source Team
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramBool`: Hide Character Notification
+- `param_bool`: Hide Character Notification
 
 
 ## RelicEffectDrawToMaxStartOfCombat
 
 ### Parameters
 
-- `paramInt`: Not actually used for anything for the substitution
+- `param_int`: Not actually used for anything for the substitution
 
 
 ## RelicEffectEatMorselOnMorselPlayed
@@ -1998,102 +1998,102 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Ember Amount
+- `param_int`: Ember Amount
 
-- `paramTrigger`: Trigger
+- `param_trigger`: Trigger
 
-- `paramSourceTeam`: Source Team
+- `param_source_team`: Source Team
 
-- `paramCharacterSubtype`: Subtype
+- `param_subtype`: Subtype
 
 
 ## RelicEffectEnableSpecialCharacters
 
 ### Parameters
 
-- `paramSpecialCharacterType`: Special Character Type
+- `param_special_character_type`: Special Character Type
 
 
 ## RelicEffectEndlessScalingOnSpawn
 
 ### Parameters
 
-- `paramExcludeCharacterSubtypes`: Excluded Subtypes
+- `param_excluded_subtypes`: Excluded Subtypes
 
 
 ## RelicEffectEnergyAndCardDrawOnCardPlaySequence
 
 ### Parameters
 
-- `paramInt`: Energy Amount
+- `param_int`: Energy Amount
 
-- `paramInt2`: Card Draw Count
+- `param_int_2`: Card Draw Count
 
 
 ## RelicEffectEnergyAndCardDrawOnUnitSpawned
 
 ### Parameters
 
-- `paramInt`: Energy
+- `param_int`: Energy
 
-- `paramSourceTeam`: Team Filter
+- `param_source_team`: Team Filter
 
 
 ## RelicEffectEnergyOnCardEarlyDiscard
 
 ### Parameters
 
-- `paramInt`: Energy
+- `param_int`: Energy
 
 
 ## RelicEffectEnergyOnCardPlay
 
 ### Parameters
 
-- `paramInt`: Energy Amount
+- `param_int`: Energy Amount
 
-- `paramCardType`: Played Card Type Filter
+- `param_card_type`: Played Card Type Filter
 
 
 ## RelicEffectEnergyOnCardPurged
 
 ### Parameters
 
-- `paramInt`: Energy Amount
+- `param_int`: Energy Amount
 
-- `paramCardType`: Purged Card Type Filter
+- `param_card_type`: Purged Card Type Filter
 
 
 ## RelicEffectEnergyOnCorruptRestrictedPlayed
 
 ### Parameters
 
-- `paramInt`: Energy Amount
+- `param_int`: Energy Amount
 
 
 ## RelicEffectEnergyOnUnitSpawned
 
 ### Parameters
 
-- `paramInt`: Energy
+- `param_int`: Energy
 
-- `paramSourceTeam`: Team Filter
+- `param_source_team`: Team Filter
 
 
 ## RelicEffectEnhanceOnCardDiscarded
 
 ### Parameters
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
-- `paramCardType`: Discarded Card Type Filter
+- `param_card_type`: Discarded Card Type Filter
 
 
 ## RelicEffectEnhanceOnMonsterExhausted
 
 ### Parameters
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
 
 ## RelicEffectExtraChampionUpgrades
@@ -2106,16 +2106,16 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Num Extra Spawns
+- `param_int`: Num Extra Spawns
 
-- `paramSourceTeam`: Team Filter
+- `param_source_team`: Team Filter
 
 
 ## RelicEffectFirstRoomCardIsPlayedOnAllFloors
 
 ### Parameters
 
-- `paramInt2`: Attachment Type^ - Default = 1 per Room, Swappable<br>Embedded = 1 per Room, not Swappable<br>Unused = ?
+- `param_int_2`: Attachment Type^ - Default = 1 per Room, Swappable<br>Embedded = 1 per Room, not Swappable<br>Unused = ?
 
   **Valid values:**
 
@@ -2129,20 +2129,20 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramCovenant`: Covenant
+- `param_covenant`: Covenant
 
 
 ## RelicEffectForgeEndOfTurn
 
 ### Parameters
 
-- `paramInt`: Forge Count^ - Number of times to apply the Forge Upgrade
+- `param_int`: Forge Count^ - Number of times to apply the Forge Upgrade
 
-- `paramCardUpgradeData`: Forge Upgrade
+- `param_upgrade`: Forge Upgrade
 
-- `paramCardFilter`: Optional Card Filter^ - Used to filter out Forge card targets.<br><br>Filters on the Forge upgrade itself will also be checked.
+- `param_card_filter`: Optional Card Filter^ - Used to filter out Forge card targets.<br><br>Filters on the Forge upgrade itself will also be checked.
 
-- `paramInt2`: Forge Target Mode^ - How valid Hand/Deck Pile cards should be targeted
+- `param_int_2`: Forge Target Mode^ - How valid Hand/Deck Pile cards should be targeted
 
   **Valid values:**
 
@@ -2155,7 +2155,7 @@ _This class has no documented parameters._
   | 4 | AllInHandAndDeck |
   | 5 | AdjustForgePoints |
 
-- `paramInt3`: Upgrade Lifetime
+- `param_int_3`: Upgrade Lifetime
 
   **Valid values:**
 
@@ -2169,13 +2169,13 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Forge Count^ - Number of times to Forge, scaled by Energy
+- `param_int`: Forge Count^ - Number of times to Forge, scaled by Energy
 
-- `paramCardUpgradeData`: Forge Upgrade
+- `param_upgrade`: Forge Upgrade
 
-- `paramCardFilter`: Optional Card Filter^ - Used to filter out Forge card targets.<br><br>Filters on the Forge upgrade itself will also be checked.
+- `param_card_filter`: Optional Card Filter^ - Used to filter out Forge card targets.<br><br>Filters on the Forge upgrade itself will also be checked.
 
-- `paramInt2`: Forge Target Mode^ - How valid Hand/Deck Pile cards should be targeted
+- `param_int_2`: Forge Target Mode^ - How valid Hand/Deck Pile cards should be targeted
 
   **Valid values:**
 
@@ -2188,7 +2188,7 @@ _This class has no documented parameters._
   | 4 | AllInHandAndDeck |
   | 5 | AdjustForgePoints |
 
-- `paramInt3`: Upgrade Lifetime
+- `param_int_3`: Upgrade Lifetime
 
   **Valid values:**
 
@@ -2202,98 +2202,98 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Num Cards
+- `param_int`: Num Cards
 
 
 ## RelicEffectGainEmberAfterEachClanPlayed
 
 ### Parameters
 
-- `paramInt`: Ember Amount
+- `param_int`: Ember Amount
 
 
 ## RelicEffectGetCardCopiesOnDeck
 
 ### Parameters
 
-- `paramInt`: Num Card Copies When Added To Deck
+- `param_int`: Num Card Copies When Added To Deck
 
 
 ## RelicEffectGoldForPyreHealthOnDeparture
 
 ### Parameters
 
-- `paramInt`: Gold for Above Health
+- `param_int`: Gold for Above Health
 
 
 ## RelicEffectGoldOnTrigger
 
 ### Parameters
 
-- `paramInt`: Gold Amount
+- `param_int`: Gold Amount
 
-- `paramTrigger`: Trigger
+- `param_trigger`: Trigger
 
-- `paramSourceTeam`: Source Team
+- `param_source_team`: Source Team
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `appliedVfx`: Applied VFX
+- `applied_vfx`: Applied VFX
 
 
 ## RelicEffectGoldOnTriggerScaledByStatusCount
 
 ### Parameters
 
-- `paramInt`: Gold Amount Multiplier
+- `param_int`: Gold Amount Multiplier
 
-- `paramTrigger`: Trigger
+- `param_trigger`: Trigger
 
-- `paramSourceTeam`: Source Team
+- `param_source_team`: Source Team
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `appliedVfx`: Applied VFX
+- `applied_vfx`: Applied VFX
 
 
 ## RelicEffectGrantRewardStartOfRun
 
 ### Parameters
 
-- `paramGrantableReward`: Reward
+- `param_grantable_reward`: Reward
 
 
 ## RelicEffectHealEnemyOnAscend
 
 ### Parameters
 
-- `paramInt`: Heal Amount
+- `param_int`: Heal Amount
 
-- `paramExcludeCharacterSubtypes`: Exclude Character Subtypes
+- `param_excluded_subtypes`: Exclude Character Subtypes
 
 
 ## RelicEffectHealEnemyOnDescend
 
 ### Parameters
 
-- `paramInt`: Heal Amount
+- `param_int`: Heal Amount
 
-- `paramExcludeCharacterSubtypes`: Exclude Character Subtypes
+- `param_excluded_subtypes`: Exclude Character Subtypes
 
 
 ## RelicEffectHealOnMoonPhase
 
 ### Parameters
 
-- `paramSourceTeam`: Target Team
+- `param_source_team`: Target Team
 
-- `paramTargetMode`: Target Mode
+- `target_mode`: Target Mode
 
-- `paramCharacterSubtype`: Required Subtype
+- `param_subtype`: Required Subtype
 
-- `paramInt`: Health Amount
+- `param_int`: Health Amount
 
-- `paramInt2`: Active Moon Phases^ - Phases when healing is applied
+- `param_int_2`: Active Moon Phases^ - Phases when healing is applied
 
   **Valid values:**
 
@@ -2308,9 +2308,9 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Max Turns To Heal
+- `param_int`: Max Turns To Heal
 
-- `paramInt2`: Healing Behavior^ - How Much Heal Applied
+- `param_int_2`: Healing Behavior^ - How Much Heal Applied
 
   **Valid values:**
 
@@ -2319,27 +2319,27 @@ _This class has no documented parameters._
   | 0 | HealToFull |
   | 1 | ApplyHealingAmount |
 
-- `paramFloat`: Healing Amount^ - Only used if Behavior = ApplyHealingAmount
+- `param_float`: Healing Amount^ - Only used if Behavior = ApplyHealingAmount
 
-- `paramSourceTeam`: Target Team
+- `param_source_team`: Target Team
 
-- `paramCharacterSubtype`: Target Subtype
+- `param_subtype`: Target Subtype
 
 
 ## RelicEffectHealTrainOnPyreKill
 
 ### Parameters
 
-- `paramInt`: HP Change
+- `param_int`: HP Change
 
-- `appliedVfx`: Applied VFX
+- `applied_vfx`: Applied VFX
 
 
 ## RelicEffectHealthChangeOnExhaust
 
 ### Parameters
 
-- `paramInt`: HP Change
+- `param_int`: HP Change
 
 
 ## RelicEffectIncantTriggeredByUnitAbilities
@@ -2352,126 +2352,126 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt2`: Pyre Attack Upgrade Index
+- `param_int_2`: Pyre Attack Upgrade Index
 
-- `paramMutatorData`: Required Mutator
+- `param_mutator`: Required Mutator
 
 
 ## RelicEffectIncreasePyreAttackFlat
 
 ### Parameters
 
-- `paramInt`: Attack
+- `param_int`: Attack
 
 
 ## RelicEffectIncreasePyreHealth
 
 ### Parameters
 
-- `paramInt2`: Pyre Health Upgrade Index
+- `param_int_2`: Pyre Health Upgrade Index
 
-- `paramMutatorData`: Required Mutator
+- `param_mutator`: Required Mutator
 
 
 ## RelicEffectIncreasePyreHealthFlat
 
 ### Parameters
 
-- `paramInt`: Health
+- `param_int`: Health
 
 
 ## RelicEffectModifyBackInRoomCharacterMaxAttackEachTurn
 
 ### Parameters
 
-- `paramInt`: Attack Modifier
+- `param_int`: Attack Modifier
 
 
 ## RelicEffectModifyCardAttack
 
 ### Parameters
 
-- `paramString`: CardData Asset Name^ - If non-empty, the card must be this asset name.
+- `param_string`: CardData Asset Name^ - If non-empty, the card must be this asset name.
 
-- `paramCharacterSubtype`: Character Subtype^ - If specified, the card must spawn a monster of this subtype.
+- `param_subtype`: Character Subtype^ - If specified, the card must spawn a monster of this subtype.
 
-- `paramInt`: Attack Modifier^ - How much to add to the card's attack. Can only use without the attack multiplier.
+- `param_int`: Attack Modifier^ - How much to add to the card's attack. Can only use without the attack multiplier.
 
-- `paramFloat`: Attack Multiplier^ - How much to multiply the card's attack. Can only use without the attack modifier.
+- `param_float`: Attack Multiplier^ - How much to multiply the card's attack. Can only use without the attack modifier.
 
-- `paramInt2`: Unmodified Attack Multiplier^ - How much to multiply the card's base attack. Can only use without the attack modifier.
+- `param_int_2`: Unmodified Attack Multiplier^ - How much to multiply the card's base attack. Can only use without the attack modifier.
 
-- `paramCardType`: Card Type^ - If asset name and subtype aren't specified, the card must be this type.
+- `param_card_type`: Card Type^ - If asset name and subtype aren't specified, the card must be this type.
 
-- `paramBool`: Multiply by Upgrade Count^ - Multiplies the amount by the number of permanent upgrades on the card.
+- `param_bool`: Multiply by Upgrade Count^ - Multiplies the amount by the number of permanent upgrades on the card.
 
-- `paramBool2`: Multiply by Relic Count^ - Multiplies the amount by the number of collected relics.
+- `param_bool_2`: Multiply by Relic Count^ - Multiplies the amount by the number of collected relics.
 
-- `paramBool3`: Exclude Champions^ - If turned on, champions do not get bonus attack.
+- `param_bool_3`: Exclude Champions^ - If turned on, champions do not get bonus attack.
 
-- `paramBool4`: Exclude Starter Relics^ - If turned on, starter relics will not be counted.
+- `param_bool_4`: Exclude Starter Relics^ - If turned on, starter relics will not be counted.
 
-- `paramCardFilter`: Card Filter^ - Optional filter applied before all other checks on target cards
+- `param_card_filter`: Card Filter^ - Optional filter applied before all other checks on target cards
 
 
 ## RelicEffectModifyCardCostIfNoUpgrades
 
 ### Parameters
 
-- `paramInt`: Cost Change Amount
+- `param_int`: Cost Change Amount
 
-- `paramCardType`: Exclusive Card Type^ - Optional Filter for Specific Card Type
+- `param_card_type`: Exclusive Card Type^ - Optional Filter for Specific Card Type
 
 
 ## RelicEffectModifyCardDraftRarity
 
 ### Parameters
 
-- `paramRarityTicketType`: Rarity Lists^ - The rarity lists to apply these multipliers to.
+- `param_rarity_ticket_type`: Rarity Lists^ - The rarity lists to apply these multipliers to.
 
-- `paramRarityMultipliers`: Rarity Multipliers^ - How much to multiply the BalanceData value of this rarity type.
+- `param_rarity_multipliers`: Rarity Multipliers^ - How much to multiply the BalanceData value of this rarity type.
 
 
 ## RelicEffectModifyCardHealingPower
 
 ### Parameters
 
-- `paramInt`: Healing Modifier
+- `param_int`: Healing Modifier
 
 
 ## RelicEffectModifyCardHealth
 
 ### Parameters
 
-- `paramString`: CardData Asset Name^ - If non-empty, the card must be this asset name.
+- `param_string`: CardData Asset Name^ - If non-empty, the card must be this asset name.
 
-- `paramCharacterSubtype`: Character Subtype^ - If specified, the card must spawn a monster of this subtype.
+- `param_subtype`: Character Subtype^ - If specified, the card must spawn a monster of this subtype.
 
-- `paramInt`: Health Modifier^ - How much to add to the card's HP. Can only use without the health multiplier.
+- `param_int`: Health Modifier^ - How much to add to the card's HP. Can only use without the health multiplier.
 
-- `paramInt2`: Health Multiplier^ - How much to multiply the card's HP. Can only use without the health modifier.
+- `param_int_2`: Health Multiplier^ - How much to multiply the card's HP. Can only use without the health modifier.
 
-- `paramCardType`: Card Type^ - If asset name and subtype aren't specified, the card must be this type.
+- `param_card_type`: Card Type^ - If asset name and subtype aren't specified, the card must be this type.
 
-- `paramBool`: Multiply by Upgrade Count^ - Multiplies the amount by the number of permanent upgrades on the card.
+- `param_bool`: Multiply by Upgrade Count^ - Multiplies the amount by the number of permanent upgrades on the card.
 
 
 ## RelicEffectModifyCardHealthPerRarityType
 
 ### Parameters
 
-- `paramInt`: Scaling Amount^ - Amount Health to add per card of the specified rarity type.
+- `param_int`: Scaling Amount^ - Amount Health to add per card of the specified rarity type.
 
-- `paramCardType`: Applicable Card Type^ - If asset name and subtype aren't specified, the card must be this type.
+- `param_card_type`: Applicable Card Type^ - If asset name and subtype aren't specified, the card must be this type.
 
-- `paramCardRarityType`: Card Rarity Filter^ - The type of card that scales with rarity.
+- `param_card_rarity_type`: Card Rarity Filter^ - The type of card that scales with rarity.
 
 
 ## RelicEffectModifyCardMagicPowerOnCardPlayed
 
 ### Parameters
 
-- `paramInt`: Power Modifier
+- `param_int`: Power Modifier
 
 - `traits`: Required Traits^ - A card with this trait will get more power when it's played.
 
@@ -2480,133 +2480,133 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Power Modifier
+- `param_int`: Power Modifier
 
 
 ## RelicEffectModifyCardMagicalPowerScaling
 
 ### Parameters
 
-- `paramInt`: Power Multiplier
+- `param_int`: Power Multiplier
 
-- `paramCardType`: Card Type^ - Multiplies power by the number of this type of card you have in your deck.
+- `param_card_type`: Card Type^ - Multiplies power by the number of this type of card you have in your deck.
 
 
 ## RelicEffectModifyCardPlayedCostStat
 
 ### Parameters
 
-- `paramInt`: Modifier Amount
+- `param_int`: Modifier Amount
 
 
 ## RelicEffectModifyCardTypeCost
 
 ### Parameters
 
-- `paramInt`: Cost Modifier
+- `param_int`: Cost Modifier
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramBool`: No Restrictions^ - TRUE - Apply cost mod regardless of the card type<br><br>FALSE - If applying to Monsters, Champs will only accept reductions
+- `param_bool`: No Restrictions^ - TRUE - Apply cost mod regardless of the card type<br><br>FALSE - If applying to Monsters, Champs will only accept reductions
 
-- `paramCharacterSubtype`: Character Subtype^ - Optional, only applies if Card Type is 'Monster'
+- `param_subtype`: Character Subtype^ - Optional, only applies if Card Type is 'Monster'
 
 
 ## RelicEffectModifyCharacterAttackDamage
 
 ### Parameters
 
-- `paramSourceTeam`: Source Team
+- `param_source_team`: Source Team
 
-- `paramCharacterSubtype`: Required Subtype
+- `param_subtype`: Required Subtype
 
-- `paramExcludeCharacterSubtypes`: Excluded Subtypes
+- `param_excluded_subtypes`: Excluded Subtypes
 
-- `paramInt`: Damage Amount
+- `param_int`: Damage Amount
 
-- `paramTrigger`: Trigger
+- `param_trigger`: Trigger
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramBool`: Use Upgrade Data?
+- `param_bool`: Use Upgrade Data?
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
-- `paramMutatorData`: Required Mutator
+- `param_mutator`: Required Mutator
 
 
 ## RelicEffectModifyCharacterAttackOrHealthPercentage
 
 ### Parameters
 
-- `paramSourceTeam`: Source Team
+- `param_source_team`: Source Team
 
-- `paramInt`: % Modification, e.g. 10 for +10%
+- `param_int`: % Modification, e.g. 10 for +10%
 
-- `paramBool`: Apply to Health?
+- `param_bool`: Apply to Health?
 
-- `paramCharacterSubtype`: Character subtype
+- `param_subtype`: Character subtype
 
-- `paramMutatorData`: Required Mutator
+- `param_mutator`: Required Mutator
 
 
 ## RelicEffectModifyCharacterMaxHealth
 
 ### Parameters
 
-- `paramSourceTeam`: Source Team
+- `param_source_team`: Source Team
 
-- `paramCharacterSubtype`: Character Subtype
+- `param_subtype`: Character Subtype
 
-- `paramInt`: Heal Amount
+- `param_int`: Heal Amount
 
-- `paramTrigger`: Trigger
+- `param_trigger`: Trigger
 
-- `paramMutatorData`: Required Mutator
+- `param_mutator`: Required Mutator
 
 
 ## RelicEffectModifyCharacterMaxHealthPerRarityType
 
 ### Parameters
 
-- `paramSourceTeam`: Applicable Unit Type
+- `param_source_team`: Applicable Unit Type
 
-- `paramInt`: Scaling Amount
+- `param_int`: Scaling Amount
 
-- `paramCardRarityType`: Card Rarity Filter^ - The type of card that scales with rarity.
+- `param_card_rarity_type`: Card Rarity Filter^ - The type of card that scales with rarity.
 
 
 ## RelicEffectModifyCharacterMaxHealthPerRarityTypeTrigger
 
 ### Parameters
 
-- `paramSourceTeam`: Applicable Unit Type
+- `param_source_team`: Applicable Unit Type
 
-- `paramInt`: Scaling Amount
+- `param_int`: Scaling Amount
 
-- `paramCardRarityType`: Card Rarity Filter^ - The type of card that scales with rarity.
+- `param_card_rarity_type`: Card Rarity Filter^ - The type of card that scales with rarity.
 
-- `paramTrigger`: Trigger
+- `param_trigger`: Trigger
 
 
 ## RelicEffectModifyCharacterMaxHealthPercentage
 
 ### Parameters
 
-- `paramSourceTeam`: Source Team
+- `param_source_team`: Source Team
 
-- `paramCharacterSubtype`: Character Subtype
+- `param_subtype`: Character Subtype
 
-- `paramInt`: % Modification, e.g. 10 for +10%
+- `param_int`: % Modification, e.g. 10 for +10%
 
-- `paramTrigger`: Trigger
+- `param_trigger`: Trigger
 
 
 ## RelicEffectModifyCorruptionOnCardPlayed
 
 ### Parameters
 
-- `paramInt`: Corruption Modifier
+- `param_int`: Corruption Modifier
 
 - `traits`: Required Traits
 
@@ -2615,66 +2615,66 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Corruption Modifier
+- `param_int`: Corruption Modifier
 
 
 ## RelicEffectModifyDraftSkip
 
 ### Parameters
 
-- `paramBool`: Hide Skip Button
+- `param_bool`: Hide Skip Button
 
-- `paramBool2`: Costs Pyre Health Instead of Gold
+- `param_bool_2`: Costs Pyre Health Instead of Gold
 
-- `paramInt`: Gold For Skipping
+- `param_int`: Gold For Skipping
 
-- `paramInt2`: Pyre Health For Skipping
+- `param_int_2`: Pyre Health For Skipping
 
 
 ## RelicEffectModifyDragonsHoardCap
 
 ### Parameters
 
-- `paramInt`: Adjust Dragons Hoard Cap
+- `param_int`: Adjust Dragons Hoard Cap
 
 
 ## RelicEffectModifyDragonsHoardEndOfBattle
 
 ### Parameters
 
-- `paramInt`: Dragons Hoard Amount
+- `param_int`: Dragons Hoard Amount
 
-- `paramBool`: Require No Pyre Damage?
+- `param_bool`: Require No Pyre Damage?
 
 
 ## RelicEffectModifyDragonsHoardStartOfCombat
 
 ### Parameters
 
-- `paramInt`: Dragons Hoard Amount
+- `param_int`: Dragons Hoard Amount
 
 
 ## RelicEffectModifyEnergy
 
 ### Parameters
 
-- `paramInt`: Energy
+- `param_int`: Energy
 
 
 ## RelicEffectModifyEnergyDuringDeployment
 
 ### Parameters
 
-- `paramInt`: Energy Amount
+- `param_int`: Energy Amount
 
 
 ## RelicEffectModifyEnergyOnMoonPhase
 
 ### Parameters
 
-- `paramInt`: Energy
+- `param_int`: Energy
 
-- `paramInt2`: Active Moon Phases^ - Phases when energy is modified.
+- `param_int_2`: Active Moon Phases^ - Phases when energy is modified.
 
   **Valid values:**
 
@@ -2689,47 +2689,47 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Initial Energy
+- `param_int`: Initial Energy
 
-- `paramInt2`: Reduction Per Turn
+- `param_int_2`: Reduction Per Turn
 
-- `paramBool`: Allow During Deployment Phase
+- `param_bool`: Allow During Deployment Phase
 
 
 ## RelicEffectModifyEnergyScaling
 
 ### Parameters
 
-- `paramInt`: Cards Per Energy
+- `param_int`: Cards Per Energy
 
-- `paramBool`: Round Down
+- `param_bool`: Round Down
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
 
 ## RelicEffectModifyEnergyStartOfCombat
 
 ### Parameters
 
-- `paramInt`: Energy Amount
+- `param_int`: Energy Amount
 
 
 ## RelicEffectModifyEnergyWhenFloorsOccupied
 
 ### Parameters
 
-- `paramMinInt`: Bonus All Floors Occupied
+- `param_min_int`: Bonus All Floors Occupied
 
-- `paramMaxInt`: Capacity Threshold
+- `param_max_int`: Capacity Threshold
 
-- `paramInt`: Bonus at Capacity Threshold
+- `param_int`: Bonus at Capacity Threshold
 
 
 ## RelicEffectModifyFirstCardCostPerPile
 
 ### Parameters
 
-- `paramMinInt`: Target Card Pile^ - Pile to Count cards from
+- `param_min_int`: Target Card Pile^ - Pile to Count cards from
 
   **Valid values:**
 
@@ -2745,260 +2745,260 @@ _This class has no documented parameters._
   | 7 | DeckPileRandom |
   | 8 | EatenPile |
 
-- `paramMaxInt`: Pile Count Threshold^ - Ex: 10 = cost mod for every 10 cards
+- `param_max_int`: Pile Count Threshold^ - Ex: 10 = cost mod for every 10 cards
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
 
 ## RelicEffectModifyFloorCapacityByTowerHealth
 
 ### Parameters
 
-- `paramInt`: Capacity Amount
+- `param_int`: Capacity Amount
 
-- `paramInt2`: Floor Index
+- `param_int_2`: Floor Index
 
-- `paramFloat`: Pyre Health Percentage
+- `param_float`: Pyre Health Percentage
 
 
 ## RelicEffectModifyForgeUpgrade
 
 ### Parameters
 
-- `paramCardUpgradeData`: Forge Upgrade Mod^ - Upgrade applied additively to the default Forge Upgrade (and scaled by Forge Points)
+- `param_upgrade`: Forge Upgrade Mod^ - Upgrade applied additively to the default Forge Upgrade (and scaled by Forge Points)
 
 
 ## RelicEffectModifyFrontInRoomCharacterMaxHealthEachTurn
 
 ### Parameters
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
 
 ## RelicEffectModifyGoldEndOfBattle
 
 ### Parameters
 
-- `paramInt`: Gold Amount
+- `param_int`: Gold Amount
 
-- `paramBool`: Require No Pyre Damage?
+- `param_bool`: Require No Pyre Damage?
 
 
 ## RelicEffectModifyMagicPowerPerGold
 
 ### Parameters
 
-- `paramInt`: Additional Dmg per Gold Divisor
+- `param_int`: Additional Dmg per Gold Divisor
 
-- `paramInt2`: Gold Divisor
+- `param_int_2`: Gold Divisor
 
 
 ## RelicEffectModifyMaxCorruption
 
 ### Parameters
 
-- `paramInt`: Corruption Amount
+- `param_int`: Corruption Amount
 
 
 ## RelicEffectModifyMerchantAddGoods
 
 ### Parameters
 
-- `paramReward`: Reward To Add
+- `param_reward`: Reward To Add
 
-- `paramMerchantList`: Valid Merchants
+- `param_merchant_list`: Valid Merchants
 
-- `paramBool`: Once Per Visit
+- `param_bool`: Once Per Visit
 
 
 ## RelicEffectModifyMerchantAllCosts
 
 ### Parameters
 
-- `paramFloat`: Additional Cost Multiplier
+- `param_float`: Additional Cost Multiplier
 
 
 ## RelicEffectModifyMerchantBlessingCosts
 
 ### Parameters
 
-- `paramFloat`: Additional Cost Multiplier
+- `param_float`: Additional Cost Multiplier
 
 
 ## RelicEffectModifyMerchantFrontlineCosts
 
 ### Parameters
 
-- `paramFloat`: Additional Cost Multiplier
+- `param_float`: Additional Cost Multiplier
 
 
 ## RelicEffectModifyMerchantHealingCosts
 
 ### Parameters
 
-- `paramFloat`: Additional Cost Multiplier
+- `param_float`: Additional Cost Multiplier
 
 
 ## RelicEffectModifyMerchantPurgeCosts
 
 ### Parameters
 
-- `paramFloat`: Additional Cost Multiplier
+- `param_float`: Additional Cost Multiplier
 
-- `paramBool`: Activate Secondary Costs
+- `param_bool`: Activate Secondary Costs
 
 
 ## RelicEffectModifyMerchantReplaceGoods
 
 ### Parameters
 
-- `paramReward`: What To Replace
+- `param_reward`: What To Replace
 
-- `paramReward2`: Replacement
+- `param_reward_2`: Replacement
 
 
 ## RelicEffectModifyMerchantRerollCosts
 
 ### Parameters
 
-- `paramFloat`: Additional Cost Multiplier
+- `param_float`: Additional Cost Multiplier
 
 
 ## RelicEffectModifyMonsterCapacity
 
 ### Parameters
 
-- `paramInt`: Capacity Modifier
+- `param_int`: Capacity Modifier
 
-- `paramString`: Monster Name (Optional)
+- `param_string`: Monster Name (Optional)
 
-- `paramCharacterSubtype`: Character Subtype
+- `param_subtype`: Character Subtype
 
-- `paramBool`: Modify All?
+- `param_bool`: Modify All?
 
 
 ## RelicEffectModifyMonsterCost
 
 ### Parameters
 
-- `paramString`: CardData asset name^ - If specified, the card has to be the one with this asset name.
+- `param_string`: CardData asset name^ - If specified, the card has to be the one with this asset name.
 
-- `paramCharacterSubtype`: Character Subtype^ - If card asset name not specified, the card has to be a monster card with this character subtype.
+- `param_subtype`: Character Subtype^ - If card asset name not specified, the card has to be a monster card with this character subtype.
 
-- `paramInt`: Cost Modifier
+- `param_int`: Cost Modifier
 
 
 ## RelicEffectModifyPlayCountForExhaust
 
 ### Parameters
 
-- `paramInt`: Play Count For Exhaust Modifier
+- `param_int`: Play Count For Exhaust Modifier
 
 
 ## RelicEffectModifyRandomRoomCapacity
 
 ### Parameters
 
-- `paramInt`: Capacity Amount
+- `param_int`: Capacity Amount
 
 
 ## RelicEffectModifyRandomRoomCapacityAfterBattle
 
 ### Parameters
 
-- `paramInt`: Capacity Amount
+- `param_int`: Capacity Amount
 
 
 ## RelicEffectModifyRoomCapacityOnCardPlay
 
 ### Parameters
 
-- `paramInt`: Capacity Amount
+- `param_int`: Capacity Amount
 
-- `paramCardType`: Played Card Type Filter
+- `param_card_type`: Played Card Type Filter
 
 
 ## RelicEffectModifyStatusMagnitude
 
 ### Parameters
 
-- `paramStatusEffects`: Status Effect^ - Only considers the first status effect. This is the status effect that gets modified.
+- `param_status_effects`: Status Effect^ - Only considers the first status effect. This is the status effect that gets modified.
 
-- `paramSourceTeam`: Source Team^ - Only modifies the status effect for this team. If None, modifies both teams.
+- `param_source_team`: Source Team^ - Only modifies the status effect for this team. If None, modifies both teams.
 
-- `paramInt`: Modifier Amount
+- `param_int`: Modifier Amount
 
 
 ## RelicEffectModifyTargetsRandom
 
 ### Parameters
 
-- `paramCardFilter`: Card Filter
+- `param_card_filter`: Card Filter
 
 
 ## RelicEffectModifyTowerMaxHealth
 
 ### Parameters
 
-- `paramInt`: Health Amount
+- `param_int`: Health Amount
 
 
 ## RelicEffectModifyTrainRoomCardCostIfNoUnitsOnFloor
 
 ### Parameters
 
-- `paramInt`: Cost Reduction
+- `param_int`: Cost Reduction
 
 
 ## RelicEffectModifyTrait
 
 ### Parameters
 
-- `paramCardFilter`: Card Filter
+- `param_card_filter`: Card Filter
 
-- `paramCardFilterSecondary`: Card Filter 2
+- `param_card_filter_2`: Card Filter 2
 
-- `sourceCardTraitParam`: Source Card Trait
+- `source_card_trait`: Source Card Trait
 
-- `targetCardTraitParam`: Target Card Trait
+- `target_card_trait`: Target Card Trait
 
 
 ## RelicEffectModifyTrial
 
 ### Parameters
 
-- `paramBool`: Force Trial On
+- `param_bool`: Force Trial On
 
 
 ## RelicEffectModifyTrialGoldRewards
 
 ### Parameters
 
-- `paramInt`: Additional Gold Percent
+- `param_int`: Additional Gold Percent
 
 
 ## RelicEffectModifyTriggerCount
 
 ### Parameters
 
-- `paramInt`: Count Modifier
+- `param_int`: Count Modifier
 
-- `paramTrigger`: Trigger
+- `param_trigger`: Trigger
 
-- `paramBool`: All Triggers?
+- `param_bool`: All Triggers?
 
-- `paramBool2`: Can Apply to Hero Team?^ - Count Mods normally only apply to Monsters, but if a Hero has on certain Equipment, we may want to give them extra trigger counts too.
+- `param_bool_2`: Can Apply to Hero Team?^ - Count Mods normally only apply to Monsters, but if a Hero has on certain Equipment, we may want to give them extra trigger counts too.
 
-- `cardTriggers`: Excluded Card Triggers
+- `card_triggers`: Excluded Card Triggers
 
 
 ## RelicEffectModifyUnitAbilityCooldown
 
 ### Parameters
 
-- `paramInt`: New Cooldown
+- `param_int`: New Cooldown
 
-- `paramInt2`: Applicable Unit Types
+- `param_int_2`: Applicable Unit Types
 
   **Valid values:**
 
@@ -3024,7 +3024,7 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Moon Phase Active
+- `param_int`: Moon Phase Active
 
   **Valid values:**
 
@@ -3039,18 +3039,18 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramSourceTeam`: Source Team
+- `param_source_team`: Source Team
 
-- `paramFloat`: Multiplier
+- `param_float`: Multiplier
 
-- `paramBool`: Ignore Champion
+- `param_bool`: Ignore Champion
 
 
 ## RelicEffectMultiplyMagicPower
 
 ### Parameters
 
-- `paramInt`: Power Multiplier
+- `param_int`: Power Multiplier
 
 
 ## RelicEffectNoRespiteWaves
@@ -3063,28 +3063,28 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Not actually used for anything, just for the substitution text.
+- `param_int`: Not actually used for anything, just for the substitution text.
 
 
 ## RelicEffectOnSpawnHeroSubstitution
 
 ### Parameters
 
-- `paramCharacterSubstitution`: Substitution
+- `param_character_substitution`: Substitution
 
 
 ## RelicEffectOnlyTooltips
 
 ### Parameters
 
-- `paramCharacters`: Tooltip Character
+- `param_characters`: Tooltip Character
 
 
 ## RelicEffectOverrideCardDraftClassType
 
 ### Parameters
 
-- `paramInt`: Replace Type
+- `param_int`: Replace Type
 
   **Valid values:**
 
@@ -3094,7 +3094,7 @@ _This class has no documented parameters._
   | 2 | SubClass |
   | 4 | NonClass |
 
-- `paramInt2`: Override With Type
+- `param_int_2`: Override With Type
 
   **Valid values:**
 
@@ -3109,21 +3109,21 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramCardRarityType`: Rarity Override^ - The rarity level to force on drafts
+- `param_card_rarity_type`: Rarity Override^ - The rarity level to force on drafts
 
 
 ## RelicEffectOverridePyreHeart
 
 ### Parameters
 
-- `paramCharacters`: Replacement pyre heart
+- `param_characters`: Replacement pyre heart
 
 
 ## RelicEffectPayCardCostWithPyreHealth
 
 ### Parameters
 
-- `paramInt`: Health for Energy Cost Scale^ - e.g. Scale=3 means if it costs 1 Ember, it takes 3 Pyre Health
+- `param_int`: Health for Energy Cost Scale^ - e.g. Scale=3 means if it costs 1 Ember, it takes 3 Pyre Health
 
 
 ## RelicEffectPaySkipCostWithPyreHealth
@@ -3136,7 +3136,7 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramCharacterSubtype`: Required Subtype
+- `param_subtype`: Required Subtype
 
 
 ## RelicEffectPreventMonstersDamagingHeroes
@@ -3149,25 +3149,25 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramSourceTeam`: Target Team
+- `param_source_team`: Target Team
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
 
 ## RelicEffectPurgeCards
 
 ### Parameters
 
-- `paramInt`: Num Cards To Purge
+- `param_int`: Num Cards To Purge
 
 
 ## RelicEffectPurgeCardsUntilDeckLimitMet
 
 ### Parameters
 
-- `paramInt`: Grant Bonus After Purge Count
+- `param_int`: Grant Bonus After Purge Count
 
-- `paramInt2`: Repeat Bonus Count
+- `param_int_2`: Repeat Bonus Count
 
 
 ## RelicEffectPurgeChampion
@@ -3198,9 +3198,9 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramCardFilter`: Cards To Purge
+- `param_card_filter`: Cards To Purge
 
-- `paramCardFilterSecondary`: Cards To Purge 2^ - If a card matches either filter, it will be purged
+- `param_card_filter_2`: Cards To Purge 2^ - If a card matches either filter, it will be purged
 
 
 ## RelicEffectPurgeToExhaustUpgrade
@@ -3213,38 +3213,38 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramCardFilter`: Card Mask
+- `param_card_filter`: Card Mask
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
 
 ## RelicEffectPyreHeartResurrection
 
 ### Parameters
 
-- `paramFloat`: Health Restore Percentage^ - A value between 0 and 1 (0.5 is 50%)
+- `param_float`: Health Restore Percentage^ - A value between 0 and 1 (0.5 is 50%)
 
 
 ## RelicEffectRandomCardCostOnDraw
 
 ### Parameters
 
-- `paramMinInt`: Min Cost
+- `param_min_int`: Min Cost
 
-- `paramMaxInt`: Max Cost
+- `param_max_int`: Max Cost
 
-- `paramBool`: Special Volatile Gauge Bias^ - If using special Volatile Guage bias, make values 1 and 2 twice as likely as the other numbers
+- `param_bool`: Special Volatile Gauge Bias^ - If using special Volatile Guage bias, make values 1 and 2 twice as likely as the other numbers
 
 
 ## RelicEffectRandomUpgrade
 
 ### Parameters
 
-- `paramInt`: Num Cards
+- `param_int`: Num Cards
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
 
 ## RelicEffectRandomizeWaveOrder
@@ -3257,15 +3257,15 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Additional Proc Damage Per Stack
+- `param_int`: Additional Proc Damage Per Stack
 
-- `paramInt2`: Additional Explosion Damage Per Stack
+- `param_int_2`: Additional Explosion Damage Per Stack
 
-- `paramMinInt`: Growth Rate
+- `param_min_int`: Growth Rate
 
-- `paramSourceTeam`: Team
+- `param_source_team`: Team
 
-- `paramBool`: Require Only One Unit to Have Unstable on Team
+- `param_bool`: Require Only One Unit to Have Unstable on Team
 
 
 ## RelicEffectRebalanceValor
@@ -3274,16 +3274,16 @@ _This class has no documented parameters._
 
 - `triggers`: Triggers
 
-- `paramMinInt`: Attack Increase
+- `param_min_int`: Attack Increase
 
-- `paramMaxInt`: Armor Increase
+- `param_max_int`: Armor Increase
 
 
 ## RelicEffectRemoveSelf
 
 ### Parameters
 
-- `paramInt`: Battle Count
+- `param_int`: Battle Count
 
 
 ## RelicEffectRemoveSpellUpgradeSlot
@@ -3296,43 +3296,43 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramSourceTeam`: Team^ - The status effect is only added to characters that are in this team.
+- `param_source_team`: Team^ - The status effect is only added to characters that are in this team.
 
-- `paramStatusEffects`: Status Effects^ - Chooses one of these status effects at random.
+- `param_status_effects`: Status Effects^ - Chooses one of these status effects at random.
 
-- `paramCharacterSubtype`: Character Subtype^ - If specified, the status effect is only added to characters of this subtype.
+- `param_subtype`: Character Subtype^ - If specified, the status effect is only added to characters of this subtype.
 
-- `paramExcludeCharacterSubtypes`: Exclude Character Subtypes^ - The status effect isn't added to characters with any of these subtypes.
+- `param_excluded_subtypes`: Exclude Character Subtypes^ - The status effect isn't added to characters with any of these subtypes.
 
-- `paramBool`: Ristrict To Room^ - The status effect is only added to characters that are in the Restricted Room Index room.
+- `param_bool`: Ristrict To Room^ - The status effect is only added to characters that are in the Restricted Room Index room.
 
-- `paramInt`: Ristricted Room Index^ - Room Index 0 is the bottom floor.
+- `param_int`: Ristricted Room Index^ - Room Index 0 is the bottom floor.
 
-- `paramString`: NoCard / OnlyFromCard^ - NoCard = The status effect is only removed from characters that aren't summoned from a card. OnlyFromCard = The status effect is only removed from characters that are summoned from a card.
+- `param_string`: NoCard / OnlyFromCard^ - NoCard = The status effect is only removed from characters that aren't summoned from a card. OnlyFromCard = The status effect is only removed from characters that are summoned from a card.
 
 
 ## RelicEffectRemoveTempTraitFromHandAfterPlay
 
 ### Parameters
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSourceTeam`: Team
+- `param_source_team`: Team
 
 - `traits`: Traits
 
-- `paramBool`: Remove if Card has Non Temp Trait
+- `param_bool`: Remove if Card has Non Temp Trait
 
-- `excludedTraits`: Additional Traits that Trigger
+- `excluded_traits`: Additional Traits that Trigger
 
 
 ## RelicEffectRemoveTempTraitPostDiscard
 
 ### Parameters
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSourceTeam`: Source Team
+- `param_source_team`: Source Team
 
 - `traits`: Traits
 
@@ -3347,49 +3347,49 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramCardPool`: Champion Pool
+- `param_card_pool`: Champion Pool
 
 
 ## RelicEffectRoomMonsterCapacityModifier
 
 ### Parameters
 
-- `paramInt`: New Capacity
+- `param_int`: New Capacity
 
 
 ## RelicEffectScaleStatusApplicationsOnSpawn
 
 ### Parameters
 
-- `paramExcludeCharacterSubtypes`: Excluded Subtypes
+- `param_excluded_subtypes`: Excluded Subtypes
 
-- `paramFloat`: Scale Multiplier
+- `param_float`: Scale Multiplier
 
-- `paramBool`: Scale Starting Statuses
+- `param_bool`: Scale Starting Statuses
 
-- `paramBool2`: Scale Statuses Applied
+- `param_bool_2`: Scale Statuses Applied
 
-- `paramBool3`: Only Scale Statuses in List
+- `param_bool_3`: Only Scale Statuses in List
 
-- `paramStatusEffects`: Statuses to Scale
+- `param_status_effects`: Statuses to Scale
 
-- `paramMutatorData`: Required Mutator
+- `param_mutator`: Required Mutator
 
 
 ## RelicEffectSetPyreHealthOnDeparture
 
 ### Parameters
 
-- `paramInt`: Health Amount
+- `param_int`: Health Amount
 
 
 ## RelicEffectShowtime
 
 ### Parameters
 
-- `paramInt`: Num Rooms
+- `param_int`: Num Rooms
 
-- `paramCardUpgradeData`: Hidden Train Room
+- `param_upgrade`: Hidden Train Room
 
 
 ## RelicEffectShuffleUnitsEndOfTurn
@@ -3408,54 +3408,54 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramCharacters`: Characters
+- `param_characters`: Characters
 
 
 ## RelicEffectSpawnRandomUnitStartOfCombat
 
 ### Parameters
 
-- `paramInt`: Room Index
+- `param_int`: Room Index
 
-- `paramSourceTeam`: Team^ - Must specify either Heroes or Monsters.
+- `param_source_team`: Team^ - Must specify either Heroes or Monsters.
 
-- `paramCardPool`: Monster Card Pool^ - If team is Monsters, chooses a random card from this list. All cards must be monster cards.
+- `param_card_pool`: Monster Card Pool^ - If team is Monsters, chooses a random card from this list. All cards must be monster cards.
 
-- `paramCharacters`: Hero Characters^ - If team is Heroes, chooses a random character from this list.
+- `param_characters`: Hero Characters^ - If team is Heroes, chooses a random character from this list.
 
 
 ## RelicEffectSpawnUnitFromDeck
 
 ### Parameters
 
-- `paramInt`: Room Index
+- `param_int`: Room Index
 
 
 ## RelicEffectSpawnUnitStartOfCombat
 
 ### Parameters
 
-- `paramInt`: Room Index
+- `param_int`: Room Index
 
-- `paramSourceTeam`: Target Team
+- `param_source_team`: Target Team
 
-- `paramCharacters`: Characters
+- `param_characters`: Characters
 
 
 ## RelicEffectSubstituteTreasureUnitOnSpawn
 
 ### Parameters
 
-- `paramCharacterSubstitution`: Substitution
+- `param_character_substitution`: Substitution
 
 
 ## RelicEffectSuppressExhaust
 
 ### Parameters
 
-- `paramInt`: % Chance
+- `param_int`: % Chance
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
 
 ## RelicEffectSuppressHandDiscard
@@ -3468,25 +3468,25 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Gold Per Damage^ - Pyre will add gold divided by this amount to its attack.
+- `param_int`: Gold Per Damage^ - Pyre will add gold divided by this amount to its attack.
 
 
 ## RelicEffectTowerDamageDealtModified
 
 ### Parameters
 
-- `paramInt`: Damage Modifier^ - Pyre will add this amount to the damage it's dealing.
+- `param_int`: Damage Modifier^ - Pyre will add this amount to the damage it's dealing.
 
 
 ## RelicEffectTrainHealOnCardPlay
 
 ### Parameters
 
-- `paramInt`: Heal Amount
+- `param_int`: Heal Amount
 
-- `paramCharacterSubtype`: Character Subtype
+- `param_subtype`: Character Subtype
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
 
 ## RelicEffectTrainRoomAttachmentsAlwaysEmbedded
@@ -3505,22 +3505,22 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramCardUpgradeData`: Upgrade
+- `param_upgrade`: Upgrade
 
 
 ## RelicEffectUpgradeCardOnPurchasingUpgrade
 
 ### Parameters
 
-- `paramCardUpgradeData`: Upgrade
+- `param_upgrade`: Upgrade
 
 
 ## RelicEffectUpgradeMatchingCards
 
 ### Parameters
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
-- `paramCardPool`: Card Pool
+- `param_card_pool`: Card Pool
 
-- `paramBool`: Upgrade New Cards
+- `param_bool`: Upgrade New Cards

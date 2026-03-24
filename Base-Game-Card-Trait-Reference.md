@@ -85,7 +85,7 @@
 
 ### Parameters
 
-- `paramInt`: Active Moon Phases^ - Phases when upgrade is applied.<br><br>Upgrade will be automatically removed (including any upgrade Traits) when Out-of-Phase.
+- `param_int`: Active Moon Phases^ - Phases when upgrade is applied.<br><br>Upgrade will be automatically removed (including any upgrade Traits) when Out-of-Phase.
 
   **Valid values:**
 
@@ -95,7 +95,7 @@
   | 2 | Full |
   | 4 | None |
 
-- `paramInt2`: Moon Phase Modifier Mode^ - How Moon Phase Modifiers for rooms impact when upgrade is applied.<br><br>Additive - Global Phase and Modifiers are valid.<br>Exclusive - Modifiers override Global Phase<br>Ignore - Modifiers always ignored
+- `param_int_2`: Moon Phase Modifier Mode^ - How Moon Phase Modifiers for rooms impact when upgrade is applied.<br><br>Additive - Global Phase and Modifiers are valid.<br>Exclusive - Modifiers override Global Phase<br>Ignore - Modifiers always ignored
 
   **Valid values:**
 
@@ -105,36 +105,36 @@
   | 1 | Exclusive |
   | 2 | Ignore |
 
-- `paramCardUpgradeData`: Upgrade to Apply^ - Automatically removed (including any upgrade Traits) when Out-of-Phase
+- `param_upgrade`: Upgrade to Apply^ - Automatically removed (including any upgrade Traits) when Out-of-Phase
 
-- `paramBool`: Highlight Card
+- `param_bool`: Highlight Card
 
-- `paramDescription`: Description
+- `param_description`: Description
 
-- `paramTrackedValue`: Tracked Value
+- `param_tracked_value`: Tracked Value
 
-- `paramEntryDuration`: Entry Duration
+- `param_entry_duration`: Entry Duration
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSubtype`: Subtype
+- `param_subtype`: Subtype
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramTeamType`: Team
+- `param_team`: Team
 
 
 ## CardTraitAddDamagePerStatusEffect
 
 ### Parameters
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramInt`: Damage Per Status Stack
+- `param_int`: Damage Per Status Stack
 
-- `paramBool`: Count Attacker Status Stacks^ - TRUE - Stacks on Attacker<br><br>FALSE - Stacks on Target
+- `param_bool`: Count Attacker Status Stacks^ - TRUE - Stacks on Attacker<br><br>FALSE - Stacks on Target
 
-- `paramInt2`: Allowed Status Types
+- `param_int_2`: Allowed Status Types
 
   **Valid values:**
 
@@ -150,42 +150,42 @@
 
 ### Parameters
 
-- `paramTrackedValue`: Tracked Value
+- `param_tracked_value`: Tracked Value
 
-- `paramEntryDuration`: Entry Duration
+- `param_entry_duration`: Entry Duration
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSubtype`: Subtype
+- `param_subtype`: Subtype
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramTeamType`: Team
+- `param_team`: Team
 
 
 ## CardTraitAllowUpgradeOnCardType
 
 ### Parameters
 
-- `paramCardType`: Prevent Card Type
+- `param_card_type`: Prevent Card Type
 
 
 ## CardTraitCopyOnPlay
 
 ### Parameters
 
-- `paramInt`: Num Copies
+- `param_int`: Num Copies
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
 
 ## CardTraitCorruptRestricted
 
 ### Parameters
 
-- `paramInt`: Corruption Amount Required In Room^ - Cards with Corrupt Restricted may only be played in a room that has some amount of Corruption.
+- `param_int`: Corruption Amount Required In Room^ - Cards with Corrupt Restricted may only be played in a room that has some amount of Corruption.
 
-- `paramBool`: Check corruption amount from character room^ - The corruption amount will be checked from the room the character is in (not from the destination).
+- `param_bool`: Check corruption amount from character room^ - The corruption amount will be checked from the room the character is in (not from the destination).
 
 
 ## CardTraitCorruptState
@@ -198,9 +198,9 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramSubtype`: Character Subtype
+- `param_subtype`: Character Subtype
 
-- `paramInt`: Cost Multiplier
+- `param_int`: Cost Multiplier
 
 
 ## CardTraitCraftedSpike
@@ -213,7 +213,7 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Overflow targets
+- `param_int`: Overflow targets
 
   **Valid values:**
 
@@ -241,9 +241,9 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Num Drawn
+- `param_int`: Num Drawn
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
 
 ## CardTraitDummy
@@ -292,9 +292,9 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Energy Increase
+- `param_int`: Energy Increase
 
-- `paramCardType`: Card Type^ - Apply to this type of card in hand.
+- `param_card_type`: Card Type^ - Apply to this type of card in hand.
 
 
 ## CardTraitInfusion
@@ -337,7 +337,7 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramCardData`: The card.
+- `param_card`: The card.
 
 
 ## CardTraitLimitedRange
@@ -356,51 +356,51 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Bonus Fire Count
+- `param_int`: Bonus Fire Count
 
-- `paramBool`: Suppress Firing Trigger^ - If TRUE, 'Bonus Fire Count' param is ignored
+- `param_bool`: Suppress Firing Trigger^ - If TRUE, 'Bonus Fire Count' param is ignored
 
-- `paramTeamType`: Team
+- `param_team`: Team
 
-- `paramTrackedValue`: Tracked Value
+- `param_tracked_value`: Tracked Value
 
-- `paramEntryDuration`: Entry Duration
+- `param_entry_duration`: Entry Duration
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSubtype`: Subtype
+- `param_subtype`: Subtype
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
 
 ## CardTraitModifyDragonsHoardCap
 
 ### Parameters
 
-- `paramInt`: Adjust Dragons Hoard Cap
+- `param_int`: Adjust Dragons Hoard Cap
 
-- `paramTrackedValue`: Tracked Value
+- `param_tracked_value`: Tracked Value
 
-- `paramEntryDuration`: Entry Duration
+- `param_entry_duration`: Entry Duration
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSubtype`: Subtype
+- `param_subtype`: Subtype
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramTeamType`: Team
+- `param_team`: Team
 
 
 ## CardTraitMultiplyDamagePerStatusEffect
 
 ### Parameters
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramFloat`: Damage Multiplier
+- `param_float`: Damage Multiplier
 
-- `paramBool`: Also Multiply by Stack Count?
+- `param_bool`: Also Multiply by Stack Count?
 
 
 ## CardTraitPermafrost
@@ -419,7 +419,7 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Refine Bonus^ - Additional forge/ember gained when this card is Smelted.
+- `param_int`: Refine Bonus^ - Additional forge/ember gained when this card is Smelted.
 
 
 ## CardTraitResetFullCostReductionUpgrades
@@ -450,181 +450,181 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Dragons Hoard Threshold
+- `param_int`: Dragons Hoard Threshold
 
-- `paramCardUpgradeData`: Upgrade at Threshold
+- `param_upgrade`: Upgrade at Threshold
 
-- `paramTrackedValue`: Tracked Value
+- `param_tracked_value`: Tracked Value
 
-- `paramEntryDuration`: Entry Duration
+- `param_entry_duration`: Entry Duration
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSubtype`: Subtype
+- `param_subtype`: Subtype
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramTeamType`: Team
+- `param_team`: Team
 
 
 ## CardTraitScalingAddCards
 
 ### Parameters
 
-- `paramInt`: Num Cards Multiplier
+- `param_int`: Num Cards Multiplier
 
-- `paramBool`: Disable Further Deck Pile Draws This Turn^ - No more card draws from subsequent effects allowed this turn
+- `param_bool`: Disable Further Deck Pile Draws This Turn^ - No more card draws from subsequent effects allowed this turn
 
-- `paramTrackedValue`: Tracked Value
+- `param_tracked_value`: Tracked Value
 
-- `paramEntryDuration`: Entry Duration
+- `param_entry_duration`: Entry Duration
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSubtype`: Subtype
+- `param_subtype`: Subtype
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramTeamType`: Team
+- `param_team`: Team
 
 
 ## CardTraitScalingAddDamage
 
 ### Parameters
 
-- `paramInt`: Damage Per Stat
+- `param_int`: Damage Per Stat
 
-- `paramFloat`: Damage Multiplier
+- `param_float`: Damage Multiplier
 
-- `paramBool`: Trait Damage adds to other Effect Damage^ - TRUE - All Accumulated Damage is Applied<br><br>FALSE - Only Damage from this Trait is Applied
+- `param_bool`: Trait Damage adds to other Effect Damage^ - TRUE - All Accumulated Damage is Applied<br><br>FALSE - Only Damage from this Trait is Applied
 
-- `paramTrackedValue`: Tracked Value
+- `param_tracked_value`: Tracked Value
 
-- `paramEntryDuration`: Entry Duration
+- `param_entry_duration`: Entry Duration
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSubtype`: Subtype
+- `param_subtype`: Subtype
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramTeamType`: Team
+- `param_team`: Team
 
 
 ## CardTraitScalingAddDamagePerCard
 
 ### Parameters
 
-- `paramInt`: Damage Per Stat
+- `param_int`: Damage Per Stat
 
-- `paramCardData`: Scaling Card Data
+- `param_card`: Scaling Card Data
 
-- `paramFloat`: Damage Multiplier
+- `param_float`: Damage Multiplier
 
-- `paramTrackedValue`: Tracked Value
+- `param_tracked_value`: Tracked Value
 
-- `paramEntryDuration`: Entry Duration
+- `param_entry_duration`: Entry Duration
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSubtype`: Subtype
+- `param_subtype`: Subtype
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramTeamType`: Team
+- `param_team`: Team
 
 
 ## CardTraitScalingAddEffectApplications
 
 ### Parameters
 
-- `paramInt`: Applications Per Stat
+- `param_int`: Applications Per Stat
 
-- `paramTrackedValue`: Tracked Value
+- `param_tracked_value`: Tracked Value
 
-- `paramEntryDuration`: Entry Duration
+- `param_entry_duration`: Entry Duration
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSubtype`: Subtype
+- `param_subtype`: Subtype
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramTeamType`: Team
+- `param_team`: Team
 
 
 ## CardTraitScalingAddEnergy
 
 ### Parameters
 
-- `paramInt`: Energy Per Stat
+- `param_int`: Energy Per Stat
 
-- `paramBool`: Next Turn
+- `param_bool`: Next Turn
 
-- `paramTrackedValue`: Tracked Value
+- `param_tracked_value`: Tracked Value
 
-- `paramEntryDuration`: Entry Duration
+- `param_entry_duration`: Entry Duration
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSubtype`: Subtype
+- `param_subtype`: Subtype
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramTeamType`: Team
+- `param_team`: Team
 
 
 ## CardTraitScalingAddForged
 
 ### Parameters
 
-- `paramInt`: Forged Count Per Stat
+- `param_int`: Forged Count Per Stat
 
-- `paramTrackedValue`: Tracked Value
+- `param_tracked_value`: Tracked Value
 
-- `paramEntryDuration`: Entry Duration
+- `param_entry_duration`: Entry Duration
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSubtype`: Subtype
+- `param_subtype`: Subtype
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramTeamType`: Team
+- `param_team`: Team
 
 
 ## CardTraitScalingAddMagicPower
 
 ### Parameters
 
-- `paramInt`: Magic Power Per Stat
+- `param_int`: Magic Power Per Stat
 
-- `paramFloat`: Magic Power Multiplier
+- `param_float`: Magic Power Multiplier
 
-- `paramDescription`: Additional Card Text Suffix
+- `param_description`: Additional Card Text Suffix
 
-- `paramBool`: Trait Magic Power adds to other Effect Damage/Healing^ - TRUE - All Accumulated Damage/Healing is Applied<br><br>FALSE - Only Magic Power from this Trait is Applied
+- `param_bool`: Trait Magic Power adds to other Effect Damage/Healing^ - TRUE - All Accumulated Damage/Healing is Applied<br><br>FALSE - Only Magic Power from this Trait is Applied
 
-- `paramTrackedValue`: Tracked Value
+- `param_tracked_value`: Tracked Value
 
-- `paramEntryDuration`: Entry Duration
+- `param_entry_duration`: Entry Duration
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSubtype`: Subtype
+- `param_subtype`: Subtype
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramTeamType`: Team
+- `param_team`: Team
 
 
 ## CardTraitScalingAddStatusEffect
 
 ### Parameters
 
-- `paramInt`: Stacks Per Stat
+- `param_int`: Stacks Per Stat
 
-- `paramInt2`: Status Effect Filter^ - Which Status Effects can be affected
+- `param_int_2`: Status Effect Filter^ - Which Status Effects can be affected
 
   **Valid values:**
 
@@ -634,92 +634,92 @@ _This class has no documented parameters._
   | 1 | AnyFlaggedIsPropagatable |
   | 2 | HordeOnly |
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramBool`: Only Apply if Source Stacks 0^ - Only applies the scaling if the incoming status effect stacks are 0.
+- `param_bool`: Only Apply if Source Stacks 0^ - Only applies the scaling if the incoming status effect stacks are 0.
 
-- `paramTrackedValue`: Tracked Value
+- `param_tracked_value`: Tracked Value
 
-- `paramEntryDuration`: Entry Duration
+- `param_entry_duration`: Entry Duration
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSubtype`: Subtype
+- `param_subtype`: Subtype
 
-- `paramTeamType`: Team
+- `param_team`: Team
 
 
 ## CardTraitScalingAdjustCapacity
 
 ### Parameters
 
-- `paramInt`: Amount per Stat
+- `param_int`: Amount per Stat
 
-- `paramTrackedValue`: Tracked Value
+- `param_tracked_value`: Tracked Value
 
-- `paramEntryDuration`: Entry Duration
+- `param_entry_duration`: Entry Duration
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSubtype`: Subtype
+- `param_subtype`: Subtype
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramTeamType`: Team
+- `param_team`: Team
 
 
 ## CardTraitScalingAdvanceMoonPhase
 
 ### Parameters
 
-- `paramFloat`: Moon Phase Advance Per Stack
+- `param_float`: Moon Phase Advance Per Stack
 
-- `paramTrackedValue`: Tracked Value
+- `param_tracked_value`: Tracked Value
 
-- `paramEntryDuration`: Entry Duration
+- `param_entry_duration`: Entry Duration
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSubtype`: Subtype
+- `param_subtype`: Subtype
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramTeamType`: Team
+- `param_team`: Team
 
 
 ## CardTraitScalingBuffDamage
 
 ### Parameters
 
-- `paramInt`: Stacks Per Stat
+- `param_int`: Stacks Per Stat
 
-- `paramTrackedValue`: Tracked Value
+- `param_tracked_value`: Tracked Value
 
-- `paramEntryDuration`: Entry Duration
+- `param_entry_duration`: Entry Duration
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSubtype`: Subtype
+- `param_subtype`: Subtype
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramTeamType`: Team
+- `param_team`: Team
 
 
 ## CardTraitScalingByConsumedTempCardUpgradeToCard
 
 ### Parameters
 
-- `paramInt`: Amount Per Stat
+- `param_int`: Amount Per Stat
 
 
 ## CardTraitScalingCardDrawCountPerPile
 
 ### Parameters
 
-- `paramInt`: Modifier Amount
+- `param_int`: Modifier Amount
 
-- `paramInt2`: Target Card Pile^ - Pile to Count cards from
+- `param_int_2`: Target Card Pile^ - Pile to Count cards from
 
   **Valid values:**
 
@@ -735,96 +735,96 @@ _This class has no documented parameters._
   | 7 | DeckPileRandom |
   | 8 | EatenPile |
 
-- `paramInt3`: Pile Count Threshold^ - There must be at least this many cards in the target pile in order to add the modifier
+- `param_int_3`: Pile Count Threshold^ - There must be at least this many cards in the target pile in order to add the modifier
 
-- `paramBool`: Apply Modifier Per Threshold^ - Scale bonus each succesive time it hits the Pile Count Threshold
+- `param_bool`: Apply Modifier Per Threshold^ - Scale bonus each succesive time it hits the Pile Count Threshold
 
 
 ## CardTraitScalingDrawAdditionalNextTurn
 
 ### Parameters
 
-- `paramInt`: Num Cards Multiplier
+- `param_int`: Num Cards Multiplier
 
-- `paramTrackedValue`: Tracked Value
+- `param_tracked_value`: Tracked Value
 
-- `paramEntryDuration`: Entry Duration
+- `param_entry_duration`: Entry Duration
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSubtype`: Subtype
+- `param_subtype`: Subtype
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramTeamType`: Team
+- `param_team`: Team
 
 
 ## CardTraitScalingFeederRules
 
 ### Parameters
 
-- `paramInt`: Energy Per Stat
+- `param_int`: Energy Per Stat
 
-- `paramTrackedValue`: Tracked Value
+- `param_tracked_value`: Tracked Value
 
-- `paramEntryDuration`: Entry Duration
+- `param_entry_duration`: Entry Duration
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSubtype`: Subtype
+- `param_subtype`: Subtype
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramTeamType`: Team
+- `param_team`: Team
 
 
 ## CardTraitScalingHeal
 
 ### Parameters
 
-- `paramInt`: Healing Per Stat
+- `param_int`: Healing Per Stat
 
-- `paramFloat`: Multiplier
+- `param_float`: Multiplier
 
-- `paramTrackedValue`: Tracked Value
+- `param_tracked_value`: Tracked Value
 
-- `paramEntryDuration`: Entry Duration
+- `param_entry_duration`: Entry Duration
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSubtype`: Subtype
+- `param_subtype`: Subtype
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramTeamType`: Team
+- `param_team`: Team
 
 
 ## CardTraitScalingHealTrain
 
 ### Parameters
 
-- `paramInt`: Healing Per Stat
+- `param_int`: Healing Per Stat
 
-- `paramFloat`: Multiplier
+- `param_float`: Multiplier
 
-- `paramTrackedValue`: Tracked Value
+- `param_tracked_value`: Tracked Value
 
-- `paramEntryDuration`: Entry Duration
+- `param_entry_duration`: Entry Duration
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSubtype`: Subtype
+- `param_subtype`: Subtype
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramTeamType`: Team
+- `param_team`: Team
 
 
 ## CardTraitScalingMagicPowerOnMoonPhase
 
 ### Parameters
 
-- `paramInt`: Active Moon Phases^ - Phases when Magic Power is boosted.
+- `param_int`: Active Moon Phases^ - Phases when Magic Power is boosted.
 
   **Valid values:**
 
@@ -834,104 +834,104 @@ _This class has no documented parameters._
   | 2 | Full |
   | 4 | None |
 
-- `paramFloat`: Scaling Multiplier^ - Result will be rounded to the nearest Int
+- `param_float`: Scaling Multiplier^ - Result will be rounded to the nearest Int
 
-- `paramTrackedValue`: Tracked Value
+- `param_tracked_value`: Tracked Value
 
-- `paramEntryDuration`: Entry Duration
+- `param_entry_duration`: Entry Duration
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSubtype`: Subtype
+- `param_subtype`: Subtype
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramTeamType`: Team
+- `param_team`: Team
 
 
 ## CardTraitScalingReduceCost
 
 ### Parameters
 
-- `paramInt`: Energy Reduction Per Stat
+- `param_int`: Energy Reduction Per Stat
 
-- `paramTrackedValue`: Tracked Value
+- `param_tracked_value`: Tracked Value
 
-- `paramEntryDuration`: Entry Duration
+- `param_entry_duration`: Entry Duration
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSubtype`: Subtype
+- `param_subtype`: Subtype
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramTeamType`: Team
+- `param_team`: Team
 
 
 ## CardTraitScalingRemoveStatusEffect
 
 ### Parameters
 
-- `paramInt`: Stacks Per Stat
+- `param_int`: Stacks Per Stat
 
-- `paramTrackedValue`: Tracked Value
+- `param_tracked_value`: Tracked Value
 
-- `paramEntryDuration`: Entry Duration
+- `param_entry_duration`: Entry Duration
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSubtype`: Subtype
+- `param_subtype`: Subtype
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramTeamType`: Team
+- `param_team`: Team
 
 
 ## CardTraitScalingReturnConsumedCards
 
 ### Parameters
 
-- `paramInt`: Cards Per Stat
+- `param_int`: Cards Per Stat
 
-- `paramTrackedValue`: Tracked Value
+- `param_tracked_value`: Tracked Value
 
-- `paramEntryDuration`: Entry Duration
+- `param_entry_duration`: Entry Duration
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSubtype`: Subtype
+- `param_subtype`: Subtype
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramTeamType`: Team
+- `param_team`: Team
 
 
 ## CardTraitScalingRewardGold
 
 ### Parameters
 
-- `paramInt`: Coins Per Stat
+- `param_int`: Coins Per Stat
 
-- `paramTrackedValue`: Tracked Value
+- `param_tracked_value`: Tracked Value
 
-- `paramEntryDuration`: Entry Duration
+- `param_entry_duration`: Entry Duration
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSubtype`: Subtype
+- `param_subtype`: Subtype
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramTeamType`: Team
+- `param_team`: Team
 
 
 ## CardTraitScalingStatusEffectPerPile
 
 ### Parameters
 
-- `paramInt`: Modifier Amount
+- `param_int`: Modifier Amount
 
-- `paramInt2`: Target Card Pile^ - Pile to Count cards from
+- `param_int_2`: Target Card Pile^ - Pile to Count cards from
 
   **Valid values:**
 
@@ -947,35 +947,35 @@ _This class has no documented parameters._
   | 7 | DeckPileRandom |
   | 8 | EatenPile |
 
-- `paramInt3`: Pile Count Threshold^ - There must be at least this many cards in the target pile in order to add the modifier
+- `param_int_3`: Pile Count Threshold^ - There must be at least this many cards in the target pile in order to add the modifier
 
-- `paramBool`: Apply Modifier Per Threshold^ - Scale bonus each succesive time it hits the Pile Count Threshold
+- `param_bool`: Apply Modifier Per Threshold^ - Scale bonus each succesive time it hits the Pile Count Threshold
 
-- `paramStatusEffects`: Status Effects^ - Status Effects that will be modified by this CardTrait
+- `param_status_effects`: Status Effects^ - Status Effects that will be modified by this CardTrait
 
 
 ## CardTraitScalingTempCardUpgradeToCard
 
 ### Parameters
 
-- `paramInt`: Amount Per Stat
+- `param_int`: Amount Per Stat
 
-- `paramTrackedValue`: Tracked Value
+- `param_tracked_value`: Tracked Value
 
-- `paramEntryDuration`: Entry Duration
+- `param_entry_duration`: Entry Duration
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSubtype`: Subtype
+- `param_subtype`: Subtype
 
 
 ## CardTraitScalingUpgradeUnitAttack
 
 ### Parameters
 
-- `paramInt`: Stacks Per Stat
+- `param_int`: Stacks Per Stat
 
-- `paramInt3`: Upgrade Scaling Restriction^ - Restrictions on when to apply scaling
+- `param_int_3`: Upgrade Scaling Restriction^ - Restrictions on when to apply scaling
 
   **Valid values:**
 
@@ -984,26 +984,26 @@ _This class has no documented parameters._
   | 0 | None |
   | 1 | ApplyScalingOnSpawnOnly |
 
-- `paramTrackedValue`: Tracked Value
+- `param_tracked_value`: Tracked Value
 
-- `paramEntryDuration`: Entry Duration
+- `param_entry_duration`: Entry Duration
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSubtype`: Subtype
+- `param_subtype`: Subtype
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
-- `paramTeamType`: Team
+- `param_team`: Team
 
 
 ## CardTraitScalingUpgradeUnitHealth
 
 ### Parameters
 
-- `paramInt`: Stacks Per Stat
+- `param_int`: Stacks Per Stat
 
-- `paramInt3`: Upgrade Scaling Restriction^ - Restrictions on when to apply scaling
+- `param_int_3`: Upgrade Scaling Restriction^ - Restrictions on when to apply scaling
 
   **Valid values:**
 
@@ -1012,22 +1012,22 @@ _This class has no documented parameters._
   | 0 | None |
   | 1 | ApplyScalingOnSpawnOnly |
 
-- `paramTrackedValue`: Tracked Value
+- `param_tracked_value`: Tracked Value
 
-- `paramEntryDuration`: Entry Duration
+- `param_entry_duration`: Entry Duration
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSubtype`: Subtype
+- `param_subtype`: Subtype
 
 
 ## CardTraitScalingUpgradeUnitSize
 
 ### Parameters
 
-- `paramInt`: Stacks Per Stat
+- `param_int`: Stacks Per Stat
 
-- `paramInt3`: Upgrade Scaling Restriction^ - Restrictions on when to apply scaling
+- `param_int_3`: Upgrade Scaling Restriction^ - Restrictions on when to apply scaling
 
   **Valid values:**
 
@@ -1036,22 +1036,22 @@ _This class has no documented parameters._
   | 0 | None |
   | 1 | ApplyScalingOnSpawnOnly |
 
-- `paramTrackedValue`: Tracked Value
+- `param_tracked_value`: Tracked Value
 
-- `paramEntryDuration`: Entry Duration
+- `param_entry_duration`: Entry Duration
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSubtype`: Subtype
+- `param_subtype`: Subtype
 
 
 ## CardTraitScalingUpgradeUnitStatusEffect
 
 ### Parameters
 
-- `paramInt`: Stacks Per Stat
+- `param_int`: Stacks Per Stat
 
-- `paramInt3`: Upgrade Scaling Restriction^ - Restrictions on when to apply scaling
+- `param_int_3`: Upgrade Scaling Restriction^ - Restrictions on when to apply scaling
 
   **Valid values:**
 
@@ -1060,13 +1060,13 @@ _This class has no documented parameters._
   | 0 | None |
   | 1 | ApplyScalingOnSpawnOnly |
 
-- `paramTrackedValue`: Tracked Value
+- `param_tracked_value`: Tracked Value
 
-- `paramEntryDuration`: Entry Duration
+- `param_entry_duration`: Entry Duration
 
-- `paramCardType`: Card Type
+- `param_card_type`: Card Type
 
-- `paramSubtype`: Subtype
+- `param_subtype`: Subtype
 
 
 ## CardTraitSelfPurge
