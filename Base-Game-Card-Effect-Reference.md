@@ -162,7 +162,7 @@
 
 ### Parameters
 
-- `paramInt`: Target Card Pile
+- `param_int`: Target Card Pile
 
   **Valid values:**
 
@@ -178,30 +178,30 @@
   | 7 | DeckPileRandom |
   | 8 | EatenPile |
 
-- `additionalParamInt`: Num Cards
+- `param_int_2`: Num Cards
 
-- `paramCardUpgradeData`: Optional Upgrade
+- `param_upgrade`: Optional Upgrade
 
-- `filterBasedOnMainSubClass`: Filter Based On Main Subclass
+- `filter_based_on_main_sub_class`: Filter Based On Main Subclass
 
-- `copyModifiersFromSource`: Copy Modifiers From Source
+- `copy_modifiers_from_source`: Copy Modifiers From Source
 
-- `ignoreTemporaryModifiersFromSource`: Ignore Temporary Modifiers From Source
+- `ignore_temporary_modifiers_from_source`: Ignore Temporary Modifiers From Source
 
-- `paramCardPool`: Card Pool
+- `param_card_pool`: Card Pool
 
-- `paramCardFilter`: Card Filter
+- `param_card_filter`: Card Filter
 
-- `paramBool`: Require Space In Hand^ - If enabled, will check if the player's hand is full
+- `param_bool`: Require Space In Hand^ - If enabled, will check if the player's hand is full
 
-- `paramBool2`: Skip If Already In Hand^ - If enabled, only adds a card when you don't already have it in hand
+- `param_bool_2`: Skip If Already In Hand^ - If enabled, only adds a card when you don't already have it in hand
 
 
 ## CardEffectAddBattleCardPerTarget
 
 ### Parameters
 
-- `paramInt`: Target Card Pile
+- `param_int`: Target Card Pile
 
   **Valid values:**
 
@@ -217,41 +217,41 @@
   | 7 | DeckPileRandom |
   | 8 | EatenPile |
 
-- `additionalParamInt`: Cards Per Target
+- `param_int_2`: Cards Per Target
 
-- `paramCardUpgradeData`: Optional Upgrade
+- `param_upgrade`: Optional Upgrade
 
-- `filterBasedOnMainSubClass`: Filter Based On Main Subclass
+- `filter_based_on_main_sub_class`: Filter Based On Main Subclass
 
-- `copyModifiersFromSource`: Copy Modifiers From Source
+- `copy_modifiers_from_source`: Copy Modifiers From Source
 
-- `ignoreTemporaryModifiersFromSource`: Ignore Temporary Modifiers From Source
+- `ignore_temporary_modifiers_from_source`: Ignore Temporary Modifiers From Source
 
-- `paramCardPool`: Card Pool
+- `param_card_pool`: Card Pool
 
-- `paramCardFilter`: Card Filter
+- `param_card_filter`: Card Filter
 
-- `paramBool`: Require Space In Hand^ - If enabled, will check if the player's hand is full
+- `param_bool`: Require Space In Hand^ - If enabled, will check if the player's hand is full
 
-- `paramBool2`: Require Unequipped Targets^ - Only counts targets that currently do not have equipment.
+- `param_bool_2`: Require Unequipped Targets^ - Only counts targets that currently do not have equipment.
 
 
 ## CardEffectAddCardUpgradeToUnitPerGoldSpent
 
 ### Parameters
 
-- `paramInt`: Gold Per Upgrade^ - Must be greater than zero
+- `param_int`: Gold Per Upgrade^ - Must be greater than zero
 
-- `paramCardUpgradeData`: Upgrade To Add
+- `param_upgrade`: Upgrade To Add
 
 
 ## CardEffectAddCardUpgradeToUnits
 
 ### Parameters
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
-- `additionalParamInt1`: Upgrade Lifetime
+- `param_int_3`: Upgrade Lifetime
 
   **Valid values:**
 
@@ -261,16 +261,16 @@
   | 1 | TemporaryUntilUnitDeath |
   | 2 | Permanent |
 
-- `paramBool`: Scale Upgrade^ - When applied a second time, scale upgrade instead of applying a new one
+- `param_bool`: Scale Upgrade^ - When applied a second time, scale upgrade instead of applying a new one
 
 
 ## CardEffectAddCardUpgradeToUnitsOnMoonPhase
 
 ### Parameters
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
-- `paramInt`: Active Moon Phases^ - Phases when upgrade can be applied.
+- `param_int`: Active Moon Phases^ - Phases when upgrade can be applied.
 
   **Valid values:**
 
@@ -280,7 +280,7 @@
   | 2 | Full |
   | 4 | None |
 
-- `additionalParamInt1`: Upgrade Lifetime
+- `param_int_3`: Upgrade Lifetime
 
   **Valid values:**
 
@@ -295,9 +295,9 @@
 
 ### Parameters
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
-- `additionalParamInt1`: Upgrade Lifetime
+- `param_int_3`: Upgrade Lifetime
 
   **Valid values:**
 
@@ -307,18 +307,18 @@
   | 1 | TemporaryUntilUnitDeath |
   | 2 | Permanent |
 
-- `paramBool`: Scale Upgrade^ - When applied a second time, scale upgrade instead of applying a new one
+- `param_bool`: Scale Upgrade^ - When applied a second time, scale upgrade instead of applying a new one
 
 
 ## CardEffectAddCardUpgradeToUnitsPerStatusEffect
 
 ### Parameters
 
-- `paramStatusEffects`: Status Effects^ - Status effects that scale the number of upgrades applied.
+- `param_status_effects`: Status Effects^ - Status effects that scale the number of upgrades applied.
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
-- `additionalParamInt1`: Upgrade Lifetime
+- `param_int_3`: Upgrade Lifetime
 
   **Valid values:**
 
@@ -339,21 +339,21 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
 
 ## CardEffectAddPermanentCorruption
 
 ### Parameters
 
-- `paramInt`: Corruption Amount
+- `param_int`: Corruption Amount
 
 
 ## CardEffectAddRunCard
 
 ### Parameters
 
-- `paramInt`: Target Card Pile
+- `param_int`: Target Card Pile
 
   **Valid values:**
 
@@ -369,13 +369,13 @@ _This class has no documented parameters._
   | 7 | DeckPileRandom |
   | 8 | EatenPile |
 
-- `copyModifiersFromSource`: Copy Modifiers From Source
+- `copy_modifiers_from_source`: Copy Modifiers From Source
 
-- `paramBool`: Ignore if ephemeral^ - Don't apply this effect if the card has the Ephemeral trait.
+- `param_bool`: Ignore if ephemeral^ - Don't apply this effect if the card has the Ephemeral trait.
 
-- `paramCardPool`: Card Pool
+- `param_card_pool`: Card Pool
 
-- `paramCardFilter`: Card Filter
+- `param_card_filter`: Card Filter
 
 
 ## CardEffectAddStatsAndStatusEffectsFromSelf
@@ -394,87 +394,87 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramBool`: Strict Target Checking^ - TRUE - Always Fail Test if Zero Targets<br>FALSE - Zero Targets allowed unless Target Mode is 'Drop Target'
+- `param_bool`: Strict Target Checking^ - TRUE - Always Fail Test if Zero Targets<br>FALSE - Zero Targets allowed unless Target Mode is 'Drop Target'
 
-- `paramStatusEffects`: Status Effect To Add^ - If more than one provided, chooses one at random
+- `param_status_effects`: Status Effect To Add^ - If more than one provided, chooses one at random
 
-- `useStatusEffectStackMultiplier`: Use Status Effect Stack Multiplier^ - Multiply the number of stacks added by the number of this type of status effect the target already has.
+- `use_status_effect_multiplier`: Use Status Effect Stack Multiplier^ - Multiply the number of stacks added by the number of this type of status effect the target already has.
 
-- `useHealthMissingStackMultiplier`: Use Health Missing Stack Multiplier^ - Multiply the number of stacks added by the number of hp the target is missing.
+- `use_health_missing_multiplier`: Use Health Missing Stack Multiplier^ - Multiply the number of stacks added by the number of hp the target is missing.
 
-- `useMagicPowerMultiplier`: Use Magic Power Multiplier^ - Multiply the number of stacks added by the amount of magic power in the room.
+- `use_magic_power_multiplier`: Use Magic Power Multiplier^ - Multiply the number of stacks added by the amount of magic power in the room.
 
-- `paramInt`: Chance To Apply Effect^ - If 1-99, the chance to apply. If 0 or >= 100, always will apply
+- `param_int`: Chance To Apply Effect^ - If 1-99, the chance to apply. If 0 or >= 100, always will apply
 
-- `useIntRange`: Use Range For Chance
+- `use_int_range`: Use Range For Chance
 
-- `paramMinInt`: Min Chance To Apply Effect^ - If 1-99, the chance to apply. If 0 or >= 100, always will apply
+- `param_min_int`: Min Chance To Apply Effect^ - If 1-99, the chance to apply. If 0 or >= 100, always will apply
 
-- `paramMaxInt`: Max Chance To Apply Effect^ - If 1-99, the chance to apply. If 0 or >= 100, always will apply
+- `param_max_int`: Max Chance To Apply Effect^ - If 1-99, the chance to apply. If 0 or >= 100, always will apply
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
-- `paramSubtype`: Target Subtype
+- `param_subtype`: Target Subtype
 
-- `paramBool2`: Ignore Dualism
+- `param_bool_2`: Ignore Dualism
 
 
 ## CardEffectAddStatusEffectBasedOnHealth
 
 ### Parameters
 
-- `paramInt`: Health Percent (0-100)
+- `param_int`: Health Percent (0-100)
 
-- `paramStatusEffects`: Statuses
+- `param_status_effects`: Statuses
 
-- `paramBool`: Apply on Health Above Percent (Default is Below)
+- `param_bool`: Apply on Health Above Percent (Default is Below)
 
 
 ## CardEffectAddStatusEffectDependingOnHealthPercent
 
 ### Parameters
 
-- `paramStatusEffects`: Status Effects^ - Must specify two. The first is applied when health is above the threshold. The second is applied at or below the threshold
+- `param_status_effects`: Status Effects^ - Must specify two. The first is applied when health is above the threshold. The second is applied at or below the threshold
 
-- `paramInt`: Reamining Health Percent For Swap^ - The remaining health percent that will transition to using the second status effect
+- `param_int`: Reamining Health Percent For Swap^ - The remaining health percent that will transition to using the second status effect
 
 
 ## CardEffectAddStatusEffectIfNoPlayerUnits
 
 ### Parameters
 
-- `paramBool`: Strict Target Checking^ - TRUE - Always Fail Test if Zero Targets<br>FALSE - Zero Targets allowed unless Target Mode is 'Drop Target'
+- `param_bool`: Strict Target Checking^ - TRUE - Always Fail Test if Zero Targets<br>FALSE - Zero Targets allowed unless Target Mode is 'Drop Target'
 
-- `paramStatusEffects`: Status Effect To Add^ - If more than one provided, chooses one at random
+- `param_status_effects`: Status Effect To Add^ - If more than one provided, chooses one at random
 
-- `useStatusEffectStackMultiplier`: Use Status Effect Stack Multiplier^ - Multiply the number of stacks added by the number of this type of status effect the target already has.
+- `use_status_effect_multiplier`: Use Status Effect Stack Multiplier^ - Multiply the number of stacks added by the number of this type of status effect the target already has.
 
-- `useHealthMissingStackMultiplier`: Use Health Missing Stack Multiplier^ - Multiply the number of stacks added by the number of hp the target is missing.
+- `use_health_missing_multiplier`: Use Health Missing Stack Multiplier^ - Multiply the number of stacks added by the number of hp the target is missing.
 
-- `useMagicPowerMultiplier`: Use Magic Power Multiplier^ - Multiply the number of stacks added by the amount of magic power in the room.
+- `use_magic_power_multiplier`: Use Magic Power Multiplier^ - Multiply the number of stacks added by the amount of magic power in the room.
 
-- `paramInt`: Chance To Apply Effect^ - If 1-99, the chance to apply. If 0 or >= 100, always will apply
+- `param_int`: Chance To Apply Effect^ - If 1-99, the chance to apply. If 0 or >= 100, always will apply
 
-- `useIntRange`: Use Range For Chance
+- `use_int_range`: Use Range For Chance
 
-- `paramMinInt`: Min Chance To Apply Effect^ - If 1-99, the chance to apply. If 0 or >= 100, always will apply
+- `param_min_int`: Min Chance To Apply Effect^ - If 1-99, the chance to apply. If 0 or >= 100, always will apply
 
-- `paramMaxInt`: Max Chance To Apply Effect^ - If 1-99, the chance to apply. If 0 or >= 100, always will apply
+- `param_max_int`: Max Chance To Apply Effect^ - If 1-99, the chance to apply. If 0 or >= 100, always will apply
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
-- `paramSubtype`: Target Subtype
+- `param_subtype`: Target Subtype
 
-- `paramBool2`: Ignore Dualism
+- `param_bool_2`: Ignore Dualism
 
 
 ## CardEffectAddStatusEffectNextMonster
 
 ### Parameters
 
-- `paramStatusEffects`: Status Effect To Add^ - If more than one provided, chooses one at random
+- `param_status_effects`: Status Effect To Add^ - If more than one provided, chooses one at random
 
-- `useStatusEffectStackMultiplier`: Use Status Effect Stack Multiplier^ - Multiply the number of stacks added by the number of this type of status effect the target already has.
+- `use_status_effect_multiplier`: Use Status Effect Stack Multiplier^ - Multiply the number of stacks added by the number of this type of status effect the target already has.
 
 
 ## CardEffectAddStatusEffectNull
@@ -487,18 +487,18 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramStatusEffects`: Two Status Effects^ - First: Requirement.<br>Second: Status effect to add.
+- `param_status_effects`: Two Status Effects^ - First: Requirement.<br>Second: Status effect to add.
 
 
 ## CardEffectAddStatusEffectPerEnergy
 
 ### Parameters
 
-- `paramStatusEffects`: Status Effect To Add
+- `param_status_effects`: Status Effect To Add
 
-- `paramSubtype`: Target Subtype
+- `param_subtype`: Target Subtype
 
-- `additionalParamInt`: Distribution Method^ - Distribute Identically - Each target gets the same number of stacks<br><br>Distribute Evenly - stacks are divided up across all targets
+- `param_int_2`: Distribution Method^ - Distribute Identically - Each target gets the same number of stacks<br><br>Distribute Evenly - stacks are divided up across all targets
 
   **Valid values:**
 
@@ -512,11 +512,11 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramStatusEffects`: Status Effect To Add
+- `param_status_effects`: Status Effect To Add
 
-- `paramSubtype`: Target Subtype
+- `param_subtype`: Target Subtype
 
-- `additionalParamInt`: Distribution Method^ - Distribute Identically - Each target gets the same number of stacks<br><br>Distribute Evenly - stacks are divided up across all targets
+- `param_int_2`: Distribution Method^ - Distribute Identically - Each target gets the same number of stacks<br><br>Distribute Evenly - stacks are divided up across all targets
 
   **Valid values:**
 
@@ -530,72 +530,72 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramStatusEffects`: Statuses
+- `param_status_effects`: Statuses
 
-- `paramBool2`: Ignore Dualism
+- `param_bool_2`: Ignore Dualism
 
-- `paramInt`: Divisor^ - How much to divide the attack value by before applying the status effect.
+- `param_int`: Divisor^ - How much to divide the attack value by before applying the status effect.
 
 
 ## CardEffectAddStatusEffectPerMissingHp
 
 ### Parameters
 
-- `paramStatusEffects`: Statuses
+- `param_status_effects`: Statuses
 
 
 ## CardEffectAddStatusEffectPerOtherEffect
 
 ### Parameters
 
-- `paramStatusEffects`: Two Status Effects^ - First: Effect to add. Second: Effect to count. Add the first effect the count of the second effect * mult
+- `param_status_effects`: Two Status Effects^ - First: Effect to add. Second: Effect to count. Add the first effect the count of the second effect * mult
 
-- `paramInt`: Multiplier^ - Multiply the num stacks of the second effect
+- `param_int`: Multiplier^ - Multiply the num stacks of the second effect
 
-- `paramBool`: Only Use Effects on Target^ - When adding the effects together, don't consider the entire room, just the target.
+- `param_bool`: Only Use Effects on Target^ - When adding the effects together, don't consider the entire room, just the target.
 
 
 ## CardEffectAddStatusEffectPerSelfAttack
 
 ### Parameters
 
-- `paramStatusEffects`: Statuses
+- `param_status_effects`: Statuses
 
-- `paramBool2`: Ignore Dualism
+- `param_bool_2`: Ignore Dualism
 
-- `paramInt`: Divisor^ - How much to divide the attack value by before applying the status effect.
+- `param_int`: Divisor^ - How much to divide the attack value by before applying the status effect.
 
 
 ## CardEffectAddStatusToRoomScalingByCasterStatusCount
 
 ### Parameters
 
-- `paramStatusEffects`: Two Status Effects^ - First: Effect to add. Second: Effect to count. Add the first effect the count of the second effect * mult
+- `param_status_effects`: Two Status Effects^ - First: Effect to add. Second: Effect to count. Add the first effect the count of the second effect * mult
 
-- `paramInt`: Multiplier^ - Multiply the num stacks of the second effect
+- `param_int`: Multiplier^ - Multiply the num stacks of the second effect
 
 
 ## CardEffectAddTempCardUpgradeToCardsInHand
 
 ### Parameters
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
 
 ## CardEffectAddTempCardUpgradeToDeckScreenChosenCard
 
 ### Parameters
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
 
 ## CardEffectAddTempCardUpgradeToNextAddedCard
 
 ### Parameters
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
-- `additionalParamInt1`: Upgrade Scaling^ - Optional tweaks to applied upgrade
+- `param_int_3`: Upgrade Scaling^ - Optional tweaks to applied upgrade
 
   **Valid values:**
 
@@ -609,34 +609,34 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
-- `additionalParamInt`: Required Gold^ - Optional Amount of Coin Needed in Order to Apply Upgrade
+- `param_int_2`: Required Gold^ - Optional Amount of Coin Needed in Order to Apply Upgrade
 
 
 ## CardEffectAddTempCardUpgradeToRandomCardInHand
 
 ### Parameters
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
-- `paramCardFilter`: Card Filter
+- `param_card_filter`: Card Filter
 
 
 ## CardEffectAddTempCardUpgradeToSpellsInDeck
 
 ### Parameters
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
 
 ## CardEffectAddTempCardUpgradeToUnits
 
 ### Parameters
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
-- `additionalParamInt1`: Upgrade Lifetime
+- `param_int_3`: Upgrade Lifetime
 
   **Valid values:**
 
@@ -650,11 +650,11 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
-- `paramInt`: Status Count Threshold
+- `param_int`: Status Count Threshold
 
-- `additionalParamInt1`: Upgrade Lifetime
+- `param_int_3`: Upgrade Lifetime
 
   **Valid values:**
 
@@ -663,7 +663,7 @@ _This class has no documented parameters._
   | 0 | TemporaryUntilEndOfBattle |
   | 1 | TemporaryUntilUnitDeath |
 
-- `paramStatusEffects`: Status Effects
+- `param_status_effects`: Status Effects
 
 
 ## CardEffectAddTempSwapStats
@@ -676,14 +676,14 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramBool`: No Count Modifiers Allowed^ - Added trigger ignores effects from artifacts that amplify trigger counts
+- `param_bool`: No Count Modifiers Allowed^ - Added trigger ignores effects from artifacts that amplify trigger counts
 
 
 ## CardEffectAddUnitCard
 
 ### Parameters
 
-- `paramInt`: Target Card Pile
+- `param_int`: Target Card Pile
 
   **Valid values:**
 
@@ -699,26 +699,26 @@ _This class has no documented parameters._
   | 7 | DeckPileRandom |
   | 8 | EatenPile |
 
-- `additionalParamInt`: Num Cards
+- `param_int_2`: Num Cards
 
-- `paramBool`: Permanent
+- `param_bool`: Permanent
 
-- `paramBool2`: Skip Card Add Animation^ - In some situations, playing the card added visuals should not happen
+- `param_bool_2`: Skip Card Add Animation^ - In some situations, playing the card added visuals should not happen
 
-- `paramCardUpgradeData`: Optional Temp Upgrade
+- `param_upgrade`: Optional Temp Upgrade
 
-- `copyModifiersFromSource`: Copy Modifiers From Source
+- `copy_modifiers_from_source`: Copy Modifiers From Source
 
-- `ignoreTemporaryModifiersFromSource`: Ignore Temporary Modifiers From Source
+- `ignore_temporary_modifiers_from_source`: Ignore Temporary Modifiers From Source
 
 
 ## CardEffectAddUpgradeToCurrentCard
 
 ### Parameters
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
-- `additionalParamInt1`: Upgrade Scaling
+- `param_int_3`: Upgrade Scaling
 
   **Valid values:**
 
@@ -732,7 +732,7 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Target Card Pile
+- `param_int`: Target Card Pile
 
   **Valid values:**
 
@@ -748,33 +748,33 @@ _This class has no documented parameters._
   | 7 | DeckPileRandom |
   | 8 | EatenPile |
 
-- `paramBool`: Permanent
+- `param_bool`: Permanent
 
-- `paramCardUpgradeData`: Optional Upgrade
+- `param_upgrade`: Optional Upgrade
 
-- `copyModifiersFromSource`: Copy Modifiers From Source
+- `copy_modifiers_from_source`: Copy Modifiers From Source
 
-- `ignoreTemporaryModifiersFromSource`: Ignore Temporary Modifiers From Source
+- `ignore_temporary_modifiers_from_source`: Ignore Temporary Modifiers From Source
 
 
 ## CardEffectAdjustAbilityCooldown
 
 ### Parameters
 
-- `paramInt`: Cooldown Amount
+- `param_int`: Cooldown Amount
 
-- `paramBool`: Is Amount Absolute^ - If true, sets the cooldown to the amount.  If false, adds the amount to the current cooldown value.
+- `param_bool`: Is Amount Absolute^ - If true, sets the cooldown to the amount.  If false, adds the amount to the current cooldown value.
 
 
 ## CardEffectAdjustAllStatusEffects
 
 ### Parameters
 
-- `paramInt`: Add or Remove Amount^ - All existing status effect stacks will be adjusted by this amount
+- `param_int`: Add or Remove Amount^ - All existing status effect stacks will be adjusted by this amount
 
-- `paramBool`: Require Valid Targets^ - If TRUE, there must be at least one valid target in order to cast
+- `param_bool`: Require Valid Targets^ - If TRUE, there must be at least one valid target in order to cast
 
-- `additionalParamInt`: Status Effect Filter^ - Which Status Effects can be affected
+- `param_int_2`: Status Effect Filter^ - Which Status Effects can be affected
 
   **Valid values:**
 
@@ -783,133 +783,133 @@ _This class has no documented parameters._
   | 0 | AnyInStatusEffectParamList |
   | 1 | AnyFlaggedIsPropagatable |
 
-- `paramStatusEffects`: Affected Status Effects^ - Only Status Effects in this list will be affected<br><br>Note: Only valid if 'Status Effect Filter = AnyInStatusEffectParamList'
+- `param_status_effects`: Affected Status Effects^ - Only Status Effects in this list will be affected<br><br>Note: Only valid if 'Status Effect Filter = AnyInStatusEffectParamList'
 
 
 ## CardEffectAdjustCorruption
 
 ### Parameters
 
-- `paramInt`: Corruption Amount^ - -1 means fill to max (when adding) or remove all (when removing)
+- `param_int`: Corruption Amount^ - -1 means fill to max (when adding) or remove all (when removing)
 
-- `paramBool`: Add Amount^ - If true, adds corruption.  If false, removes corruption.
+- `param_bool`: Add Amount^ - If true, adds corruption.  If false, removes corruption.
 
 
 ## CardEffectAdjustDragonsHoard
 
 ### Parameters
 
-- `paramInt`: Dragons Hoard Amount^ - Can be negative
+- `param_int`: Dragons Hoard Amount^ - Can be negative
 
-- `useIntRange`: Use Range For Dragons Hoard Amount
+- `use_int_range`: Use Range For Dragons Hoard Amount
 
-- `paramMinInt`: Min Dragons Hoard Amount^ - Can be negative
+- `param_min_int`: Min Dragons Hoard Amount^ - Can be negative
 
-- `paramMaxInt`: Max Dragons Hoard Amount^ - Can be negative
+- `param_max_int`: Max Dragons Hoard Amount^ - Can be negative
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
 
 ## CardEffectAdjustDragonsHoardPerStatusEffect
 
 ### Parameters
 
-- `paramStatusEffects`: Status Effect^ - The status effect that triggers the award.
+- `param_status_effects`: Status Effect^ - The status effect that triggers the award.
 
-- `paramInt`: Dragons Hoard Multiplier^ - The count of Dragon's Hoard to award per award instance.
+- `param_int`: Dragons Hoard Multiplier^ - The count of Dragon's Hoard to award per award instance.
 
 
 ## CardEffectAdjustEnergy
 
 ### Parameters
 
-- `paramInt`: Energy Amount^ - Can be negative
+- `param_int`: Energy Amount^ - Can be negative
 
-- `useIntRange`: Use Range For Energy Amount
+- `use_int_range`: Use Range For Energy Amount
 
-- `paramMinInt`: Min Energy Amount^ - Can be negative
+- `param_min_int`: Min Energy Amount^ - Can be negative
 
-- `paramMaxInt`: Max Energy Amount^ - Can be negative
+- `param_max_int`: Max Energy Amount^ - Can be negative
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
 
 ## CardEffectAdjustForgePoints
 
 ### Parameters
 
-- `paramInt`: Forge Point Amount^ - Can be negative
+- `param_int`: Forge Point Amount^ - Can be negative
 
-- `useIntRange`: Use Range For Forge Point Amount
+- `use_int_range`: Use Range For Forge Point Amount
 
-- `paramMinInt`: Min Forge Point Amount^ - Can be negative
+- `param_min_int`: Min Forge Point Amount^ - Can be negative
 
-- `paramMaxInt`: Max Forge Point Amount^ - Can be negative
+- `param_max_int`: Max Forge Point Amount^ - Can be negative
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
 
 ## CardEffectAdjustMaxHealth
 
 ### Parameters
 
-- `paramInt`: Health Amount
+- `param_int`: Health Amount
 
-- `useIntRange`: Use Range For Health Amount
+- `use_int_range`: Use Range For Health Amount
 
-- `paramMinInt`: Min Health Amount
+- `param_min_int`: Min Health Amount
 
-- `paramMaxInt`: Max Health Amount
+- `param_max_int`: Max Health Amount
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
-- `paramBool`: Bind to Parent Upgrade^ - Used if this is on a room/equipment and we want the max health to drop when that room/equipment is removed.
+- `param_bool`: Bind to Parent Upgrade^ - Used if this is on a room/equipment and we want the max health to drop when that room/equipment is removed.
 
 
 ## CardEffectAdjustRoomCapacity
 
 ### Parameters
 
-- `paramInt`: Capacity Amount
+- `param_int`: Capacity Amount
 
-- `paramBool`: Only Trigger If No Enemies^ - If enabled, this effect will only occur if there are no hero units in the room.
+- `param_bool`: Only Trigger If No Enemies^ - If enabled, this effect will only occur if there are no hero units in the room.
 
 
 ## CardEffectAdjustRoomMaxCorruption
 
 ### Parameters
 
-- `paramInt`: Corruption Amount
+- `param_int`: Corruption Amount
 
 
 ## CardEffectAdvanceMoonPhase
 
 ### Parameters
 
-- `paramInt`: Amount
+- `param_int`: Amount
 
 
 ## CardEffectApplyForgePointsToUnit
 
 ### Parameters
 
-- `paramSubtype`: Target Subtype
+- `param_subtype`: Target Subtype
 
 
 ## CardEffectAttachEquipment
 
 ### Parameters
 
-- `paramCardUpgradeData`: Upgrade
+- `param_upgrade`: Upgrade
 
 
 ## CardEffectAttachTrainRoomAttachment
 
 ### Parameters
 
-- `paramCardUpgradeData`: Upgrade
+- `param_upgrade`: Upgrade
 
-- `additionalParamInt`: Attachment Type^ - Default/Embedded = 1 per Room (Embedded cannot be replaced)
+- `param_int_2`: Attachment Type^ - Default/Embedded = 1 per Room (Embedded cannot be replaced)
 
   **Valid values:**
 
@@ -923,66 +923,66 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramBool`: Require Equipment
+- `param_bool`: Require Equipment
 
 
 ## CardEffectAttackWithUnit
 
 ### Parameters
 
-- `paramBool`: Require Equipment
+- `param_bool`: Require Equipment
 
-- `paramBool2`: Use Selected Room^ - FALSE - Use Attackers Current Room
+- `param_bool_2`: Use Selected Room^ - FALSE - Use Attackers Current Room
 
 
 ## CardEffectBalatroConvertCard
 
 ### Parameters
 
-- `paramCardData`: Destination Card
+- `param_card`: Destination Card
 
-- `paramInt`: Number of Cards
+- `param_int`: Number of Cards
 
 
 ## CardEffectBuffDamage
 
 ### Parameters
 
-- `paramInt`: Buff Amount
+- `param_int`: Buff Amount
 
-- `useIntRange`: Use Range For Buff Amount
+- `use_int_range`: Use Range For Buff Amount
 
-- `paramMinInt`: Min Buff Amount
+- `param_min_int`: Min Buff Amount
 
-- `paramMaxInt`: Max Buff Amount
+- `param_max_int`: Max Buff Amount
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
 
 ## CardEffectBuffEquipment
 
 ### Parameters
 
-- `paramCardUpgradeData`: Upgrade
+- `param_upgrade`: Upgrade
 
-- `paramBool`: Scale Upgrade^ - When applied a second time, scale upgrade instead of applying a new one
+- `param_bool`: Scale Upgrade^ - When applied a second time, scale upgrade instead of applying a new one
 
 
 ## CardEffectBuffMaxHealth
 
 ### Parameters
 
-- `paramInt`: Buff Amount
+- `param_int`: Buff Amount
 
-- `useIntRange`: Use Range For Buff Amount
+- `use_int_range`: Use Range For Buff Amount
 
-- `paramMinInt`: Min Buff Amount
+- `param_min_int`: Min Buff Amount
 
-- `paramMaxInt`: Max Buff Amount
+- `param_max_int`: Max Buff Amount
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
-- `additionalParamInt1`: Upgrade Lifetime
+- `param_int_3`: Upgrade Lifetime
 
   **Valid values:**
 
@@ -996,14 +996,14 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Bump Amount
+- `param_int`: Bump Amount
 
 
 ## CardEffectChooseDiscard
 
 ### Parameters
 
-- `paramInt`: Discard Mode
+- `param_int`: Discard Mode
 
   **Valid values:**
 
@@ -1014,7 +1014,7 @@ _This class has no documented parameters._
   | 2 | ConsumeOthers |
   | 3 | ConsumeAndForge |
 
-- `additionalParamInt`: Effect Condition^ - Requirement in order for this effect to trigger
+- `param_int_2`: Effect Condition^ - Requirement in order for this effect to trigger
 
   **Valid values:**
 
@@ -1023,226 +1023,226 @@ _This class has no documented parameters._
   | 0 | MustHaveValidCardTargets |
   | 5 | None |
 
-- `paramBool`: Exclude Ephemeral Copies of this Card^ - Optionally don't let the player choose to discard Ephemeral copies made via Upgrades, Artifacts, etc
+- `param_bool`: Exclude Ephemeral Copies of this Card^ - Optionally don't let the player choose to discard Ephemeral copies made via Upgrades, Artifacts, etc
 
-- `paramBool2`: Get Ember For Cost^ - Optionally gain ember equal to the cost of the card
+- `param_bool_2`: Get Ember For Cost^ - Optionally gain ember equal to the cost of the card
 
-- `paramCardPool`: Pool For Replacement Card
+- `param_card_pool`: Pool For Replacement Card
 
-- `paramBool3`: Replacement Must Be Similar
+- `param_bool_3`: Replacement Must Be Similar
 
 
 ## CardEffectCopyCardUpgradesToUnits
 
 ### Parameters
 
-- `paramFloat`: Multiplier
+- `param_float`: Multiplier
 
-- `paramBool`: Copy Positive Status Effects
+- `param_bool`: Copy Positive Status Effects
 
 
 ## CardEffectCopyUnits
 
 ### Parameters
 
-- `paramInt`: Num Copies Of Each Unit
+- `param_int`: Num Copies Of Each Unit
 
-- `paramBool`: Copy Hero Stats^ - Only applies when copying hero units - copies status effects after spawning a new unit.
+- `param_bool`: Copy Hero Stats^ - Only applies when copying hero units - copies status effects after spawning a new unit.
 
 
 ## CardEffectCraftSpike
 
 ### Parameters
 
-- `paramInt`: Num Choices
+- `param_int`: Num Choices
 
-- `additionalParamInt`: Options per Choice
+- `param_int_2`: Options per Choice
 
 
 ## CardEffectCreateCopyOfCardPlayedLastTurn
 
 ### Parameters
 
-- `paramCardFilter`: Card Filter
+- `param_card_filter`: Card Filter
 
-- `paramCardUpgradeData`: Card Upgrade^ - Optional upgrade to apply to the new card copy
+- `param_upgrade`: Card Upgrade^ - Optional upgrade to apply to the new card copy
 
 
 ## CardEffectDamage
 
 ### Parameters
 
-- `paramInt`: Damage Amount
+- `param_int`: Damage Amount
 
-- `useIntRange`: Use Range For Damage Amount
+- `use_int_range`: Use Range For Damage Amount
 
-- `paramMinInt`: Min Damage Amount
+- `param_min_int`: Min Damage Amount
 
-- `paramMaxInt`: Max Damage Amount
+- `param_max_int`: Max Damage Amount
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
-- `useStatusEffectStackMultiplier`: Use Status Effect Stack Multiplier^ - Enable status effect stack multiplier.
+- `use_status_effect_multiplier`: Use Status Effect Stack Multiplier^ - Enable status effect stack multiplier.
 
-- `statusEffectStackMultiplier`: Status Effect Stack Multiplier^ - Multiply the damage amount by the number of this type of status effect the target has.
+- `status_effect_multiplier`: Status Effect Stack Multiplier^ - Multiply the damage amount by the number of this type of status effect the target has.
 
 
 ## CardEffectDamageByPercentRemainingHealth
 
 ### Parameters
 
-- `paramInt`: Damage By Percent
+- `param_int`: Damage By Percent
 
-- `useIntRange`: Use Range For Damage By Percent
+- `use_int_range`: Use Range For Damage By Percent
 
-- `paramMinInt`: Min Damage By Percent
+- `param_min_int`: Min Damage By Percent
 
-- `paramMaxInt`: Max Damage By Percent
+- `param_max_int`: Max Damage By Percent
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
-- `paramBool`: Round Up
+- `param_bool`: Round Up
 
 
 ## CardEffectDamageByUnitsKilled
 
 ### Parameters
 
-- `paramInt`: Damage Multiplier
+- `param_int`: Damage Multiplier
 
-- `useIntRange`: Use Range For Damage Multiplier
+- `use_int_range`: Use Range For Damage Multiplier
 
-- `paramMinInt`: Min Damage Multiplier
+- `param_min_int`: Min Damage Multiplier
 
-- `paramMaxInt`: Max Damage Multiplier
+- `param_max_int`: Max Damage Multiplier
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
-- `paramStr`: Subtype
+- `param_str`: Subtype
 
 
 ## CardEffectDamagePerHp
 
 ### Parameters
 
-- `paramInt`: Damage Multiplier
+- `param_int`: Damage Multiplier
 
-- `useIntRange`: Use Range For Damage Multiplier
+- `use_int_range`: Use Range For Damage Multiplier
 
-- `paramMinInt`: Min Damage Multiplier
+- `param_min_int`: Min Damage Multiplier
 
-- `paramMaxInt`: Max Damage Multiplier
+- `param_max_int`: Max Damage Multiplier
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
-- `paramBool`: Damage last attacker
+- `param_bool`: Damage last attacker
 
-- `paramBool2`: Include armor
+- `param_bool_2`: Include armor
 
 
 ## CardEffectDamagePerSourceAttack
 
 ### Parameters
 
-- `paramBool`: Use Card Traits not Attacker Traits^ - TRUE - Only Bonus Traits authored on this card will be considered<br><br>FALSE - Only Bonus Traits authored on the Attacker will be considered
+- `param_bool`: Use Card Traits not Attacker Traits^ - TRUE - Only Bonus Traits authored on this card will be considered<br><br>FALSE - Only Bonus Traits authored on the Attacker will be considered
 
-- `paramInt`: Damage Multiplier
+- `param_int`: Damage Multiplier
 
-- `useIntRange`: Use Range For Damage Multiplier
+- `use_int_range`: Use Range For Damage Multiplier
 
-- `paramMinInt`: Min Damage Multiplier
+- `param_min_int`: Min Damage Multiplier
 
-- `paramMaxInt`: Max Damage Multiplier
+- `param_max_int`: Max Damage Multiplier
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
 
 ## CardEffectDamagePerTargetAttack
 
 ### Parameters
 
-- `paramInt`: Damage Multiplier
+- `param_int`: Damage Multiplier
 
-- `useIntRange`: Use Range For Damage Multiplier
+- `use_int_range`: Use Range For Damage Multiplier
 
-- `paramMinInt`: Min Damage Multiplier
+- `param_min_int`: Min Damage Multiplier
 
-- `paramMaxInt`: Max Damage Multiplier
+- `param_max_int`: Max Damage Multiplier
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
 
 ## CardEffectDamageWithTrample
 
 ### Parameters
 
-- `paramInt`: Damage Amount
+- `param_int`: Damage Amount
 
-- `useIntRange`: Use Range For Damage Amount
+- `use_int_range`: Use Range For Damage Amount
 
-- `paramMinInt`: Min Damage Amount
+- `param_min_int`: Min Damage Amount
 
-- `paramMaxInt`: Max Damage Amount
+- `param_max_int`: Max Damage Amount
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
-- `useStatusEffectStackMultiplier`: Use Status Effect Stack Multiplier^ - Enable status effect stack multiplier.
+- `use_status_effect_multiplier`: Use Status Effect Stack Multiplier^ - Enable status effect stack multiplier.
 
-- `statusEffectStackMultiplier`: Status Effect Stack Multiplier^ - Multiply the damage amount by the number of this type of status effect the target has.
+- `status_effect_multiplier`: Status Effect Stack Multiplier^ - Multiply the damage amount by the number of this type of status effect the target has.
 
 
 ## CardEffectDebuffDamage
 
 ### Parameters
 
-- `paramInt`: Debuff Amount
+- `param_int`: Debuff Amount
 
-- `useIntRange`: Use Range For Debuff Amount
+- `use_int_range`: Use Range For Debuff Amount
 
-- `paramMinInt`: Min Debuff Amount
+- `param_min_int`: Min Debuff Amount
 
-- `paramMaxInt`: Max Debuff Amount
+- `param_max_int`: Max Debuff Amount
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
 
 ## CardEffectDebuffMaxHealth
 
 ### Parameters
 
-- `paramInt`: Debuff Amount
+- `param_int`: Debuff Amount
 
-- `useIntRange`: Use Range For Debuff Amount
+- `use_int_range`: Use Range For Debuff Amount
 
-- `paramMinInt`: Min Debuff Amount
+- `param_min_int`: Min Debuff Amount
 
-- `paramMaxInt`: Max Debuff Amount
+- `param_max_int`: Max Debuff Amount
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
 
 ## CardEffectDespawnCharacter
 
 ### Parameters
 
-- `paramInt`: Despawn Counter^ - Must be >= 1
+- `param_int`: Despawn Counter^ - Must be >= 1
 
-- `useIntRange`: Use Range For Despawn Counter
+- `use_int_range`: Use Range For Despawn Counter
 
-- `paramMinInt`: Min Despawn Counter
+- `param_min_int`: Min Despawn Counter
 
-- `paramMaxInt`: Max Despawn Counter
+- `param_max_int`: Max Despawn Counter
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
-- `paramBool`: Respect Disable Character Despawns Effect
+- `param_bool`: Respect Disable Character Despawns Effect
 
 
 ## CardEffectDiscardHand
 
 ### Parameters
 
-- `paramInt`: Discard Mode
+- `param_int`: Discard Mode
 
   **Valid values:**
 
@@ -1256,102 +1256,102 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Num Cards^ - If -1, draw to max starting hand
+- `param_int`: Num Cards^ - If -1, draw to max starting hand
 
-- `useIntRange`: Use Range For Num Cards
+- `use_int_range`: Use Range For Num Cards
 
-- `paramMinInt`: Min Num Cards
+- `param_min_int`: Min Num Cards
 
-- `paramMaxInt`: Max Num Cards
+- `param_max_int`: Max Num Cards
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
 
 ## CardEffectDrawAdditionalNextTurn
 
 ### Parameters
 
-- `paramInt`: Num Cards
+- `param_int`: Num Cards
 
-- `useIntRange`: Use Range For Num Cards
+- `use_int_range`: Use Range For Num Cards
 
-- `paramMinInt`: Min Num Cards
+- `param_min_int`: Min Num Cards
 
-- `paramMaxInt`: Max Num Cards
+- `param_max_int`: Max Num Cards
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
-- `paramCardUpgradeData`: Optional Card Upgrade^ - Applied to additional cards drawn for the next hand
+- `param_upgrade`: Optional Card Upgrade^ - Applied to additional cards drawn for the next hand
 
 
 ## CardEffectDrawOrAddBattleCard
 
 ### Parameters
 
-- `paramInt`: Num Cards
+- `param_int`: Num Cards
 
-- `paramCardPool`: Card Pool
+- `param_card_pool`: Card Pool
 
-- `paramCardFilter`: Card Filter (Optional)
+- `param_card_filter`: Card Filter (Optional)
 
-- `filterBasedOnMainSubClass`: Filter Based On Main/Sub Class
+- `filter_based_on_main_sub_class`: Filter Based On Main/Sub Class
 
-- `paramCardUpgradeData`: Upgrade (Optional)
+- `param_upgrade`: Upgrade (Optional)
 
-- `paramBool`: Require Space In Hand^ - If enabled, will check if the player's hand is full
+- `param_bool`: Require Space In Hand^ - If enabled, will check if the player's hand is full
 
-- `paramCardData`: Optional Card to Add^ - If enabled, will add the specified card in hand instead of adding a random card from the CardPool.
+- `param_card`: Optional Card to Add^ - If enabled, will add the specified card in hand instead of adding a random card from the CardPool.
 
 
 ## CardEffectDrawType
 
 ### Parameters
 
-- `paramInt`: Num Cards
+- `param_int`: Num Cards
 
-- `useIntRange`: Use Range For Num Cards
+- `use_int_range`: Use Range For Num Cards
 
-- `paramMinInt`: Min Num Cards
+- `param_min_int`: Min Num Cards
 
-- `paramMaxInt`: Max Num Cards
+- `param_max_int`: Max Num Cards
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
-- `paramCardFilter`: Card Filter^ - Optional. If one is defined it will supercede other card type checking
+- `param_card_filter`: Card Filter^ - Optional. If one is defined it will supercede other card type checking
 
-- `paramCardFilterSecondary`: Secondary Card Filter^ - Optional. Only used if there is a primary card filter and it failed to find a match
+- `param_card_filter_2`: Secondary Card Filter^ - Optional. Only used if there is a primary card filter and it failed to find a match
 
 
 ## CardEffectDuplicateCardInHand
 
 ### Parameters
 
-- `paramCardFilter`: Card Filter
+- `param_card_filter`: Card Filter
 
-- `paramCardUpgradeData`: Card Upgrade^ - Optional upgrade to apply to the new card copy
+- `param_upgrade`: Card Upgrade^ - Optional upgrade to apply to the new card copy
 
 
 ## CardEffectEnchant
 
 ### Parameters
 
-- `paramStatusEffects`: Status Effect^ - If more than one provided, chooses one at random
+- `param_status_effects`: Status Effect^ - If more than one provided, chooses one at random
 
-- `useStatusEffectStackMultiplier`: Use Status Effect Stack Multiplier^ - Multiply the number of stacks added by the number of this type of status effect the target already has.
+- `use_status_effect_multiplier`: Use Status Effect Stack Multiplier^ - Multiply the number of stacks added by the number of this type of status effect the target already has.
 
 
 ## CardEffectFeederRules
 
 ### Parameters
 
-- `paramBool`: Force Feeder Unit To Be Self^ - The feeder unit will be overriden to be the owner of this effect.
+- `param_bool`: Force Feeder Unit To Be Self^ - The feeder unit will be overriden to be the owner of this effect.
 
 
 ## CardEffectFloorRearrange
 
 ### Parameters
 
-- `paramInt`: Rearrange Destination
+- `param_int`: Rearrange Destination
 
   **Valid values:**
 
@@ -1378,13 +1378,13 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Forge Count^ - Number of times to apply the Forge Upgrade
+- `param_int`: Forge Count^ - Number of times to apply the Forge Upgrade
 
-- `paramCardUpgradeData`: Forge Upgrade
+- `param_upgrade`: Forge Upgrade
 
-- `paramCardFilter`: Optional Card Filter^ - Used to filter out Forge card targets.<br><br>Filters on the Forge upgrade itself will also be checked.
+- `param_card_filter`: Optional Card Filter^ - Used to filter out Forge card targets.<br><br>Filters on the Forge upgrade itself will also be checked.
 
-- `additionalParamInt`: Forge Target Mode^ - How valid Hand/Deck Pile cards should be targeted
+- `param_int_2`: Forge Target Mode^ - How valid Hand/Deck Pile cards should be targeted
 
   **Valid values:**
 
@@ -1397,7 +1397,7 @@ _This class has no documented parameters._
   | 4 | AllInHandAndDeck |
   | 5 | AdjustForgePoints |
 
-- `additionalParamInt1`: Upgrade Lifetime
+- `param_int_3`: Upgrade Lifetime
 
   **Valid values:**
 
@@ -1406,14 +1406,14 @@ _This class has no documented parameters._
   | 0 | TemporaryUntilEndOfBattle |
   | 1 | Permanent |
 
-- `paramCardData`: Optional Card to Add^ - Add the specified card to hand when no other cards are available.
+- `param_card`: Optional Card to Add^ - Add the specified card to hand when no other cards are available.
 
 
 ## CardEffectFreezeAllCards
 
 ### Parameters
 
-- `paramCardFilter`: Card Filter
+- `param_card_filter`: Card Filter
 
 
 ## CardEffectFreezeCard
@@ -1432,245 +1432,245 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Energy Amount^ - Must be positive
+- `param_int`: Energy Amount^ - Must be positive
 
-- `useIntRange`: Use Range For Energy Amount
+- `use_int_range`: Use Range For Energy Amount
 
-- `paramMinInt`: Min Energy Amount^ - Must be positive
+- `param_min_int`: Min Energy Amount^ - Must be positive
 
-- `paramMaxInt`: Max Energy Amount^ - Must be positive
+- `param_max_int`: Max Energy Amount^ - Must be positive
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
-- `paramBool`: Allow Only During Monster Turn
+- `param_bool`: Allow Only During Monster Turn
 
 
 ## CardEffectGainEnergyEveryTurn
 
 ### Parameters
 
-- `paramInt`: Energy Amount^ - Must be positive
+- `param_int`: Energy Amount^ - Must be positive
 
-- `useIntRange`: Use Range For Energy Amount
+- `use_int_range`: Use Range For Energy Amount
 
-- `paramMinInt`: Min Energy Amount^ - Must be positive
+- `param_min_int`: Min Energy Amount^ - Must be positive
 
-- `paramMaxInt`: Max Energy Amount^ - Must be positive
+- `param_max_int`: Max Energy Amount^ - Must be positive
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
 
 ## CardEffectGainEnergyNextTurn
 
 ### Parameters
 
-- `paramInt`: Energy Amount^ - Must be positive
+- `param_int`: Energy Amount^ - Must be positive
 
-- `useIntRange`: Use Range For Energy Amount
+- `use_int_range`: Use Range For Energy Amount
 
-- `paramMinInt`: Min Energy Amount^ - Must be positive
+- `param_min_int`: Min Energy Amount^ - Must be positive
 
-- `paramMaxInt`: Max Energy Amount^ - Must be positive
+- `param_max_int`: Max Energy Amount^ - Must be positive
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
 
 ## CardEffectGrantEquipmentFromPool
 
 ### Parameters
 
-- `paramCardPool`: Card Pool
+- `param_card_pool`: Card Pool
 
 
 ## CardEffectHeal
 
 ### Parameters
 
-- `paramInt`: Heal Amount
+- `param_int`: Heal Amount
 
-- `useIntRange`: Use Range For Heal Amount
+- `use_int_range`: Use Range For Heal Amount
 
-- `paramMinInt`: Min Heal Amount
+- `param_min_int`: Min Heal Amount
 
-- `paramMaxInt`: Max Heal Amount
+- `param_max_int`: Max Heal Amount
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
 
 ## CardEffectHealAndDamageRelative
 
 ### Parameters
 
-- `paramInt`: Heal Amount
+- `param_int`: Heal Amount
 
-- `additionalParamInt`: Damage Multiplier
+- `param_int_2`: Damage Multiplier
 
-- `useIntRange`: Use Range For Heal Amount
+- `use_int_range`: Use Range For Heal Amount
 
-- `paramMinInt`: Min Heal Amount
+- `param_min_int`: Min Heal Amount
 
-- `paramMaxInt`: Max Heal Amount
+- `param_max_int`: Max Heal Amount
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
 
 ## CardEffectHealAndHealFriendly
 
 ### Parameters
 
-- `paramInt`: Heal Amount
+- `param_int`: Heal Amount
 
-- `useIntRange`: Use Range For Heal Amount
+- `use_int_range`: Use Range For Heal Amount
 
-- `paramMinInt`: Min Heal Amount
+- `param_min_int`: Min Heal Amount
 
-- `paramMaxInt`: Max Heal Amount
+- `param_max_int`: Max Heal Amount
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
 
 ## CardEffectHealAndOverheal
 
 ### Parameters
 
-- `paramInt`: Heal Amount
+- `param_int`: Heal Amount
 
-- `useIntRange`: Use Range For Heal Amount
+- `use_int_range`: Use Range For Heal Amount
 
-- `paramMinInt`: Min Heal Amount
+- `param_min_int`: Min Heal Amount
 
-- `paramMaxInt`: Max Heal Amount
+- `param_max_int`: Max Heal Amount
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
-- `paramStatusEffects`: Overheal Status Effects
+- `param_status_effects`: Overheal Status Effects
 
-- `additionalParamInt`: Overheal Bonus Attack Multiplier
+- `param_int_2`: Overheal Bonus Attack Multiplier
 
-- `additionalParamInt1`: Overheal Bonus Max Health Multiplier
+- `param_int_3`: Overheal Bonus Max Health Multiplier
 
 
 ## CardEffectHealPyrePerEmberCost
 
 ### Parameters
 
-- `paramInt`: Heal Amount
+- `param_int`: Heal Amount
 
-- `paramBool`: Allow Trait Scaling^ - Whether Traits that scale Train Heals should be considered
+- `param_bool`: Allow Trait Scaling^ - Whether Traits that scale Train Heals should be considered
 
 
 ## CardEffectHealTrain
 
 ### Parameters
 
-- `paramInt`: Heal Amount
+- `param_int`: Heal Amount
 
-- `paramBool`: Allow Trait Scaling^ - Whether Traits that scale Train Heals should be considered
+- `param_bool`: Allow Trait Scaling^ - Whether Traits that scale Train Heals should be considered
 
 
 ## CardEffectKill
 
 ### Parameters
 
-- `paramSubtype`: Target Subtype
+- `param_subtype`: Target Subtype
 
-- `paramBool3`: Should Fail With No Valid Targets
+- `param_bool_3`: Should Fail With No Valid Targets
 
 
 ## CardEffectMergeEquipment
 
 ### Parameters
 
-- `paramRewardData`: Reward Data
+- `param_reward`: Reward Data
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
 
 ## CardEffectMix
 
 ### Parameters
 
-- `paramInt`: Amount
+- `param_int`: Amount
 
-- `paramCardPool`: Elixir Pool
+- `param_card_pool`: Elixir Pool
 
 
 ## CardEffectMixRandom
 
 ### Parameters
 
-- `paramInt`: Amount
+- `param_int`: Amount
 
-- `paramCardPool`: Elixir Pool
+- `param_card_pool`: Elixir Pool
 
-- `additionalParamInt`: Num Choices
+- `param_int_2`: Num Choices
 
 
 ## CardEffectModifyCardCost
 
 ### Parameters
 
-- `paramInt`: Increase Cost Amount^ - If negative, decreases cost
+- `param_int`: Increase Cost Amount^ - If negative, decreases cost
 
 
 ## CardEffectModifyInkVariable
 
 ### Parameters
 
-- `paramStr`: Variable Name
+- `param_str`: Variable Name
 
-- `paramInt`: Increase Value Amount
+- `param_int`: Increase Value Amount
 
 
 ## CardEffectMultiplyAllPositiveStatusEffects
 
 ### Parameters
 
-- `paramInt`: Multiplier
+- `param_int`: Multiplier
 
 
 ## CardEffectMultiplyAllStatusEffects
 
 ### Parameters
 
-- `paramInt`: Multiplier
+- `param_int`: Multiplier
 
 
 ## CardEffectMultiplyCorruption
 
 ### Parameters
 
-- `paramInt`: Multiplier
+- `param_int`: Multiplier
 
 
 ## CardEffectMultiplyStatusEffect
 
 ### Parameters
 
-- `paramStatusEffects`: Status Effect^ - If more than one provided, chooses one of them at random
+- `param_status_effects`: Status Effect^ - If more than one provided, chooses one of them at random
 
-- `useStatusEffectStackMultiplier`: Use Status Effect Stack Multiplier^ - Multiply the number of stacks added by the number of this type of status effect the target already has.
+- `use_status_effect_multiplier`: Use Status Effect Stack Multiplier^ - Multiply the number of stacks added by the number of this type of status effect the target already has.
 
-- `paramInt`: Chance To Apply Effect^ - If 1-99, the chance to apply. If 0 or >= 100, always will apply
+- `param_int`: Chance To Apply Effect^ - If 1-99, the chance to apply. If 0 or >= 100, always will apply
 
-- `useIntRange`: Use Range For Chance
+- `use_int_range`: Use Range For Chance
 
-- `paramMinInt`: Min Chance To Apply Effect^ - If 1-99, the chance to apply. If 0 or >= 100, always will apply
+- `param_min_int`: Min Chance To Apply Effect^ - If 1-99, the chance to apply. If 0 or >= 100, always will apply
 
-- `paramMaxInt`: Max Chance To Apply Effect^ - If 1-99, the chance to apply. If 0 or >= 100, always will apply
+- `param_max_int`: Max Chance To Apply Effect^ - If 1-99, the chance to apply. If 0 or >= 100, always will apply
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
 
 ## CardEffectNULL
 
 ### Parameters
 
-- `paramBool`: Ignore Targeting
+- `param_bool`: Ignore Targeting
 
-- `paramInt`: Not actually used for anything, just for the substitution text.
+- `param_int`: Not actually used for anything, just for the substitution text.
 
-- `additionalParamInt`: Target Forwarding^ - Optionally pass target collected by this CardEffect to other CardEffects listed on card
+- `param_int_2`: Target Forwarding^ - Optionally pass target collected by this CardEffect to other CardEffects listed on card
 
   **Valid values:**
 
@@ -1679,35 +1679,35 @@ _This class has no documented parameters._
   | 0 | None |
   | 1 | ForwardAsSelfTarget |
 
-- `paramBool2`: Targetless^ - Doesn't need any targets. Used to play VFX in room for scourge cards.
+- `param_bool_2`: Targetless^ - Doesn't need any targets. Used to play VFX in room for scourge cards.
 
 
 ## CardEffectPayCostWithPyreHealth
 
 ### Parameters
 
-- `paramInt`: Damage Reduction
+- `param_int`: Damage Reduction
 
 
 ## CardEffectPermanentlyAdjustMaxPyreHealth
 
 ### Parameters
 
-- `paramInt`: Increase Pyre Health Amount
+- `param_int`: Increase Pyre Health Amount
 
 
 ## CardEffectPermanentlyAdjustPyreAttack
 
 ### Parameters
 
-- `paramInt`: Increase Pyre Attack
+- `param_int`: Increase Pyre Attack
 
 
 ## CardEffectPlayUnitTrigger
 
 ### Parameters
 
-- `paramTrigger`: Trigger
+- `param_trigger`: Trigger
 
 
 ## CardEffectPurgeUnitOnDeath
@@ -1720,60 +1720,60 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramInt`: Damage Amount
+- `param_int`: Damage Amount
 
-- `useIntRange`: Use Range For Damage Amount
+- `use_int_range`: Use Range For Damage Amount
 
-- `paramMinInt`: Min Damage Amount
+- `param_min_int`: Min Damage Amount
 
-- `paramMaxInt`: Max Damage Amount
+- `param_max_int`: Max Damage Amount
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
-- `useStatusEffectStackMultiplier`: Use Status Effect Stack Multiplier^ - Multiply the damage amount by the number of this type of status effect the target has.
+- `use_status_effect_multiplier`: Use Status Effect Stack Multiplier^ - Multiply the damage amount by the number of this type of status effect the target has.
 
 
 ## CardEffectRandomDiscard
 
 ### Parameters
 
-- `paramInt`: Num Cards To Discard
+- `param_int`: Num Cards To Discard
 
-- `useIntRange`: Use Range For Num Cards To Discard
+- `use_int_range`: Use Range For Num Cards To Discard
 
-- `paramMinInt`: Min Num Cards To Discard
+- `param_min_int`: Min Num Cards To Discard
 
-- `paramMaxInt`: Max Num Cards To Discard
+- `param_max_int`: Max Num Cards To Discard
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
 
 ## CardEffectRecruit
 
 ### Parameters
 
-- `paramCharacterDataPool`: Character Data Pool^ - Chooses one of these at random to spawn
+- `param_character_pool`: Character Data Pool^ - Chooses one of these at random to spawn
 
 
 ## CardEffectRecursion
 
 ### Parameters
 
-- `paramCardUpgradeData`: Upgrade Data
+- `param_upgrade`: Upgrade Data
 
-- `paramStr`: Instructions Loc Key (Optional)^ - For card selection mode ChooseToHand or ChooseToDeck, instructions for the choose card screen. If empty, ScreenDeck_Select_CardEffectRecursion is used.
+- `param_str`: Instructions Loc Key (Optional)^ - For card selection mode ChooseToHand or ChooseToDeck, instructions for the choose card screen. If empty, ScreenDeck_Select_CardEffectRecursion is used.
 
-- `paramInt`: Num Cards To Draw^ - For card selection mode RandomToHand or RandomToDeck, the number of cards to draw.  For RandomToRoom, the number of monsters to spawn.
+- `param_int`: Num Cards To Draw^ - For card selection mode RandomToHand or RandomToDeck, the number of cards to draw.  For RandomToRoom, the number of monsters to spawn.
 
-- `paramCardFilter`: Card Filter
+- `param_card_filter`: Card Filter
 
-- `paramBool`: Requires Room In Hand
+- `param_bool`: Requires Room In Hand
 
-- `paramBool2`: Disallow Overflow To Draw Pile
+- `param_bool_2`: Disallow Overflow To Draw Pile
 
-- `targetCardSelectionMode`: Card selection mode
+- `target_card_selection_mode`: Card selection mode
 
-- `additionalParamInt`: No Cards Error Message^ - The error message to use when no cards are available to draw
+- `param_int_2`: No Cards Error Message^ - The error message to use when no cards are available to draw
 
   **Valid values:**
 
@@ -1808,16 +1808,16 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramBool`: Permanent
+- `param_bool`: Permanent
 
-- `paramRelicData`: Skip if Relic Active
+- `param_relic`: Skip if Relic Active
 
 
 ## CardEffectRemoveAllStatusEffects
 
 ### Parameters
 
-- `paramInt`: Status Effect Type
+- `param_int`: Status Effect Type
 
   **Valid values:**
 
@@ -1828,7 +1828,7 @@ _This class has no documented parameters._
   | 2 | Persistent |
   | 3 | Ability |
 
-- `paramBool`: Remove Half
+- `param_bool`: Remove Half
 
 
 ## CardEffectRemoveEquipment
@@ -1841,32 +1841,32 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramStatusEffects`: Status Effect To Remove
+- `param_status_effects`: Status Effect To Remove
 
-- `disallowStatusEffectStackModifiers`: Disallow Status Effect Stack Modifiers^ - Ignore bonus stack count effects from Traits and Relics
+- `disallow_status_effect_modifiers`: Disallow Status Effect Stack Modifiers^ - Ignore bonus stack count effects from Traits and Relics
 
 
 ## CardEffectRemoveStatusEffectOnStatusThreshold
 
 ### Parameters
 
-- `paramStatusEffects`: Two Status Effects^ - First: Requirement.<br>Second: Status effect to remove.
+- `param_status_effects`: Two Status Effects^ - First: Requirement.<br>Second: Status effect to remove.
 
 
 ## CardEffectRemoveStatusEffectPerCorrupt
 
 ### Parameters
 
-- `paramStatusEffects`: Status Effect
+- `param_status_effects`: Status Effect
 
 
 ## CardEffectRemoveTempUpgradeFromUnit
 
 ### Parameters
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
-- `paramBool`: Should apply dualism when removing
+- `param_bool`: Should apply dualism when removing
 
 
 ## CardEffectRemoveTrainRoomAttachment
@@ -1879,64 +1879,64 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramTrigger`: Trigger
+- `param_trigger`: Trigger
 
 
 ## CardEffectResetCooldown
 
 ### Parameters
 
-- `paramBool`: Cooldown At Spawn^ - If true, sets cooldown to the Cooldown At Spawn. Otherwise, sets cooldown to Cooldown After Activated
+- `param_bool`: Cooldown At Spawn^ - If true, sets cooldown to the Cooldown At Spawn. Otherwise, sets cooldown to Cooldown After Activated
 
 
 ## CardEffectReturnUnitToHand
 
 ### Parameters
 
-- `paramBool`: Keep Temporary Upgrades^ - If enabled, the returned card keeps any temporary upgrades gained while the unit was deployed.
+- `param_bool`: Keep Temporary Upgrades^ - If enabled, the returned card keeps any temporary upgrades gained while the unit was deployed.
 
-- `paramBool2`: Allow Overflow To Draw Pile^ - If enabled, units recalled when the hand is full are placed on top of the draw pile instead.
+- `param_bool_2`: Allow Overflow To Draw Pile^ - If enabled, units recalled when the hand is full are placed on top of the draw pile instead.
 
-- `paramBool3`: Return Equipment^ - If enabled, equipment on the unit will be returned to either the Hand or Draw pile.
+- `param_bool_3`: Return Equipment^ - If enabled, equipment on the unit will be returned to either the Hand or Draw pile.
 
 
 ## CardEffectRewardCards
 
 ### Parameters
 
-- `paramInt`: Num Cards
+- `param_int`: Num Cards
 
-- `useIntRange`: Use Range For Num Cards
+- `use_int_range`: Use Range For Num Cards
 
-- `paramMinInt`: Min Num Cards
+- `param_min_int`: Min Num Cards
 
-- `paramMaxInt`: Max Num Cards
+- `param_max_int`: Max Num Cards
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
 
 ## CardEffectRewardGold
 
 ### Parameters
 
-- `paramInt`: Gold Reward
+- `param_int`: Gold Reward
 
-- `useIntRange`: Use Range For Gold Reward
+- `use_int_range`: Use Range For Gold Reward
 
-- `paramMinInt`: Min Gold Reward
+- `param_min_int`: Min Gold Reward
 
-- `paramMaxInt`: Max Gold Reward
+- `param_max_int`: Max Gold Reward
 
-- `paramMultiplier`: Range Multiplier
+- `param_multiplier`: Range Multiplier
 
-- `paramBool`: Gold Cost is a Requirement
+- `param_bool`: Gold Cost is a Requirement
 
 
 ## CardEffectRewardGoldPerDragonHoard
 
 ### Parameters
 
-- `paramInt`: Gold Reward per Dragon Hoard
+- `param_int`: Gold Reward per Dragon Hoard
 
 
 ## CardEffectRoomAbilityBumpToCurrentRoom
@@ -1949,32 +1949,32 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramStr`: Targets Status Effect Id^ - For target mode FrontWithStatus, gets the front target with this status effect.
+- `param_str`: Targets Status Effect Id^ - For target mode FrontWithStatus, gets the front target with this status effect.
 
-- `paramSubtype`: Target Subtype
+- `param_subtype`: Target Subtype
 
-- `paramBool`: Do Not Fully Remove^ - Whether to immediately remove the dead unit from the room.
+- `param_bool`: Do Not Fully Remove^ - Whether to immediately remove the dead unit from the room.
 
 
 ## CardEffectSacrificeOrFeed
 
 ### Parameters
 
-- `paramSubtype`: Target Subtype
+- `param_subtype`: Target Subtype
 
 
 ## CardEffectSetHealth
 
 ### Parameters
 
-- `paramInt`: Health
+- `param_int`: Health
 
 
 ## CardEffectSetMoonPhase
 
 ### Parameters
 
-- `paramInt`: Moon Phase
+- `param_int`: Moon Phase
 
   **Valid values:**
 
@@ -1989,53 +1989,53 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramCardData`: Ability
+- `param_card`: Ability
 
 
 ## CardEffectSpawnHero
 
 ### Parameters
 
-- `paramCharacterData`: Hero To Spawn
+- `param_character`: Hero To Spawn
 
-- `paramCharacterDataPool`: Hero To Spawn Pool
+- `param_character_pool`: Hero To Spawn Pool
 
 
 ## CardEffectSpawnHeroIfNoOtherHeroUnits
 
 ### Parameters
 
-- `paramCharacterData`: Hero To Spawn
+- `param_character`: Hero To Spawn
 
-- `paramCharacterDataPool`: Hero To Spawn Pool
+- `param_character_pool`: Hero To Spawn Pool
 
 
 ## CardEffectSpawnMonster
 
 ### Parameters
 
-- `paramCharacterData`: Monster To Spawn
+- `param_character`: Monster To Spawn
 
-- `paramAdditionalCharacterData`: Additional Monster To Spawn
+- `param_character_2`: Additional Monster To Spawn
 
-- `paramCharacterDataPool`: Monster To Spawn Pool
+- `param_character_pool`: Monster To Spawn Pool
 
-- `paramInt`: Num Additional Monsters To Spawn
+- `param_int`: Num Additional Monsters To Spawn
 
-- `paramBool`: Don't Copy Upgrades From Played Card^ - In some cases, we don't want to copy upgrades from the played card (sometimes the unit that is creating this unit).
+- `param_bool`: Don't Copy Upgrades From Played Card^ - In some cases, we don't want to copy upgrades from the played card (sometimes the unit that is creating this unit).
 
-- `paramCardUpgradeData`: Card Upgrade
+- `param_upgrade`: Card Upgrade
 
 
 ## CardEffectSpawnMonsterOrAddStatusEffect
 
 ### Parameters
 
-- `paramStatusEffects`: Status Effect To Add^ - If more than one provided, chooses one at random
+- `param_status_effects`: Status Effect To Add^ - If more than one provided, chooses one at random
 
-- `paramCharacterData`: Character To Spawn^ - If no valid targets for the Status Effect are present, this character will be spawned instead (with the Status Effect)
+- `param_character`: Character To Spawn^ - If no valid targets for the Status Effect are present, this character will be spawned instead (with the Status Effect)
 
-- `disallowStatusEffectStackModifiers`: Disallow Status Effect Stack Modifiers^ - Ignore bonus stack count effects from Traits and Relics
+- `disallow_status_effect_modifiers`: Disallow Status Effect Stack Modifiers^ - Ignore bonus stack count effects from Traits and Relics
 
 
 ## CardEffectSpawnUnitFromDeck
@@ -2048,29 +2048,29 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramStatusEffects`: Two Status Effects^ - First: The status to trigger off of. Second: The status to add when triggered.
+- `param_status_effects`: Two Status Effects^ - First: The status to trigger off of. Second: The status to add when triggered.
 
-- `paramBool`: Only Add Single Stack^ - When the first status is added, instead only add a single stack of the second instead of the same amount.
+- `param_bool`: Only Add Single Stack^ - When the first status is added, instead only add a single stack of the second instead of the same amount.
 
 
 ## CardEffectTransferAllStatusEffects
 
 ### Parameters
 
-- `paramStatusEffects`: Status Effect To Transfer^ - If more than one provided, chooses one at random
+- `param_status_effects`: Status Effect To Transfer^ - If more than one provided, chooses one at random
 
-- `useStatusEffectStackMultiplier`: Use Status Effect Stack Multiplier^ - Multiply the number of stacks added by the number of this type of status effect the target already has.
+- `use_status_effect_multiplier`: Use Status Effect Stack Multiplier^ - Multiply the number of stacks added by the number of this type of status effect the target already has.
 
 
 ## CardEffectTransferAllStatusEffectsFromUnit
 
 ### Parameters
 
-- `paramStatusEffects`: Status Effects To Transfer^ - Only consider Status Effects in this list (if none provided, consider all)
+- `param_status_effects`: Status Effects To Transfer^ - Only consider Status Effects in this list (if none provided, consider all)
 
-- `useStatusEffectStackMultiplier`: Use Status Effect Stack Multiplier^ - Multiply the number of stacks added by the number of this type of status effect the target already has.
+- `use_status_effect_multiplier`: Use Status Effect Stack Multiplier^ - Multiply the number of stacks added by the number of this type of status effect the target already has.
 
-- `paramInt`: Transfer Targets
+- `param_int`: Transfer Targets
 
   **Valid values:**
 
@@ -2090,7 +2090,7 @@ _This class has no documented parameters._
   | 11 | EvenlyDistributedAcrossFriendlyTeam |
   | 12 | EvenlyDistributedAcrossHeroTeam |
 
-- `additionalParamInt`: Allowed Status Types
+- `param_int_2`: Allowed Status Types
 
   **Valid values:**
 
@@ -2100,7 +2100,7 @@ _This class has no documented parameters._
   | 1 | DebuffsOnly |
   | 2 | BuffsOnly |
 
-- `additionalParamInt1`: Allowed Transfer Rooms^ - Which Rooms will Status Effect targets be collected from?
+- `param_int_3`: Allowed Transfer Rooms^ - Which Rooms will Status Effect targets be collected from?
 
   **Valid values:**
 
@@ -2109,18 +2109,18 @@ _This class has no documented parameters._
   | 0 | SourceRoomOnly |
   | 1 | AllRoomsInTower |
 
-- `paramBool`: Allow Stack Modification on Transfer
+- `param_bool`: Allow Stack Modification on Transfer
 
-- `paramBool2`: Skip Remove^ - By default this effect removes statuses from the source. This flag suppresses that.
+- `param_bool_2`: Skip Remove^ - By default this effect removes statuses from the source. This flag suppresses that.
 
-- `paramFloat`: Stack Percentage^ - Multiplier for stack counts before transfer. Defaults to 1.0 (100%). Can exceed 1.0 to increase stacks. Results less than 1 are rounded up to 1.
+- `param_float`: Stack Percentage^ - Multiplier for stack counts before transfer. Defaults to 1.0 (100%). Can exceed 1.0 to increase stacks. Results less than 1 are rounded up to 1.
 
 
 ## CardEffectTransferAttackFromUnit
 
 ### Parameters
 
-- `paramInt`: Transfer Target
+- `param_int`: Transfer Target
 
   **Valid values:**
 
@@ -2129,7 +2129,7 @@ _This class has no documented parameters._
   | 0 | FrontFriendlyUnit |
   | 1 | AbilityUser |
 
-- `additionalParamInt`: Attack Multiplier
+- `param_int_2`: Attack Multiplier
 
 
 ## CardEffectUnboxJackInTheBoxUnitCard
@@ -2154,7 +2154,7 @@ _This class has no documented parameters._
 
 ### Parameters
 
-- `paramBool`: Requires Character Refresh^ - Only required when the card is actually played. Indicates that a full character refresh is required.
+- `param_bool`: Requires Character Refresh^ - Only required when the card is actually played. Indicates that a full character refresh is required.
 
 
 
