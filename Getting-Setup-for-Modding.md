@@ -239,9 +239,9 @@ If you see a **squiggly underline** under the `$schema` URL, it means VS Code do
    - **“Configure Trusted Domains”**
    - Then choose **“Trust Domain”**
 4. VS Code will open the **Settings** tab.
-  - Make sure this domain is listed: `https://github.com/`
-  - If it’s not there, add it manually.
-  - Close the Settings tab.
+   - Make sure this domain is listed: `https://github.com/`
+   - If it’s not there, add it manually.
+   - Close the Settings tab.
 
 You should now see that the **squiggly underline is gone**.
 
@@ -260,10 +260,10 @@ Trusting the schema enables:
 
 You have now set up a modding environment for **Monster Train 2** 🎉  
 
-### You’ve completed:
-- GitHub PAT setup  
-- Creating a mod project from the template  
-- Building your mod locally or in Codespaces  
+You’ve completed:
+  - GitHub PAT setup  
+  - Creating a mod project from the template  
+  - Building your mod locally or in Codespaces  
 
 Next, we’ll cover **testing your mod locally** by installing it into the game using **BepInEx**.
  
