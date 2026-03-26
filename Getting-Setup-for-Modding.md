@@ -1,4 +1,4 @@
-Whether you want to work locally in **Visual Studio** or use **GitHub Codespaces** in the cloud, this guide walks you through setup, testing, and releasing your first mod.
+Whether you want to work locally in **Visual Studio / VS Code** or use **GitHub Codespaces** in the cloud, this guide walks you through setup, testing, and releasing your first mod.
 
 > 💡 **Recommendation:**  
 > If you’re new to programming or don’t have Visual Studio and Python installed, use **GitHub Codespaces**.  
@@ -216,6 +216,20 @@ Then attempt to build again. If it fails again please report the build failure t
 
 </details>
 
+# Step 10: Codespaces / VS Code Only Trust the schema.
+
+Open `json/global.json`. If you see a swiggly line under the URL in the `$schema` property it means you need to get VS Code to trust the schema file so that it loads the schema which is necessary for editing the JSON files. Just mouse over the URL and in the popup that appears select `Quick Fix...` at the bottom of the popup. Select `Configure Trusted Domains` and `Trust Domain`. This will popup the VS Settings screen and will add `https://github.com` to the list, confirm that the last item is `https://github.com` or manually add that URL. Close the Settings tab, and confirm that the swiggly line over the URL is gone.
+
+# Congrats
+
+You have now set up a modding environment for making Mods for Monster Train 2. We covered the following.
+
+* Github PAT setup - Generating a Personal Access Token
+* Creating a new modding project from our template
+* How to build your mod in your environment.
+
+Next we will cover installing your mod locally for testing, by running your mod in the game with BepinEx.
+ 
 ---
 
 Continue onto [Testing Your Mod](Testing-Your-Mod)
