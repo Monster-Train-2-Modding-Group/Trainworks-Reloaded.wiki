@@ -17,59 +17,76 @@ The card will use fully custom (non-animated) art.
 Here’s the complete JSON for Not Horn Break. Don’t worry if it looks long — we’ll go through it step by step afterward.
 
 ```json
-"cards": [
-  {
-    "id": "NotHornBreak",
-    "cost": 1,
-    "names": {
-      "english": "Not Horn Break",
-    },
-    "descriptions": {
-      "english": "Deal [effect0.power] damage"
-    },
-    "rarity": "common",
-    "targets_room": true,
-    "targetless": false,
-    "class": "ClassBanished",
-    "card_art": "@NotHornBreakCardArt",
-    "pools": ["MegaPool"],
-    "traits": ["@PiercingTrait"],
-    "effects": ["@Deal5Damage"]
-  }
-],
-"traits": [
-  {
-    "id": "PiercingTrait",
-    "name": "CardTraitIgnoreArmor"
-  }
-],
-"effects": [
-  {
-    "id": "Deal5Damage",
-    "name": "CardEffectDamage",
-    "target_mode": "drop_target_character",
-    "target_team": "both",
-    "param_int": 5
-  }
-],
-"game_objects": [
-  {
-    "id": "NotHornBreakCardArt",
-    "type": "card_art",
-    "extensions": {
-      "card_art": {
-        "sprite": "@NotHornBreakSprite"
+{
+  "$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
+  "cards": [
+    {
+      "id": "NotHornBreak",
+      "cost": 1,
+      "names": {
+        "english": "Not Horn Break",
+      },
+      "descriptions": {
+        "english": "Deal [effect0.power] damage"
+      },
+      "rarity": "common",
+      "targets_room": true,
+      "targetless": false,
+      "class": "ClassBanished",
+      "card_art": "@NotHornBreakCardArt",
+      "pools": [
+        "MegaPool"
+      ],
+      "traits": [
+        "@PiercingTrait"
+      ],
+      "effects": [
+        "@Deal5Damage"
+      ]
+    }
+  ],
+  "traits": [
+    {
+      "id": "PiercingTrait",
+      "name": "CardTraitIgnoreArmor"
+    }
+  ],
+  "effects": [
+    {
+      "id": "Deal5Damage",
+      "name": "CardEffectDamage",
+      "target_mode": "drop_target_character",
+      "target_team": "both",
+      "param_int": 5
+    }
+  ],
+  "game_objects": [
+    {
+      "id": "NotHornBreakCardArt",
+      "type": "card_art",
+      "extensions": {
+        "card_art": {
+          "sprite": "@NotHornBreakSprite"
+        }
       }
     }
-  }
-],
-"sprites": [
-  {
-    "id": "NotHornBreakSprite",
-    "path": "textures/NotHornBreak.png"
-  }
-]
+  ],
+  "sprites": [
+    {
+      "id": "NotHornBreakSprite",
+      "path": "textures/NotHornBreak.png"
+    }
+  ]
+}
 ```
+
+In every JSON file we define ensure this line appears
+
+```json
+"$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
+```
+
+This tells the IDE or whatever editor the JSON schema we are using, which gives us autocomplete, and type checking / validation.
 
 ### Breaking Down the Card Fields
 
@@ -181,56 +198,63 @@ Here’s the full JSON definition for the card.
 We’ll go over the new parts afterward.
 
 ```json
-"cards": [
-  {
-    "id": "GiveEveryoneArmor",
-    "cost": 1,
-    "names": {
-      "english": "Give Everyone Armor",
-    },
-    "descriptions": {
-      "english": "Apply [armor] [effect0.status0.power] to all units."
-    },
-    "rarity": "uncommon",
-    "targets_room": true,
-    "targetless": true,
-    "class": "ClassBanished",
-    "card_art": "@GiveEveryoneArmorCardArt",
-    "pools": ["MegaPool"],
-    "effects": ["@GiveAllUnitsArmor"]
-  }
-],
-"effects": [
-  {
-    "id": "GiveAllUnitsArmor",
-    "name": "CardEffectAddStatusEffect",
-    "target_mode": "room",
-    "target_team": "both",
-    "param_status_effects": [
-      {
-        "status": "armor",
-        "count": 2
-      }
-    ]
-  }
-],
-"game_objects": [
-  {
-    "id": "GiveEveryoneArmorCardArt",
-    "type": "card_art",
-    "extensions": {
-      "card_art": {
-        "sprite": "@GiveEveryoneArmorSprite"
+{
+  "$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
+  "cards": [
+    {
+      "id": "GiveEveryoneArmor",
+      "cost": 1,
+      "names": {
+        "english": "Give Everyone Armor",
+      },
+      "descriptions": {
+        "english": "Apply [armor] [effect0.status0.power] to all units."
+      },
+      "rarity": "uncommon",
+      "targets_room": true,
+      "targetless": true,
+      "class": "ClassBanished",
+      "card_art": "@GiveEveryoneArmorCardArt",
+      "pools": [
+        "MegaPool"
+      ],
+      "effects": [
+        "@GiveAllUnitsArmor"
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "id": "GiveAllUnitsArmor",
+      "name": "CardEffectAddStatusEffect",
+      "target_mode": "room",
+      "target_team": "both",
+      "param_status_effects": [
+        {
+          "status": "armor",
+          "count": 2
+        }
+      ]
+    }
+  ],
+  "game_objects": [
+    {
+      "id": "GiveEveryoneArmorCardArt",
+      "type": "card_art",
+      "extensions": {
+        "card_art": {
+          "sprite": "@GiveEveryoneArmorSprite"
+        }
       }
     }
-  }
-],
-"sprites": [
-  {
-    "id": "GiveEveryoneArmorSprite",
-    "path": "textures/GiveEveryoneArmor.png"
-  }
-]
+  ],
+  "sprites": [
+    {
+      "id": "GiveEveryoneArmorSprite",
+      "path": "textures/GiveEveryoneArmor.png"
+    }
+  ]
+}
 ```
 
 ### Breaking Down the Fields
@@ -325,59 +349,66 @@ Our version, **Not Razorsharp Edge**, does exactly that.
 ### Full Json Definition
 
 ```json
-"cards": [
-  {
-    "id": "NotRazorsharpEdge",
-    "cost": 1,
-    "names": {
-      "english": "Not Razorsharp Edge",
-    },
-    "descriptions": {
-      "english": "Apply +[effect0.upgrade.bonusdamage] and [effect0.upgrade.bonushp] to a unit."
-    },
-    "rarity": "uncommon",
-    "targets_room": true,
-    "targetless": false,
-    "class": "ClassBanished",
-    "card_art": "@NotRazorsharpEdgeCardArt",
-    "pools": ["MegaPool"],
-    "effects": ["@ApplyUpgrade"]
-  }
-],
-"effects": [
-  {
-    "id": "ApplyUpgrade",
-    "name": "CardEffectAddCardUpgradeToUnits",
-    "target_mode": "drop_target_character",
-    "target_team": "both",
-    "param_upgrade": "@TenAttackMinusTwoHealth",
-    "param_int_3": 0
-  }
-],
-"upgrades": [
-  {
-    "id": "TenAttackMinusTwoHealth",
-    "bonus_damage": 10,
-    "bonus_hp": -2
-  }
-],
-"game_objects": [
-  {
-    "id": "NotRazorsharpEdgeCardArt",
-    "type": "card_art",
-    "extensions": {
-      "card_art": {
-        "sprite": "@NotRazorsharpEdgeSprite"
+{
+  "$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
+  "cards": [
+    {
+      "id": "NotRazorsharpEdge",
+      "cost": 1,
+      "names": {
+        "english": "Not Razorsharp Edge",
+      },
+      "descriptions": {
+        "english": "Apply +[effect0.upgrade.bonusdamage] and [effect0.upgrade.bonushp] to a unit."
+      },
+      "rarity": "uncommon",
+      "targets_room": true,
+      "targetless": false,
+      "class": "ClassBanished",
+      "card_art": "@NotRazorsharpEdgeCardArt",
+      "pools": [
+        "MegaPool"
+      ],
+      "effects": [
+        "@ApplyUpgrade"
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "id": "ApplyUpgrade",
+      "name": "CardEffectAddCardUpgradeToUnits",
+      "target_mode": "drop_target_character",
+      "target_team": "both",
+      "param_upgrade": "@TenAttackMinusTwoHealth",
+      "param_int_3": 0
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "TenAttackMinusTwoHealth",
+      "bonus_damage": 10,
+      "bonus_hp": -2
+    }
+  ],
+  "game_objects": [
+    {
+      "id": "NotRazorsharpEdgeCardArt",
+      "type": "card_art",
+      "extensions": {
+        "card_art": {
+          "sprite": "@NotRazorsharpEdgeSprite"
+        }
       }
     }
-  }
-],
-"sprites": [
-  {
-    "id": "NotRazorsharpEdgeSprite",
-    "path": "textures/NotRazorsharpEdge.png"
-  }
-]
+  ],
+  "sprites": [
+    {
+      "id": "NotRazorsharpEdgeSprite",
+      "path": "textures/NotRazorsharpEdge.png"
+    }
+  ]
+}
 ```
 
 ### Breaking it down
@@ -491,67 +522,76 @@ This introduces a key concept: **CardTraits** that modify upgrades dynamically a
 ### Full Json Definition
 
 ```json
-"cards": [
-  {
-    "id": "PlayOthercards",
-    "cost": 2,
-    "names": {
-      "english": "Play Other Cards",
-    },
-    "descriptions": {
-      "english": "Apply +[trait0.power][attack] per card played this battle."
-    },
-    "rarity": "rare",
-    "targets_room": true,
-    "targetless": false,
-    "class": "ClassBanished",
-    "card_art": "@PlayOtherCardsCardArt",
-    "pools": ["MegaPool"],
-    "traits": ["@PlayOtherCardsScalingTrait"],
-    "effects": ["@ApplyScaledUpgrade"]
-  }
-],
-"effects": [
-  {
-    "id": "ApplyScaledUpgrade",
-    "name": "CardEffectAddTempCardUpgradeToUnits",
-    "target_mode": "drop_target_character",
-    "target_team": "both",
-    "param_upgrade": "@PlayOtherCardsUpgrade"
-  }
-],
-"traits": [
-  {
-    "id": "PlayOtherCardsScalingTrait",
-    "name": "CardTraitScalingUpgradeUnitAttack"
-    "track_type": "any_card_played",
-    "entry_duration": "this_battle",
-    "param_int": 2,
-  }
-]
-"upgrades": [
-  {
-    "id": "PlayOtherCardsUpgrade",
-    "bonus_damage": 0,
-  }
-],
-"game_objects": [
-  {
-    "id": "PlayOtherCardsCardArt",
-    "type": "card_art",
-    "extensions": {
-      "card_art": {
-        "sprite": "@PlayOtherCards"
+{
+  "$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
+  "cards": [
+    {
+      "id": "PlayOthercards",
+      "cost": 2,
+      "names": {
+        "english": "Play Other Cards",
+      },
+      "descriptions": {
+        "english": "Apply +[trait0.power][attack] per card played this battle."
+      },
+      "rarity": "rare",
+      "targets_room": true,
+      "targetless": false,
+      "class": "ClassBanished",
+      "card_art": "@PlayOtherCardsCardArt",
+      "pools": [
+        "MegaPool"
+      ],
+      "traits": [
+        "@PlayOtherCardsScalingTrait"
+      ],
+      "effects": [
+        "@ApplyScaledUpgrade"
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "id": "ApplyScaledUpgrade",
+      "name": "CardEffectAddTempCardUpgradeToUnits",
+      "target_mode": "drop_target_character",
+      "target_team": "both",
+      "param_upgrade": "@PlayOtherCardsUpgrade"
+    }
+  ],
+  "traits": [
+    {
+      "id": "PlayOtherCardsScalingTrait",
+      "name": "CardTraitScalingUpgradeUnitAttack",
+      "param_tracked_value": "any_card_played",
+      "param_entry_duration": "this_battle",
+      "param_int": 2
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "PlayOtherCardsUpgrade",
+      "bonus_damage": 0
+    }
+  ],
+  "game_objects": [
+    {
+      "id": "PlayOtherCardsCardArt",
+      "type": "card_art",
+      "extensions": {
+        "card_art": {
+          "sprite": "@PlayOtherCards"
+        }
       }
     }
-  }
-],
-"sprites": [
-  {
-    "id": "PlayOtherCardsSprite",
-    "path": "textures/PlayOtherCardsSprite.png"
-  }
-]
+  ],
+  "sprites": [
+    {
+      "id": "PlayOtherCardsSprite",
+      "path": "textures/PlayOtherCardsSprite.png"
+    }
+  ]
+}
 ```
 
 ### Breaking down the fields
@@ -618,7 +658,7 @@ This upgrade serves as a *template* that the trait modifies when applied.
     "name": "CardTraitScalingUpgradeUnitAttack"
     "param_tracked_value": "any_card_played",
     "param_entry_duration": "this_battle",
-    "param_int": 2,
+    "param_int": 2
   }
 ]
 ```
@@ -684,65 +724,76 @@ At the end of each turn — if this card remains in your hand — it will grant 
 ### Full Json Definition
 
 ```json
-"cards": [
-  {
-    "id": "PyreSharpener",
-    "cost": 0,
-    "cost_type": "unplayable",
-    "names": {
-      "english": "Pyre Sharpener",
-    },
-    "rarity": "common",
-    "targets_room": "false",
-    "targetless": false,
-    "class": "ClassBanished",
-    "card_art": "@PyreSharpenerCardArt",
-    "traits": ["@PyreSharpenerUnplayable"],
-    "triggers": ["@BuffThePyreOnUnplayed"],
-    "pools": ["MegaPool"],
-  }
-],
-"traits": [
-  {
-    "id": "PyreSharpenerUnplayable",
-    "name": "CardTraitUnplayable"
-  }
-],
-"effects": [
-  {
-    "id": "BuffThePyre",
-    "name": "CardEffectBuffDamage",
-    "target_mode": "pyre",
-    "param_int": 3
-  }
-],
-"card_triggers": [
-  {
-    "id": "BuffThePyreOnUnplayed",
-    "trigger": "on_onplayed_positive",
-    "descriptions": {
-      "english": "Apply +[effect0.power][attack] to your Pyre."
-    },
-    "effects": ["@BuffThePyre"]
-  }
-],
-"game_objects": [
-  {
-    "id": "PyreSharpenerCardArt",
-    "type": "card_art",
-    "extensions": {
-      "card_art": {
-        "sprite": "@PyreSharpenerSprite"
+{
+  "$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
+  "cards": [
+    {
+      "id": "PyreSharpener",
+      "cost": 0,
+      "cost_type": "unplayable",
+      "names": {
+        "english": "Pyre Sharpener"
+      },
+      "rarity": "common",
+      "targets_room": false,
+      "targetless": false,
+      "class": "ClassBanished",
+      "card_art": "@PyreSharpenerCardArt",
+      "traits": [
+        "@PyreSharpenerUnplayable"
+      ],
+      "triggers": [
+        "@BuffThePyreOnUnplayed"
+      ],
+      "pools": [
+        "MegaPool"
+      ],
+    }
+  ],
+  "traits": [
+    {
+      "id": "PyreSharpenerUnplayable",
+      "name": "CardTraitUnplayable"
+    }
+  ],
+  "effects": [
+    {
+      "id": "BuffThePyre",
+      "name": "CardEffectBuffDamage",
+      "target_mode": "pyre",
+      "param_int": 3
+    }
+  ],
+  "card_triggers": [
+    {
+      "id": "BuffThePyreOnUnplayed",
+      "trigger": "on_unplayed_positive",
+      "descriptions": {
+        "english": "Apply +[effect0.power][attack] to your Pyre."
+      },
+      "effects": [
+        "@BuffThePyre"
+      ]
+    }
+  ],
+  "game_objects": [
+    {
+      "id": "PyreSharpenerCardArt",
+      "type": "card_art",
+      "extensions": {
+        "card_art": {
+          "sprite": "@PyreSharpenerSprite"
+        }
       }
     }
-  }
-],
-"sprites": [
-  {
-    "id": "PyreSharpenerSprite",
-    "path": "textures/PyreSharpener.png"
-  }
-]
+  ],
+  "sprites": [
+    {
+      "id": "PyreSharpenerSprite",
+      "path": "textures/PyreSharpener.png"
+    }
+  ]
+}
 ```
 
 ### Breaking down the fields
@@ -799,7 +850,7 @@ CardTriggers get their own top-level section — just like `effects`, `traits`, 
 "card_triggers": [
   {
     "id": "BuffThePyreOnUnplayed",
-    "trigger": "on_onplayed_positive",
+    "trigger": "on_unplayed_positive",
     "descriptions": {
       "english": "Apply +[effect0.power][attack] to your Pyre."
     },
@@ -864,76 +915,79 @@ Let’s make **Hymnist Recruit**, a card that adds one random *Hymnist* card to 
 ### Full JSON Definition
 
 ```json
-"cards": [
-  {
-    "id": "HymnistRecruit",
-    "cost": 1,
-    "names": {
-      "english": "Hymnist Recruit",
+{
+  "$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
+  "cards": [
+    {
+      "id": "HymnistRecruit",
+      "cost": 1,
+      "names": {
+        "english": "Hymnist Recruit",
+      },
+      "descriptions": {
+        "english": "Add an <b>Hymnist</b> to your hand. Spend 50[coin] and add another."
+      },
+      "rarity": "common",
+      "targets_room": true,
+      "targetless": false,
+      "class": "ClassBanished",
+      "card_art": "@HymnistRecruitCardArt",
+      "pools": [
+        "MegaPool"
+      ],
+      "effects": [
+        "@RecruitAHymnist",
+        "@Spend50GoldIfPossible",
+        "@RecruitAHymnist"
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "id": "RecruitAHymnist",
+      "name": "CardEffectAddBattleCard",
+      "param_int": 3,
+      "param_int_2": 1,
+      "param_bool": true,
+      "param_card_pool": "@HymnistRecruitPool"
     },
-    "descriptions": {
-      "english": "Add an <b>Hymnist</b> to your hand. Spend 50[coin] and add another."
-    },
-    "rarity": "common",
-    "targets_room": true,
-    "targetless": false,
-    "class": "ClassBanished",
-    "card_art": "@HymnistRecruitCardArt",
-    "pools": ["MegaPool"],
-    "effects": [
-      "@RecruitAHymnist",
-      "@Spend50GoldIfPossible",
-      "@RecruitAHymnist"
-    ]
-  }
-],
-"effects": [
-  {
-    "id": "RecruitAHymnist",
-    "name": "CardAddBattleCard",
-    "param_int": 3,
-    "param_int_2": 1,
-    "param_bool": true,
-    "param_card_pool": ["@HymnistRecruitPool"]
-  },
-  {
-    "id": "Spend50GoldIfPossible",
-    "name": "CardEffectRewardGold",
-    "param_int": -50,
-    "param_bool": true,
-    "should_cancel_subsequent_effects_if_test_fails": true
-  }
-],
-"card_pools": [
-  {
-    "id": "HymnistRecruitPool",
-    "cards": [
-      "DeathmetalHymnist",
-      "LeadSongbird",
-      "PunkrockReveler",
-      "UpbeatWarbler"
-    ]
-  }
-],
-"game_objects": [
-  {
-    "id": "HymnistRecruitCardArt",
-    "type": "card_art",
-    "extensions": {
-      "card_art": {
-        "sprite": "@HymnistRecruitSprite"
+    {
+      "id": "Spend50GoldIfPossible",
+      "name": "CardEffectRewardGold",
+      "param_int": -50,
+      "param_bool": true,
+      "should_cancel_subsequent_effects_if_test_fails": true
+    }
+  ],
+  "card_pools": [
+    {
+      "id": "HymnistRecruitPool",
+      "cards": [
+        "DeathmetalHymnist",
+        "LeadSongbird",
+        "PunkrockReveler",
+        "UpbeatWarbler"
+      ]
+    }
+  ],
+  "game_objects": [
+    {
+      "id": "HymnistRecruitCardArt",
+      "type": "card_art",
+      "extensions": {
+        "card_art": {
+          "sprite": "@HymnistRecruitSprite"
+        }
       }
     }
-  }
-],
-"sprites": [
-  {
-    "id": "HymnistRecruitSprite",
-    "path": "textures/HymnistRecruit.png"
-  }
-]
-
-
+  ],
+  "sprites": [
+    {
+      "id": "HymnistRecruitSprite",
+      "path": "textures/HymnistRecruit.png"
+    }
+  ]
+}
 ```
 
 ### Breaking It Down
@@ -957,18 +1011,18 @@ There are two effect definitions here: one to **add a Hymnist card** and another
 ```json
 {
   "id": "RecruitAHymnist",
-  "name": "CardAddBattleCard",
+  "name": "CardEffectAddBattleCard",
   "param_int": 3,
   "param_int_2": 1,
   "param_bool": true,
-  "param_card_pool": ["@HymnistRecruitPool"]
+  "param_card_pool": "@HymnistRecruitPool"
 }
 
 ```
 
 This effect adds a random card to a pile — in this case, your **hand**.
 
-- **`name`**: The effect used is `CardAddBattleCard`, which adds one or more cards to a specific pile and can optionally upgrade them with a CardUpgrade. The card is always added to the deck **temporarily** until the end of battle (for permanent addition of cards to the deck use `CardEffectAddRunCard`)
+- **`name`**: The effect used is `CardEffectAddBattleCard`, which adds one or more cards to a specific pile and can optionally upgrade them with a CardUpgrade. The card is always added to the deck **temporarily** until the end of battle (for permanent addition of cards to the deck use `CardEffectAddRunCard`)
 
 - **`param_int`**: Controls which card pile to place the new card into. This corresponds to the `CardPile` enum:
   
