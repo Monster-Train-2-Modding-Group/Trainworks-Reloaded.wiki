@@ -218,17 +218,54 @@ Then attempt to build again. If it fails again please report the build failure t
 
 # Step 10: Codespaces / VS Code Only Trust the schema.
 
-Open `json/global.json`. If you see a swiggly line under the URL in the `$schema` property it means you need to get VS Code to trust the schema file so that it loads the schema which is necessary for editing the JSON files. Just mouse over the URL and in the popup that appears select `Quick Fix...` at the bottom of the popup. Select `Configure Trusted Domains` and `Trust Domain`. This will popup the VS Settings screen and will add `https://github.com` to the list, confirm that the last item is `https://github.com` or manually add that URL. Close the Settings tab, and confirm that the swiggly line over the URL is gone.
+When editing JSON files, VS Code may block external schemas by default.
+You need to trust the schema so VS Code can provide validation and autocomplete.
+
+---
+
+**What to look for**
+
+Open the file: `json/global.json`
+
+If you see a **squiggly underline** under the `$schema` URL, it means VS Code does not trust the schema yet.
+
+---
+
+**How to fix it**
+
+1. Hover your mouse over the `$schema` URL.
+2. In the popup, click **“Quick Fix…”**.
+3. Select:
+   - **“Configure Trusted Domains”**
+   - Then choose **“Trust Domain”**
+4. VS Code will open the **Settings** tab.
+  - Make sure this domain is listed: `https://github.com/`
+  - If it’s not there, add it manually.
+  - Close the Settings tab.
+
+You should now see that the **squiggly underline is gone**.
+
+---
+
+**Why this matters**
+
+Trusting the schema enables:
+- JSON validation  
+- Autocomplete  
+- Fewer errors when editing mod files  
+
+---
 
 # Congrats
 
-You have now set up a modding environment for making Mods for Monster Train 2. We covered the following.
+You have now set up a modding environment for **Monster Train 2** 🎉  
 
-* Github PAT setup - Generating a Personal Access Token
-* Creating a new modding project from our template
-* How to build your mod in your environment.
+### You’ve completed:
+- GitHub PAT setup  
+- Creating a mod project from the template  
+- Building your mod locally or in Codespaces  
 
-Next we will cover installing your mod locally for testing, by running your mod in the game with BepinEx.
+Next, we’ll cover **testing your mod locally** by installing it into the game using **BepInEx**.
  
 ---
 
