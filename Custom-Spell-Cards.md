@@ -10,7 +10,7 @@ It will also use a keyword, which from this point on we’ll refer to as a CardT
 
 To illustrate, we’ll make a card similar to the Hellhorned clan’s Horn Break. It's a card that deals 5 damage and has the Piercing trait.
 
-The card will use fully custom (non-animated) art.
+The card will use fully custom (non-animated) art. Download it [here](https://i.postimg.cc/7LvDPtyp/nothornbreak.png) save it in your project in the `textures` folder as `NotHornBreak.png`
 
 ### Full JSON Definition
 
@@ -86,7 +86,7 @@ In every JSON file we define ensure this line appears
 "$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
 ```
 
-This tells the IDE or whatever editor the JSON schema we are using, which gives us autocomplete, and type checking / validation.
+This tells the IDE or whatever editor you're using the JSON schema we are using, which gives us autocomplete, and type checking / validation.
 
 ### Breaking Down the Card Fields
 
@@ -146,8 +146,8 @@ In the `effects` section we define a list of CardEffects that the card uses.
 
 ### Card Art and Sprites
 
-Lastly we specify the `card_art` which refers to a CardArt GameObject the framework builds for us. We give it a sprite to use for the artwork. This is done through the `game_object` and `sprites` list in JSON. 
-This setup will look almost identical for every card you make — just swap out the sprite path for your own art.
+Lastly we specify the `card_art` which refers to a CardArt GameObject the framework builds for us. We give it a sprite to use for the artwork. This is done through the `game_object` and `sprites` list in JSON. If you missed it above download it [here](https://i.postimg.cc/7LvDPtyp/nothornbreak.png) save it in your project in the `textures` folder as `NotHornBreak.png`
+This setup will look almost identical for every card you make — just swap out the sprite path for your own art. Artwork should be at most 256x256. Anything higher isn't beneficial and it will increase the mod loading time (and the game will resize them down to about 200x200ish).
 
 ```json
 "game_objects": [
@@ -196,6 +196,8 @@ It has a unique effect — it grants **Armor 2** to *every unit* on the current 
 
 Here’s the full JSON definition for the card.  
 We’ll go over the new parts afterward.
+
+Download the fully custom card art if you haven't already from [here.](https://i.postimg.cc/7Z2Pnf8z/giveeveryonearmor.png) save it as `GiveEveryoneArmor.png` in the `textures` folder
 
 ```json
 {
@@ -519,6 +521,8 @@ For the low cost of **2 Ember**, this spell gives one of your units **+2 Attack 
 
 This introduces a key concept: **CardTraits** that modify upgrades dynamically at runtime.
 
+As usual, download the art from [here](https://i.postimg.cc/CLnv4fJS/playothercards.png) save it in the `textures` folder filename `PlayOtherCardsSprite.png`, then gaze upon the JSON below.
+
 ### Full Json Definition
 
 ```json
@@ -720,6 +724,8 @@ A **CardTriggerEffect** combines a **trigger type** (when it activates) with one
 
 In this lesson, we’ll create **Pyre Sharpener**, an **unplayable** card that has a **Reserve** trigger.  
 At the end of each turn — if this card remains in your hand — it will grant your **Pyre +3 Attack**.
+
+The image used for this card is [here](https://postimg.cc/ZWLjxmZ0), like usual save it to the `textures` folder as `PyreSharpener.png`
 
 ### Full Json Definition
 
