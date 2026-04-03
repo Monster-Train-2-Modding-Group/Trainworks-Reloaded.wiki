@@ -18,6 +18,7 @@ The tutorial should be followed in this order
   * [Custom Clans](Custom-Clans)
     * [Custom Clan Design Guide](Custom-Clan-Design-Guide)
   * [Custom Champions](Custom-Champions)
+  * [Modifying Existing Content](Modifying-Existing-Content)
 
 * Advanced Modding Guide (Requires Coding Knowledge)
   * [Custom Status Effects](Custom-Status-Effects)
