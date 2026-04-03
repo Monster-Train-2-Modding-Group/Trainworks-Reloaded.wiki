@@ -179,7 +179,7 @@ If your card doesn’t appear, double-check:
 - There are no trailing commas in your JSON
 - The sprite path is correct
 
-Make sure that the BepinEx logs don't produce any warning or error text, If you have the console embled simply checking for red/yellow text.
+Make sure that the BepinEx logs don't produce any warning or error text, If you have the console enabled simply checking for red/yellow text.
 
 ---
 
