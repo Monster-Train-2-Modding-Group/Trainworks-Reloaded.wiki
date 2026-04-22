@@ -1,5 +1,3 @@
-# Custom Monster Cards
-
 For many of you, this is probably the exciting part. In fact, it may be so exciting that you skipped right over [the previous tutorial about spell cards.](Custom-Spell-Cards) Don't do that. Monster cards are actually just spell cards that summon monsters, and I'm not going to repeat things that were already covered there, so go back and read it over.
 
 Once you've done that, you can move on to the next section.
