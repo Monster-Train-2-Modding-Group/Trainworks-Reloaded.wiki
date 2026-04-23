@@ -183,3 +183,143 @@ Make sure that the BepinEx logs don't produce any warning or error text, If you 
 
 You can give yourself the card by using one of the console mods if you are using Patty's DevConsole mod you can use the command `card BlueEyesCard` during a run to get the card for testing.
 
+
+## Dragon Costume (Character Triggers / Non Banner Unit)
+
+### Overview
+
+This character is a dragon costume. When it takes a hit, it puts on a new costume (graphical effect not included), gaining damage shield. If you remember from the last tutorial, Cards can have triggers; now we show that Characters can have triggers too!
+
+Download the card art [here](https://i.postimg.cc/dL021K83/dragoncostume.png) and the character art [here.](https://i.postimg.cc/Yhy1Ly33/dragoncostume-character.png)
+
+### Full JSON Definition
+
+You'll find that it is very similar to Blue Eyes White Dragon, but note the addition of triggers.
+
+```json
+{
+  "$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
+  "cards": [
+    {
+      "id": "DragonCostumeCard",
+      "cost": 2,
+      "card_type": "monster",
+      "rarity": "uncommon",
+      "class": "ClassPyreborne",
+      "pools": [
+        "MegaPool"
+      ],
+      "card_art": "@DragonCostumeCardArt",
+      "effects": [
+        "@SpawnDragonCostume"
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "DragonCostumeCharacter",
+      "names": {
+        "english": "Dragon Costume"
+      },
+      "character_art": "@DragonCostumeCharacterArt",
+      "size": 2,
+      "attack_damage": 20,
+      "health": 5,
+      "subtypes": [
+        "SubtypesData_Dragon"
+      ],
+      "triggers": ["@DragonCostumeRevenge"]
+    }
+  ],
+  "character_triggers": [
+    {
+      "id": "DragonCostumeRevenge",
+      "trigger": "on_hit",
+      "descriptions": {
+        "english": "Gain <nobr>[damageshield] [effect0.status0.power]</nobr>"
+      },
+      "effects": ["@DragonCostumeGainDamageShield"]
+    }
+  ],
+  "effects": [
+    {
+      "id": "SpawnDragonCostume",
+      "name": "CardEffectSpawnMonster",
+      "param_character": "@DragonCostumeCharacter"
+    },
+    {
+      "id": "@DragonCostumeGainDamageShield",
+      "name": "CardEffectAddStatusEffect",
+      "target_mode": "self",
+      "param_status_effects": [
+        {
+          "status":"damage shield",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "game_objects": [
+    {
+      "id": "DragonCostumeCardArt",
+      "type": "card_art",
+      "extensions": {
+        "card_art": {
+          "sprite": "@DragonCostumeCardSprite"
+        }
+      }
+    },
+    {
+      "id": "DragonCostumeCharacterArt",
+      "type": "character_art",
+      "extensions": {
+        "character_art": {
+          "sprite": "@DragonCostumeCharacterSprite"
+        }
+      }
+    }
+  ],
+  "sprites": [
+    {
+      "id": "DragonCostumeCardSprite",
+      "path": "textures/card_art/DragonCostume.png"
+    },
+    {
+      "id": "DragonCostumeCharacterSprite",
+      "path": "textures/character_art/DragonCostume.png"
+    }
+  ]
+}
+```
+
+We'll only go over differences.
+
+### Characters
+
+`"triggers": ["@DragonCostumeRevenge"]` - Here we set the triggers on the character to be the one we define below. `DragonCostumeRevenge`
+
+### Character Triggers
+
+A new top level section, `character_triggers` defines all of the CharacterTriggers we will use on characters we define.
+
+```json
+  "character_triggers": [
+    {
+      "id": "DragonCostumeRevenge",
+      "trigger": "on_hit",
+      "descriptions": {
+        "english": "Gain <nobr>[damageshield] [effect0.status0.power]</nobr>"
+      },
+      "effects": ["@DragonCostumeGainDamageShield"]
+    }
+  ],
+```
+
+`*id*` - As with other things we assign an id to our CharacterTrigger which is referenced in the character.
+`*trigger*` - This determines the trigger type, the internal trigger name for Revenge is on_hit. For a full list of internal -> in game name see ()
+`*descriptions*` - Triggers also have descriptions, they add themselves to the card's text. The <nobr> tags prevent the text from being split onto a new line.
+`*effects*` - Much like Card Triggers triggers also have a list of effects to play when the trigger fires.
+
+### Testing the card.
+
+Testing this is the same as Blue Eyes just give yourself the card during battle and play it. Notice that it has the purple Revenge trigger, test it out by playing a spell card that deals damage to it and watch it gain damage shield.
