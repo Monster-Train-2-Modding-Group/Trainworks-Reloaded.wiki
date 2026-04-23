@@ -73,7 +73,7 @@ For monster cards we make a card with a singular effect to spawn a character. Th
       "type": "character_art",
       "extensions": {
         "character_art": {
-          "sprite": "@BlueEyesCharacterSprite",
+          "sprite": "@BlueEyesCharacterSprite"
         }
       }
     }
@@ -156,7 +156,7 @@ Here is the game object definition. Just like with cards we specify we want a ch
       "type": "character_art",
       "extensions": {
         "character_art": {
-          "sprite": "@BlueEyesCharacterSprite",
+          "sprite": "@BlueEyesCharacterSprite"
         }
       }
     }
