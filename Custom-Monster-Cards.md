@@ -322,4 +322,168 @@ A new top level section, `character_triggers` defines all of the CharacterTrigge
 
 ### Testing the card.
 
-Testing this is the same as Blue Eyes just give yourself the card during battle and play it. Notice that it has the purple Harvest trigger, test it out by playing a spell card that deals damage to it and watch it gain damage shield.
+Testing this is the same as Blue Eyes just give yourself the card during battle and play it. Notice that it has the purple Harvest trigger, test it out by playing a card that kills a unit and watch it gain Damage Shield.
+
+## Frost Fury (RoomModifiers)
+
+### Overview
+
+This character introduces **Room Modifiers** — effects that apply to the room a character occupies for as long as that character remains there.
+
+A good example from the base game is [[Deranged Brute (rage damage modification)](https://github.com/brandonandzeus/MonsterTrain2GameData/blob/main/CharacterData/Deranged%20Brute.json?utm_source=chatgpt.com#L52)](https://github.com/brandonandzeus/MonsterTrain2GameData/blob/main/CharacterData/Deranged%20Brute.json?utm_source=chatgpt.com#L52). Any unit with the yellow star icon has one or more Room Modifiers.
+
+Download the card art [[here](https://i.postimg.cc/dL021K83/dragoncostume.png)](https://i.postimg.cc/dL021K83/dragoncostume.png) and the character art [[here.](https://i.postimg.cc/Yhy1Ly33/dragoncostume-character.png)](https://i.postimg.cc/Yhy1Ly33/dragoncostume-character.png)
+
+### Full JSON Definition
+
+This definition is very similar to the earlier *Blue Eyes White Dragon* example. The main difference is the addition of a `room_modifiers` section and the reference to that modifier on the character itself.
+
+```json
+{
+  "$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
+  "cards": [
+    {
+      "id": "FrostFuryCard",
+      "cost": 2,
+      "card_type": "monster",
+      "rarity": "uncommon",
+      "class": "ClassStygian",
+      "pools": [
+        "UnitsStygianBanner",
+        "UnitsAllBanner"
+      ],
+      "card_art": "@FrostFuryCardArt",
+      "effects": [
+        "@SpawnFrostFury"
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "FrostFuryCharacter",
+      "names": {
+        "english": "Frost Fury"
+      },
+      "character_art": "@FrostFuryCharacterArt",
+      "size": 2,
+      "attack_damage": 20,
+      "health": 20,
+      "subtypes": ["SubtypesData_BannerUnit"],
+      "room_modifiers": ["@FrostFuryBonusFrostbite"]
+    }
+  ],
+  "room_modifiers": [
+    {
+      "id": "FrostFuryBonusFrostbite",
+      "name": "RoomStateAddStatusEffectOnStatusApplied",
+      "titles": {
+        "english": "Frosty"
+      },
+      "descriptions": {
+        "english": "Apply +[power] stack of [frostbite] each time it is applied."
+      },
+      "param_int": 1,
+      "param_status_effects": [
+        {
+          "status": "poison",
+          "count": 0
+        }
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "id": "SpawnFrostFury",
+      "name": "CardEffectSpawnMonster",
+      "param_character": "@FrostFuryCharacter"
+    }
+  ],
+  "game_objects": [
+    {
+      "id": "FrostFuryCardArt",
+      "type": "card_art",
+      "extensions": {
+        "card_art": {
+          "sprite": "@FrostFuryCardSprite"
+        }
+      }
+    },
+    {
+      "id": "FrostFuryCharacterArt",
+      "type": "character_art",
+      "extensions": {
+        "character_art": {
+          "sprite": "@FrostFuryCharacterSprite"
+        }
+      }
+    }
+  ],
+  "sprites": [
+    {
+      "id": "FrostFuryCardSprite",
+      "path": "textures/card_art/FrostFury.png"
+    },
+    {
+      "id": "FrostFuryCharacterSprite",
+      "path": "textures/character_art/FrostFury.png"
+    }
+  ]
+}
+```
+
+### Characters
+
+The important addition is:
+
+```json
+"room_modifiers": ["@FrostFuryBonusFrostbite"]
+```
+
+This attaches the `FrostFuryBonusFrostbite` Room Modifier that we define in the file to the character. While this unit is in a room, the modifier becomes active and affects everything in that room according to its behavior.
+
+### Room Modifiers
+
+The `room_modifiers` section defines all Room Modifiers used by your characters.
+
+Unlike `character_triggers`, Room Modifiers are separate reusable objects with their own tooltip text, parameters, and behavior definitions.
+
+```json
+    "room_modifiers": [
+    {
+      "id": "FrostFuryBonusFrostbite",
+      "name": "RoomStateAddStatusEffectOnStatusApplied",
+      "titles": {
+        "english": "Frosty"
+      },
+      "descriptions": {
+        "english": "Apply +[power] stack of [frostbite] each time it is applied."
+      },
+      "param_int": 1,
+      "param_status_effects": [
+        {
+          "status": "poison",
+          "count": 0
+        }
+      ]
+    }
+  ]
+  
+```
+
+- `*id*` - As with other things we assign an id to our RoomModifier which is referenced in the character.
+- `*name*` - Like the same parameter for card effects, this is an important parameter that specifies which Room Modifier class to use which defines the Room Modifier's behavior.
+- `*titles*` - This sets the tooltip title for the Room Modifier. If you forget to set this each Room Modifier has a default title.
+- `*descriptions*` - RoomModifiers also have descriptions, they add themselves to the card's text. Here, [power] is another special substitution text will resolve to the value in `param_int` Remember not to hardcode it!
+- `*param_int*` - This is a parameter used by `RoomStateAddStatusEffectOnStatusApplied` In this instance it specifies the amount of additional frostbite to apply when frostbite is applied.
+- `*param_status_effects*` - Another parameter used by ``RoomStateAddStatusEffectOnStatusApplied``. In this instance it specifies which status effects the room modifier looks for to apply additional stacks of said status effect.
+
+### Testing the card.
+
+Testing this card is the same process used in the *Blue Eyes White Dragon* example:
+
+1. Give yourself the card during a battle.
+2. Play the unit into a room.
+3. Notice the yellow star icon, which indicates an active Room Modifier.
+4. Apply Frostbite using a spell or another unit effect.
+5. Observe that additional Frostbite stacks are added automatically.
+
