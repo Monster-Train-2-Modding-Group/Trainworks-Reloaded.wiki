@@ -316,7 +316,7 @@ A new top level section, `character_triggers` defines all of the CharacterTrigge
 ```
 
 `*id*` - As with other things we assign an id to our CharacterTrigger which is referenced in the character.
-`*trigger*` - This determines the trigger type, the internal trigger name for Harvest is on_any_unit_death_on_floor. For a full list of internal -> in game name see ()
+`*trigger*` - This determines the trigger type, the internal trigger name for Harvest is on_any_unit_death_on_floor. For a full list of internal -> in game name see [Character Trigger Reference](Base-Game-CharacterTriggers)
 `*descriptions*` - Triggers also have descriptions, they add themselves to the card's text. The <nobr> tags prevent the text from being split onto a new line.
 `*effects*` - Much like Card Triggers triggers also have a list of effects to play when the trigger fires.
 
