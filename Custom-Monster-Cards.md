@@ -330,7 +330,7 @@ Testing this is the same as Blue Eyes just give yourself the card during battle 
 
 This character introduces **Room Modifiers** — effects that apply to the room a character occupies for as long as that character remains there.
 
-A good example from the base game is [Deranged Brute (rage damage modification)](https://github.com/brandonandzeus/MonsterTrain2GameData/blob/main/CharacterData/Deranged%20Brute.json?utm_source=chatgpt.com#L52). Any unit with the yellow star icon has one or more Room Modifiers.
+A good example from the base game is [Deranged Brute (rage damage modification)](https://github.com/brandonandzeus/MonsterTrain2GameData/blob/main/CharacterData/Deranged%20Brute.json#L52). Any unit with the yellow star icon has a Room Modifier.
 
 Download the card art [here](https://i.postimg.cc/dL021K83/dragoncostume.png) and the character art [here.](https://i.postimg.cc/Yhy1Ly33/dragoncostume-character.png)
 
