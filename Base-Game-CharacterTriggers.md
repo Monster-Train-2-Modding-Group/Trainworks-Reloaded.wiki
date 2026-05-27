@@ -186,10 +186,6 @@ This page documents the available triggers within the game engine, categorized b
 
 Since these triggers do not have an in game name you generally do not want to give a description to triggers of these types.
 
-### CardRegalPlayed
-- **JSON Name:** `card_regal_played`
-- **Notes:** Completely unused
-
 ### OnBurnout
 - **JSON Name:** `on_burnout`
 - **Notes:** Triggers when the user dies from burnout and is not revived from reanimate
