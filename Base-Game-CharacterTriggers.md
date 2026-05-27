@@ -146,7 +146,7 @@ This page documents the available triggers within the game engine, categorized b
 - **JSON Name:** `on_spawn`
 - **Notes:** N/A
 
-### Summon (Alt) (`OnSpawnNotFromCard`)
+### Summon (Alternative) (`OnSpawnNotFromCard`)
 - **JSON Name:** `on_spawn_not_from_card`
 - **Notes:** Used by Korin the Judge
 
@@ -164,7 +164,7 @@ This page documents the available triggers within the game engine, categorized b
 
 ### Valiant (`OnValiant`)
 - **JSON Name:** `on_valiant`
-- **Notes:** Used by Fel Unchained III as a Hidden Trigger
+- **Notes:** Used by Fel Unchained III as a Hidden Trigger. Triggers when the unit gains valor. Can be parameterized to trigger when the unit has X valor.
 
 ### Ascension (`PostAscension`)
 - **JSON Name:** `post_ascension`
