@@ -228,13 +228,13 @@ You'll find that it is very similar to Blue Eyes White Dragon, but note the addi
       "subtypes": [
         "SubtypesData_Dragon"
       ],
-      "triggers": ["@DragonCostumeRevenge"]
+      "triggers": ["@DragonCostumeHarvest"]
     }
   ],
   "character_triggers": [
     {
-      "id": "DragonCostumeRevenge",
-      "trigger": "on_hit",
+      "id": "DragonCostumeHarvest",
+      "trigger": "on_any_unit_death_on_floor",
       "descriptions": {
         "english": "Gain <nobr>[damageshield] [effect0.status0.power]</nobr>"
       },
@@ -296,7 +296,7 @@ We'll only go over differences.
 
 ### Characters
 
-`"triggers": ["@DragonCostumeRevenge"]` - Here we set the triggers on the character to be the one we define below. `DragonCostumeRevenge`
+`"triggers": ["@DragonCostumeHarvest"]` - Here we set the triggers on the character to be the one we define below. `DragonCostumeHarvest`
 
 ### Character Triggers
 
@@ -305,8 +305,8 @@ A new top level section, `character_triggers` defines all of the CharacterTrigge
 ```json
   "character_triggers": [
     {
-      "id": "DragonCostumeRevenge",
-      "trigger": "on_hit",
+      "id": "DragonCostumeHarvest",
+      "trigger": "on_any_unit_death_on_floor",
       "descriptions": {
         "english": "Gain <nobr>[damageshield] [effect0.status0.power]</nobr>"
       },
@@ -316,10 +316,10 @@ A new top level section, `character_triggers` defines all of the CharacterTrigge
 ```
 
 `*id*` - As with other things we assign an id to our CharacterTrigger which is referenced in the character.
-`*trigger*` - This determines the trigger type, the internal trigger name for Revenge is on_hit. For a full list of internal -> in game name see ()
+`*trigger*` - This determines the trigger type, the internal trigger name for Harvest is on_any_unit_death_on_floor. For a full list of internal -> in game name see ()
 `*descriptions*` - Triggers also have descriptions, they add themselves to the card's text. The <nobr> tags prevent the text from being split onto a new line.
 `*effects*` - Much like Card Triggers triggers also have a list of effects to play when the trigger fires.
 
 ### Testing the card.
 
-Testing this is the same as Blue Eyes just give yourself the card during battle and play it. Notice that it has the purple Revenge trigger, test it out by playing a spell card that deals damage to it and watch it gain damage shield.
+Testing this is the same as Blue Eyes just give yourself the card during battle and play it. Notice that it has the purple Harvest trigger, test it out by playing a spell card that deals damage to it and watch it gain damage shield.
