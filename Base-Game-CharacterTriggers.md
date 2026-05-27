@@ -1,68 +1,275 @@
-| Internal Enum Name        | In Game Name      | JSON name                      | Notes                                                                                                                                                              |
-|---------------------------|-------------------|--------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| AfterSpawnEnchant         | Enchant           | after_spawn_enchant            | Need to use CardEffectEnchant as its effect.                                                                                                                       |
-| CardCorruptPlayed         | Inspire           | card_corrupt_played            |                                                                                                                                                                    |
-| CardExhausted             | Etch              | card_exhausted                 |                                                                                                                                                                    |
-| CardMonsterPlayed         | Rally             | card_monster_played            |                                                                                                                                                                    |
-| CardRegalPlayed           |                   | card_regal_played              | Completely unused                                                                                                                                                  |
-| CardSpellPlayed           | Incant            | card_spell_played              |                                                                                                                                                                    |
-| CorruptionAdded           | Inspire           | corruption_added               |                                                                                                                                                                    |
-| EndTurnPreHandDiscard     | End of Turn       | end_turn_pre_hand_discard      | Do not use for anything that would modify a combat preview. As this trigger is not taken into account for combat previews.                                         |
-| OnAnyHeroDeathOnFloor     | Siphon            | on_any_hero_death_on_floor     |                                                                                                                                                                    |
-| OnAnyMonsterDeathOnFloor  | Hellborne Harvest | on_any_monster_death_on_floor  |                                                                                                                                                                    |
-| OnAnyUnitDeathOnFloor     | Harvest           | on_any_unit_death_on_floor     |                                                                                                                                                                    |
-| OnArmorAdded              | Armored           | on_armor_added                 |                                                                                                                                                                    |
-| OnAttacking               | Strike            | on_attacking                   |                                                                                                                                                                    |
-| OnAttackingBeforeDamage   | Strike (Alt)      | on_attacking_before_damage     | Alternate version of Strike used by Plague Doctor, Frostpiercer, Combustible Suit, Arkion Pushback.                                                                |
-| OnBurnout                 |                   | on_burnout                     | Triggers when the user dies from burnout and is not revived from reanimate                                                                                         |
-| OnDeath                   | Extinguish        | on_death                       |                                                                                                                                                                    |
-| OnDeathwish               | Vangaurd          | on_deathwish                   | Required to have an OnDeathwishLost undoing the changes done in OnDeathwish                                                                                        |
-| OnDeathwishLost           |                   | on_deathwish_lost              | Do not give a description to triggers of this type. Add it in OnDeathwish                                                                                          |
-| OnEaten                   | Eaten             | on_eaten                       |                                                                                                                                                                    |
-| OnEncounterComplete       | Celebrate         | on_encounter_complete          |                                                                                                                                                                    |
-| OnEquipmentAdded          | Equipped          | on_equipment_added             |                                                                                                                                                                    |
-| OnEquipmentAddedToAlly    | Artificer         | on_equipment_added_to_ally     |                                                                                                                                                                    |
-| OnEquipmentRemoved        | Unequipped        | on_equipment_removed           |                                                                                                                                                                    |
-| OnFeed                    | Gorge             | on_feed                        |                                                                                                                                                                    |
-| OnFoodSpawn               | Hunger            | on_food_spawn                  |                                                                                                                                                                    |
-| OnGraftEquipmentAdded     | Graft Equipped    | on_graft_equipment_added       |                                                                                                                                                                    |
-| OnHatched                 |                   | on_hatched                     | Used by Wurmkin Egg Units to Kill egg and spawn hatched unit                                                                                                       |
-| OnHeal                    | Rejuvenate        | on_heal                        |                                                                                                                                                                    |
-| OnHit                     | Revenge           | on_hit                         |                                                                                                                                                                    |
-| OnKill                    | Slay              | on_kill                        |                                                                                                                                                                    |
-| OnMoonLit                 | Full Moon         | on_moon_lit                    |                                                                                                                                                                    |
-| OnMoonlitLost             |                   | on_moonlit_lost                | Required if using OnMoonLit to undo the effects of the trigger                                                                                                     |
-| OnMoonPhaseShift          | Mooncycle         | on_moon_phase_shift            |                                                                                                                                                                    |
-| OnMoonShade               | New Moon          | on_moon_shade                  |                                                                                                                                                                    |
-| OnMoonshadeLost           |                   | on_moonshade_lost              | Required if using OnMoonShade to undo the effects of the trigger                                                                                                   |
-| OnNewStatusEffectAdded    |                   | on_new_status_effect_added     |                                                                                                                                                                    |
-| OnOwnAbilityActivated     | Conjure           | on_own_ability_activated       | (Fires as a result of playing a card, or if CardEffectSacrifice was played from a unit ability and the character with the ability was sacrificed from the ability) |
-| OnPreOwnAbilityActivated  | Conjure (Alt)     | on_pre_own_ability_activated   | Alternate version of Conjure used by Fenix Egg path                                                                                                                |
-| OnPyregelAdded            | Gelfuel           | on_pyregel_added               | Unused but should work.                                                                                                                                            |
-| OnQueuedStatusEffectToAdd |                   | on_queued_status_effect_to_add | Used Exclusively By RoomStateAddStatusEffectOnStatusApplied                                                                                                        |
-| OnReanimated              | Reanimated        | on_reanimated                  |                                                                                                                                                                    |
-| OnRemoveHatch             |                   | on_remove_hatch                | Used by Wurmkin Egg Units to remove Shell per Charged Echo                                                                                                         |
-| OnShift                   | Shift             | on_shift                       |                                                                                                                                                                    |
-| OnSilence                 |                   | on_silence                     | Unused                                                                                                                                                             |
-| OnSilenceLost             |                   | on_silence_lost                | Unused, this may be a passive trigger so required to undo OnSilence???s effects                                                                                    |
-| OnSpawn                   | Summon            | on_spawn                       |                                                                                                                                                                    |
-| OnSpawnNotFromCard        | Summon (Alt)      | on_spawn_not_from_card         | Used by Korin the Judge                                                                                                                                            |
-| OnStatusEffectChanged     |                   | on_status_effect_changed       |                                                                                                                                                                    |
-| OnTeamTurnBegin           | On Team Turn      | on_team_turn_begin             | Triggers at the end of deployment phase. Triggers before battling starts                                                                                           |
-| OnTimebomb                |                   | on_timebomb                    | Unused, questionable if implemented. Used by the Timebomb status effect                                                                                            |
-| OnTrainRoomLoop           | Loop              | on_train_room_loop             |                                                                                                                                                                    |
-| OnTroopAdded              |                   | on_troop_added                 |                                                                                                                                                                    |
-| OnTroopRemoved            |                   | on_troop_removed               |                                                                                                                                                                    |
-| OnTurnBegin               | Action            | on_turn_begin                  |                                                                                                                                                                    |
-| OnUnitAbilityAvailable    |                   | on_unit_ability_available      | Drives abilities                                                                                                                                                   |
-| OnUnitAbilityUnavailable  |                   | on_unit_ability_unavailable    | Drives abilities                                                                                                                                                   |
-| OnUnscaledSpawn           |                   | on_unscaled_spawn              | Invisible Summon Trigger that was used by Kinhost Carapace in MT1                                                                                                  |
-| OnValiant                 | Valiant           | on_valiant                     | Used by Fel Unchained III as a Hidden Trigger                                                                                                                      |
-| PostAscension             | Ascension         | post_ascension                 |                                                                                                                                                                    |
-| PostAttemptedAscension    |                   | post_attempted_ascension       |                                                                                                                                                                    |
-| PostAttemptedDescension   |                   | post_attempted_descension      |                                                                                                                                                                    |
-| PostCombat                | Resolve           | post_combat                    |                                                                                                                                                                    |
-| PostCombatHealing         |                   | post_combat_healing            |                                                                                                                                                                    |
-| PostDescension            | Descension        | post_descension                |                                                                                                                                                                    |
-| PreCombat                 | Start of Turn     | pre_combat                     | Triggers before you draw your hand. Literally start of turn.                                                                                                       |
-| RegalCountAdded           |                   | regal_count_added              | Completely unused                                                                                                                                                  |
+# Trigger Reference Guide
+
+This page documents the available triggers within the game engine, categorized by their in-game presence.
+
+---
+
+## Section A: Triggers with In-Game Names
+
+### Enchant (`AfterSpawnEnchant`)
+- **JSON Name:** `after_spawn_enchant`
+- **Notes:** Need to use CardEffectEnchant as its effect.
+
+### Inspire (`CardCorruptPlayed`)
+- **JSON Name:** `card_corrupt_played`
+- **Notes:** N/A
+
+### Etch (`CardExhausted`)
+- **JSON Name:** `card_exhausted`
+- **Notes:** N/A
+
+### Rally (`CardMonsterPlayed`)
+- **JSON Name:** `card_monster_played`
+- **Notes:** N/A
+
+### Incant (`CardSpellPlayed`)
+- **JSON Name:** `card_spell_played`
+- **Notes:** N/A
+
+### Inspire (`CorruptionAdded`)
+- **JSON Name:** `corruption_added`
+- **Notes:** N/A
+
+### End of Turn (`EndTurnPreHandDiscard`)
+- **JSON Name:** `end_turn_pre_hand_discard`
+- **Notes:** Do not use for anything that would modify a combat preview. As this trigger is not taken into account for combat previews.
+
+### Siphon (`OnAnyHeroDeathOnFloor`)
+- **JSON Name:** `on_any_hero_death_on_floor`
+- **Notes:** N/A
+
+### Hellborne Harvest (`OnAnyMonsterDeathOnFloor`)
+- **JSON Name:** `on_any_monster_death_on_floor`
+- **Notes:** N/A
+
+### Harvest (`OnAnyUnitDeathOnFloor`)
+- **JSON Name:** `on_any_unit_death_on_floor`
+- **Notes:** N/A
+
+### Armored (`OnArmorAdded`)
+- **JSON Name:** `on_armor_added`
+- **Notes:** N/A
+
+### Strike (`OnAttacking`)
+- **JSON Name:** `on_attacking`
+- **Notes:** N/A
+
+### Strike (Alternative) (`OnAttackingBeforeDamage`)
+- **JSON Name:** `on_attacking_before_damage`
+- **Notes:** Alternate version of Strike used by Plague Doctor, Frostpiercer, Combustible Suit, Arkion Pushback.
+
+### Extinguish (`OnDeath`)
+- **JSON Name:** `on_death`
+- **Notes:** N/A
+
+### Vangaurd (`OnDeathwish`)
+- **JSON Name:** `on_deathwish`
+- **Notes:** Required to have an OnDeathwishLost undoing the changes done in OnDeathwish
+
+### Eaten (`OnEaten`)
+- **JSON Name:** `on_eaten`
+- **Notes:** N/A
+
+### Celebrate (`OnEncounterComplete`)
+- **JSON Name:** `on_encounter_complete`
+- **Notes:** N/A
+
+### Equipped (`OnEquipmentAdded`)
+- **JSON Name:** `on_equipment_added`
+- **Notes:** N/A
+
+### Artificer (`OnEquipmentAddedToAlly`)
+- **JSON Name:** `on_equipment_added_to_ally`
+- **Notes:** N/A
+
+### Unequipped (`OnEquipmentRemoved`)
+- **JSON Name:** `on_equipment_removed`
+- **Notes:** N/A
+
+### Gorge (`OnFeed`)
+- **JSON Name:** `on_feed`
+- **Notes:** N/A
+
+### Hunger (`OnFoodSpawn`)
+- **JSON Name:** `on_food_spawn`
+- **Notes:** N/A
+
+### Graft Equipped (`OnGraftEquipmentAdded`)
+- **JSON Name:** `on_graft_equipment_added`
+- **Notes:** N/A
+
+### Rejuvenate (`OnHeal`)
+- **JSON Name:** `on_heal`
+- **Notes:** N/A
+
+### Revenge (`OnHit`)
+- **JSON Name:** `on_hit`
+- **Notes:** N/A
+
+### Slay (`OnKill`)
+- **JSON Name:** `on_kill`
+- **Notes:** N/A
+
+### Full Moon (`OnMoonLit`)
+- **JSON Name:** `on_moon_lit`
+- **Notes:** N/A
+
+### Mooncycle (`OnMoonPhaseShift`)
+- **JSON Name:** `on_moon_phase_shift`
+- **Notes:** N/A
+
+### New Moon (`OnMoonShade`)
+- **JSON Name:** `on_moon_shade`
+- **Notes:** N/A
+
+### Conjure (`OnOwnAbilityActivated`)
+- **JSON Name:** `on_own_ability_activated`
+- **Notes:** (Fires as a result of playing a card, or if CardEffectSacrifice was played from a unit ability and the character with the ability was sacrificed from the ability)
+
+### Conjure (Alternative) (`OnPreOwnAbilityActivated`)
+- **JSON Name:** `on_pre_own_ability_activated`
+- **Notes:** Alternate version of Conjure used by Fenix Egg path
+
+### Gelfuel (`OnPyregelAdded`)
+- **JSON Name:** `on_pyregel_added`
+- **Notes:** Unused but should work.
+
+### Reanimated (`OnReanimated`)
+- **JSON Name:** `on_reanimated`
+- **Notes:** N/A
+
+### Shift (`OnShift`)
+- **JSON Name:** `on_shift`
+- **Notes:** N/A
+
+### Summon (`OnSpawn`)
+- **JSON Name:** `on_spawn`
+- **Notes:** N/A
+
+### Summon (Alt) (`OnSpawnNotFromCard`)
+- **JSON Name:** `on_spawn_not_from_card`
+- **Notes:** Used by Korin the Judge
+
+### On Team Turn (`OnTeamTurnBegin`)
+- **JSON Name:** `on_team_turn_begin`
+- **Notes:** Triggers at the end of deployment phase. Triggers before battling starts
+
+### Loop (`OnTrainRoomLoop`)
+- **JSON Name:** `on_train_room_loop`
+- **Notes:** N/A
+
+### Action (`OnTurnBegin`)
+- **JSON Name:** `on_turn_begin`
+- **Notes:** N/A
+
+### Valiant (`OnValiant`)
+- **JSON Name:** `on_valiant`
+- **Notes:** Used by Fel Unchained III as a Hidden Trigger
+
+### Ascension (`PostAscension`)
+- **JSON Name:** `post_ascension`
+- **Notes:** N/A
+
+### Resolve (`PostCombat`)
+- **JSON Name:** `post_combat`
+- **Notes:** N/A
+
+### Descension (`PostDescension`)
+- **JSON Name:** `post_descension`
+- **Notes:** N/A
+
+### Start of Turn (`PreCombat`)
+- **JSON Name:** `pre_combat`
+- **Notes:** Triggers before you draw your hand. Literally start of turn.
+
+## Section B: Triggers without In-Game Names (Hidden/Internal)
+
+Since these triggers do not have an in game name you generally do not want to give a description to triggers of these types.
+
+### CardRegalPlayed
+- **JSON Name:** `card_regal_played`
+- **Notes:** Completely unused
+
+### OnBurnout
+- **JSON Name:** `on_burnout`
+- **Notes:** Triggers when the user dies from burnout and is not revived from reanimate
+
+### OnDeathwishLost
+- **JSON Name:** `on_deathwish_lost`
+- **Notes:** Do not give a description to triggers of this type. Add it in OnDeathwish
+
+### OnHatched
+- **JSON Name:** `on_hatched`
+- **Notes:** Used by Wurmkin Egg Units to Kill egg and spawn hatched unit
+
+### OnMoonlitLost
+- **JSON Name:** `on_moonlit_lost`
+- **Notes:** Required if using OnMoonLit to undo the effects of the trigger
+
+### OnMoonshadeLost
+- **JSON Name:** `on_moonshade_lost`
+- **Notes:** Required if using OnMoonShade to undo the effects of the trigger
+
+### OnNewStatusEffectAdded
+- **JSON Name:** `on_new_status_effect_added`
+- **Notes:** N/A
+
+### OnQueuedStatusEffectToAdd
+- **JSON Name:** `on_queued_status_effect_to_add`
+- **Notes:** Used Exclusively By RoomStateAddStatusEffectOnStatusApplied
+
+### OnRemoveHatch
+- **JSON Name:** `on_remove_hatch`
+- **Notes:** Used by Wurmkin Egg Units to remove Shell per Charged Echo
+
+### OnSilence
+- **JSON Name:** `on_silence`
+- **Notes:** Unused
+
+### OnSilenceLost
+- **JSON Name:** `on_silence_lost`
+- **Notes:** Unused, this may be a passive trigger so required to undo OnSilence's effects
+
+### OnStatusEffectChanged
+- **JSON Name:** `on_status_effect_changed`
+- **Notes:** N/A
+
+### OnTimebomb
+- **JSON Name:** `on_timebomb`
+- **Notes:** Unused, questionable if implemented. Used by the Timebomb status effect
+
+### OnTroopAdded
+- **JSON Name:** `on_troop_added`
+- **Notes:** N/A
+
+### OnTroopRemoved
+- **JSON Name:** `on_troop_removed`
+- **Notes:** N/A
+
+### OnUnitAbilityAvailable
+- **JSON Name:** `on_unit_ability_available`
+- **Notes:** Drives abilities
+
+### OnUnitAbilityUnavailable
+- **JSON Name:** `on_unit_ability_unavailable`
+- **Notes:** Drives abilities
+
+### OnUnscaledSpawn
+- **JSON Name:** `on_unscaled_spawn`
+- **Notes:** Invisible Summon Trigger that was used by Kinhost Carapace in MT1
+
+### PostAttemptedAscension
+- **JSON Name:** `post_attempted_ascension`
+- **Notes:** N/A
+
+### PostAttemptedDescension
+- **JSON Name:** `post_attempted_descension`
+- **Notes:** N/A
+
+### PostCombatHealing
+- **JSON Name:** `post_combat_healing`
+- **Notes:** N/A
+
+### RegalCountAdded
+- **JSON Name:** `regal_count_added`
+- **Notes:** Completely unused
