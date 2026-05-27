@@ -101,6 +101,7 @@
 
 _This class has no documented parameters._
 
+Do not use this class directly, it internally is used by the Conduit status effect. Use RoomStateMagicalPowerModifier instead.
 
 
 ## RoomStateCorruptionModifier
@@ -207,13 +208,13 @@ _This class has no documented parameters._
 
 _This class has no documented parameters._
 
-
+Do not use this class directly as it is used by the soul Sprout.
 
 ## RoomStateHivemindModifier
 
 _This class has no documented parameters._
 
-
+Do not use this class directly as it is used by the Infested (hivemind) status effect.
 
 ## RoomStateMagicalPowerModifier
 
