@@ -1,5 +1,3 @@
-# Trigger Reference Guide
-
 This page documents the available triggers within the game engine, categorized by their in-game presence.
 
 ---
