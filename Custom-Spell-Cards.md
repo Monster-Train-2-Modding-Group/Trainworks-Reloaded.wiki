@@ -314,7 +314,7 @@ The full effect definition for reference:
   ]
   ```
   
-  - `status` — The internal ID of the status effect to apply.
+  - `status` — The internal ID of the status effect to apply. For Armor the ID is armor. This isn't always the name of the status effect in game lowercase. For instance, Quick's status effect name is ambush. For a full list of status effect names see [Base Game Status Effects](Base-Game-StatusEffects)
   
   - `count` — How many stacks of that status effect to give.
 
