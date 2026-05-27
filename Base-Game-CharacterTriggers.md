@@ -64,7 +64,7 @@ This page documents the available triggers within the game engine, categorized b
 
 ### Vangaurd (`OnDeathwish`)
 - **JSON Name:** `on_deathwish`
-- **Notes:** Required to have an OnDeathwishLost undoing the changes done in OnDeathwish
+- **Notes:** This is a conditional trigger. It triggers once the unit is in front of the room. Required to have an `on_deathwish_lost` trigger to undo the changes made in this trigger. `OnDeathwishLost` is triggered when the unit is no longer in front of the room.
 
 ### Eaten (`OnEaten`)
 - **JSON Name:** `on_eaten`
@@ -112,7 +112,7 @@ This page documents the available triggers within the game engine, categorized b
 
 ### Full Moon (`OnMoonLit`)
 - **JSON Name:** `on_moon_lit`
-- **Notes:** N/A
+- **Notes:** This is a conditional trigger. Triggers once it is Full Moon. If used then `on_moon_lit_lost` should be specified to undo the changes made by this trigger.
 
 ### Mooncycle (`OnMoonPhaseShift`)
 - **JSON Name:** `on_moon_phase_shift`
@@ -120,7 +120,7 @@ This page documents the available triggers within the game engine, categorized b
 
 ### New Moon (`OnMoonShade`)
 - **JSON Name:** `on_moon_shade`
-- **Notes:** N/A
+- **Notes:** This is a conditional trigger. Triggers once it is New Moon. If used then `on_moon_shade_lost` should be specified to undo the changes made by this trigger.
 
 ### Conjure (`OnOwnAbilityActivated`)
 - **JSON Name:** `on_own_ability_activated`
@@ -164,7 +164,7 @@ This page documents the available triggers within the game engine, categorized b
 
 ### Valiant (`OnValiant`)
 - **JSON Name:** `on_valiant`
-- **Notes:** Used by Fel Unchained III as a Hidden Trigger. Triggers when the unit gains valor. Can be parameterized to trigger when the unit has X valor.
+- **Notes:** Triggers when the unit gains valor. Can be parameterized to trigger when the unit has X valor. Used by Fel Unchained III (Permanent Valor) as a Hidden Trigger. 
 
 ### Ascension (`PostAscension`)
 - **JSON Name:** `post_ascension`
@@ -192,7 +192,7 @@ Since these triggers do not have an in game name you generally do not want to gi
 
 ### OnDeathwishLost
 - **JSON Name:** `on_deathwish_lost`
-- **Notes:** Do not give a description to triggers of this type. Add it in OnDeathwish
+- **Notes:** This is the other half of conditional trigger for Vanguard (`OnDeathwish`). You generally want to undo the changes made to the other trigger with this one.
 
 ### OnHatched
 - **JSON Name:** `on_hatched`
@@ -200,15 +200,15 @@ Since these triggers do not have an in game name you generally do not want to gi
 
 ### OnMoonlitLost
 - **JSON Name:** `on_moonlit_lost`
-- **Notes:** Required if using OnMoonLit to undo the effects of the trigger
+- **Notes:** This is the other half of conditional trigger for Full Moon (`OnMoonLit`). You generally want to undo the changes made to the other trigger with this one.
 
 ### OnMoonshadeLost
 - **JSON Name:** `on_moonshade_lost`
-- **Notes:** Required if using OnMoonShade to undo the effects of the trigger
+- **Notes:** This is the other half of conditional trigger for New Moon (`OnMoonshade`). You generally want to undo the changes made to the other trigger with this one.
 
 ### OnNewStatusEffectAdded
 - **JSON Name:** `on_new_status_effect_added`
-- **Notes:** N/A
+- **Notes:** This is used by certain artifacts.
 
 ### OnQueuedStatusEffectToAdd
 - **JSON Name:** `on_queued_status_effect_to_add`
@@ -264,7 +264,7 @@ Since these triggers do not have an in game name you generally do not want to gi
 
 ### PostCombatHealing
 - **JSON Name:** `post_combat_healing`
-- **Notes:** N/A
+- **Notes:** Used by Healer enemy units. Do not use for friendly units.
 
 ### RegalCountAdded
 - **JSON Name:** `regal_count_added`
