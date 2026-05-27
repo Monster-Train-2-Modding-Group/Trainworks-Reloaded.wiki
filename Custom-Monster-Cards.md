@@ -330,9 +330,9 @@ Testing this is the same as Blue Eyes just give yourself the card during battle 
 
 This character introduces **Room Modifiers** — effects that apply to the room a character occupies for as long as that character remains there.
 
-A good example from the base game is [[Deranged Brute (rage damage modification)](https://github.com/brandonandzeus/MonsterTrain2GameData/blob/main/CharacterData/Deranged%20Brute.json?utm_source=chatgpt.com#L52)](https://github.com/brandonandzeus/MonsterTrain2GameData/blob/main/CharacterData/Deranged%20Brute.json?utm_source=chatgpt.com#L52). Any unit with the yellow star icon has one or more Room Modifiers.
+A good example from the base game is [Deranged Brute (rage damage modification)](https://github.com/brandonandzeus/MonsterTrain2GameData/blob/main/CharacterData/Deranged%20Brute.json?utm_source=chatgpt.com#L52). Any unit with the yellow star icon has one or more Room Modifiers.
 
-Download the card art [[here](https://i.postimg.cc/dL021K83/dragoncostume.png)](https://i.postimg.cc/dL021K83/dragoncostume.png) and the character art [[here.](https://i.postimg.cc/Yhy1Ly33/dragoncostume-character.png)](https://i.postimg.cc/Yhy1Ly33/dragoncostume-character.png)
+Download the card art [here](https://i.postimg.cc/dL021K83/dragoncostume.png) and the character art [here.](https://i.postimg.cc/Yhy1Ly33/dragoncostume-character.png)
 
 ### Full JSON Definition
 
@@ -486,4 +486,3 @@ Testing this card is the same process used in the *Blue Eyes White Dragon* examp
 3. Notice the yellow star icon, which indicates an active Room Modifier.
 4. Apply Frostbite using a spell or another unit effect.
 5. Observe that additional Frostbite stacks are added automatically.
-
