@@ -41,6 +41,7 @@ The tutorial should be followed in this order
   * [Base game CardTrait subclasses](Base-Game-CardTraits)
   * [Base game RoomModifier subclasses](Base-Game-RoomModifiers)
   * [Base game CardTriggerEffect subclasses](Base-Game-CardTriggerEffects)
+  * [Base game Character Trigger reference](Base-Game-CharacterTriggers)
   * [Base game TrackedValues](Base-Game-TrackedValues)
 
 * Release Process
