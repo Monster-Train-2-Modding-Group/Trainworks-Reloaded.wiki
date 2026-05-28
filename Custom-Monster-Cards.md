@@ -486,3 +486,186 @@ Testing this card is the same process used in the *Blue Eyes White Dragon* examp
 3. Notice the yellow star icon, which indicates an active Room Modifier.
 4. Apply Frostbite using a spell or another unit effect.
 5. Observe that additional Frostbite stacks are added automatically.
+
+## Demonic Screecher (Abilities / Status Effects)
+
+### Overview
+
+This character introduces **Abilities**. Abilities are relatively easy to add to characters because they are essentially spell cards attached to a unit.
+
+In this section, we will create an ability card, attach it to a character, configure its cooldown, and add starting status effects to make the unit more interesting.
+
+Download the card art [here](https://i.postimg.cc/dL021K83/dragoncostume.png) and the character art [here.](https://i.postimg.cc/Yhy1Ly33/dragoncostume-character.png)
+
+### Full JSON Definition
+
+At this point, this structure should be familiar. The main addition is the second card definition, which is configured as the unit’s ability.
+
+```json
+
+{
+  "$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
+  "cards": [
+    {
+      "id": "DemonicScreecherUnit",
+      "card_art": "@DemonicScreecherUnitCardArt",
+      "cost": 2,
+      "card_type": "monster",
+      "rarity": "rare",
+      "class": "ClassHellhorned",
+      "targets_room": true,
+      "targetless": false,
+      "pools": [ "UnitsAllBanner", "UnitsHellhornedBanner" ],
+      "effects": [ "@SpawnDemonicScreecherUnit" ]
+    },
+    {
+      "id": "DemonicScreecher",
+      "names": {
+        "english": "Screeeeeech!"
+      },
+      "descriptions": {
+        "english": "Apply [meleeweakness] [effect0.status0.power] to enemy units. Starts on cooldown 1."
+      },
+      "is_an_ability": true,
+      "cooldown": 3,
+      "initial_cooldown": 1,
+      "targetless": true,
+      "targets_room": false,
+      "card_type": "spell",
+      "effects": [ "@DemonicScreecherAbilityApplyMeleeWeakness" ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "DemonicScreecherUnitCharacter",
+      "names": {
+        "english": "Demonic Screecher"
+      },
+      "character_art": "@DemonicScreecherUnitCharacterArt",
+      "size": 2,
+      "health": 5,
+      "attack_damage": 15,
+      "ability": "@DemonicScreecher",
+      "starting_status_effects": [
+        {
+          "status": "armor",
+          "count": 20
+        },
+        {
+          "status": "buff",
+          "count": 15
+        }
+      ],
+      "subtypes": [ "SubtypesData_BannerUnit"]
+    }
+  ],
+  "effects": [
+    {
+      "id": "SpawnDemonicScreecherUnit",
+      "name": "CardEffectSpawnMonster",
+      "target_mode": "room",
+      "param_character": "@DemonicScreecherUnitCharacter"
+    },
+    {
+      "id": "DemonicScreecherAbilityApplyMeleeWeakness",
+      "name": "CardEffectAddStatusEffect",
+      "target_mode": "room",
+      "target_team": "heroes",
+      "param_status_effects": [
+        {
+          "status": "melee weakness",
+          "count": 3
+        }
+      ]
+    }
+  ],
+  "game_objects": [
+    {
+      "id": "DemonicScreecherUnitCardArt",
+      "type": "card_art",
+      "extensions": {
+        "card_art": {
+          "sprite": "@DemonicScreecherUnitCardSprite"
+        }
+      }
+    },
+    {
+      "id": "DemonicScreecherUnitCharacterArt",
+      "type": "character_art",
+      "extensions": {
+        "character_art": {
+          "sprite": "@DemonicScreecherUnitCharacterSprite"
+        }
+      }
+    }
+  ],
+  "sprites": [
+    {
+      "id": "DemonicScreecherUnitCardSprite",
+      "path": "textures/card_art/DemonicScreecherUnit.png"
+    },
+    {
+      "id": "DemonicScreecherUnitCharacterSprite",
+      "path": "textures/character_art/DemonicScreecherUnit.png"
+    }
+  ]
+}
+
+```
+
+### Characters
+
+The important addition is:
+
+```json
+      "ability": "@DemonicScreecher",
+      "starting_status_effects": [
+        {
+          "status": "armor",
+          "count": 20
+        },
+        {
+          "status": "buff",
+          "count": 15
+        }
+      ],
+```
+
+- `ability` - Sets the character’s ability. This must reference a card that is configured as a unit ability. You cannot use just any card here; the referenced card must have `is_an_ability` set to `true`.
+  
+- `starting_status_effects` - Gives the character status effects when it enters battle. In this example, Demonic Screecher starts with Armor and Rage.
+  
+
+### Cards
+
+The main addition is the ability card. This should look familiar by now, so we will focus on the new properties.
+
+```json
+    {
+      "id": "DemonicScreecher",
+      "names": {
+        "english": "Screeeeeech!"
+      },
+      "descriptions": {
+        "english": "Apply [meleeweakness] [effect0.status0.power] to enemy units. Starts on cooldown 1."
+      },
+      "is_an_ability": true,
+      "cooldown": 3,
+      "initial_cooldown": 1,
+      "targetless": true,
+      "targets_room": false,
+      "card_type": "spell",
+      "effects": [ "@DemonicScreecherAbilityApplyMeleeWeakness" ]
+    }
+```
+
+- `is_an_ability` - Marks this card as a unit ability. There are also room abilities, which use the separate `is_room_ability` flag.
+- `cooldown` - Sets the cooldown after the ability is used.
+- `initial_cooldown` - Sets the cooldown the ability starts with after the unit is spawned.
+
+### Testing the card.
+
+- Give yourself the card during a battle.
+- Play the unit into a room.
+- Notice that the unit has an ability and that it starts on cooldown.
+- Wait one turn, then try activating the ability.
