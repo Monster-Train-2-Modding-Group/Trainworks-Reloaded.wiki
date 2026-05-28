@@ -184,11 +184,13 @@ Make sure that the BepinEx logs don't produce any warning or error text, If you 
 You can give yourself the card by using one of the console mods if you are using Patty's DevConsole mod you can use the command `card BlueEyesCard` during a run to get the card for testing.
 
 
-## Dragon Costume (Character Triggers / Non Banner Unit)
+## Dragon Costume (Character Triggers / Non Banner Unit / Custom Subtypes)
 
 ### Overview
 
-This character is a dragon costume. When it takes a hit, it puts on a new costume (graphical effect not included), gaining damage shield. If you remember from the last tutorial, Cards can have triggers; now we show that Characters can have triggers too!
+This character is a dragon costume. When any unit dies, it puts on a new costume (graphical effect not included), gaining damage shield. If you remember from the last tutorial, Cards can have triggers; now we show that Characters can have triggers too!
+
+We will also show the setup and conventions for a Non Banner Unit and give this unit a Custom Subtype of Costume!
 
 Download the card art [here](https://i.postimg.cc/dL021K83/dragoncostume.png) and the character art [here.](https://i.postimg.cc/Yhy1Ly33/dragoncostume-character.png)
 
@@ -226,7 +228,8 @@ You'll find that it is very similar to Blue Eyes White Dragon, but note the addi
       "attack_damage": 20,
       "health": 5,
       "subtypes": [
-        "SubtypesData_Dragon"
+        "SubtypesData_Dragon",
+        "@Subtype_Costume"
       ],
       "triggers": ["@DragonCostumeHarvest"]
     }
@@ -257,6 +260,14 @@ You'll find that it is very similar to Blue Eyes White Dragon, but note the addi
           "count": 1
         }
       ]
+    }
+  ],
+  "subtypes": [
+    {
+      "id": "Subtype_Costume",
+      "names": {
+        "english": "Costume"
+      }
     }
   ],
   "game_objects": [
@@ -297,6 +308,24 @@ We'll only go over differences.
 ### Characters
 
 `"triggers": ["@DragonCostumeHarvest"]` - Here we set the triggers on the character to be the one we define below. `DragonCostumeHarvest`
+`"subtypes": ["SubtypesData_Dragon", "@Subtype_Costume"]` - Here we use our custom subtype we define later.
+
+### Subtypes
+
+Subtypes are easier to explain, its just an ID along with the localized names for the subtype
+
+```json
+  "subtypes": [
+    {
+      "id": "Subtype_Costume",
+      "names": {
+        "english": "Costume"
+      }
+    }
+  ]
+```
+
+Here we define a subtype "Subtype_Costume" which we refer to it when using with "@Subtype_Costume". In game it will show "Costume" at the subtype section of the card.
 
 ### Character Triggers
 
@@ -323,6 +352,8 @@ A new top level section, `character_triggers` defines all of the CharacterTrigge
 ### Testing the card.
 
 Testing this is the same as Blue Eyes just give yourself the card during battle and play it. Notice that it has the purple Harvest trigger, test it out by playing a card that kills a unit and watch it gain Damage Shield.
+
+Also notice that on its card it also has the Costume subtype!.
 
 ## Frost Fury (RoomModifiers)
 
