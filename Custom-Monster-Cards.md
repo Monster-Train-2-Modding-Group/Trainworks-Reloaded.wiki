@@ -700,3 +700,163 @@ The main addition is the ability card. This should look familiar by now, so we w
 - Play the unit into a room.
 - Notice that the unit has an ability and that it starts on cooldown.
 - Wait one turn, then try activating the ability.
+
+## Mr. Fleshy (Conditional Triggers / Unit Spawners)
+
+### Overview
+
+This character introduces **Conditional Triggers**. Certain Triggers allow to trigger only when a specific conditions have been met.
+
+In this section we will make a character with a conditional Revenge trigger as well as make a unit that spawns another unit.
+
+Download the card art [here](https://i.postimg.cc/dL021K83/dragoncostume.png) and the character art [here.](https://i.postimg.cc/Yhy1Ly33/dragoncostume-character.png)
+
+### Full JSON Definition
+
+```json
+{
+  "$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
+  "cards": [
+    {
+      "id": "MrFleshyUnit",
+      "card_art": "@MrFleshyUnitCardArt",
+      "cost": 1,
+      "card_type": "monster",
+      "rarity": "rare",
+      "class": "ClassLazarusLeague",
+      "targets_room": true,
+      "targetless": false,
+      "pools": [ "UnitsAllBanner", "UnitsLazarusLeagueBanner" ],
+      "effects": [ "@SpawnMrFleshyUnit" ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "MrFleshyUnitCharacter",
+      "names": {
+        "english": "Mr. Fleshy"
+      },
+      "character_art": "@MrFleshyUnitCharacterArt",
+      "size": 2,
+      "health": 25,
+      "attack_damage": 25,
+      "triggers": ["@MrFleshyConditionalRevenge"],
+      "subtypes": [ "SubtypesData_BannerUnit"]
+    }
+  ],
+  "character_triggers": [
+    {
+      "id": "MrFleshyConditionalRevenge",
+      "trigger": "on_hit",
+      "trigger_at_threshold": 20,
+      "descriptions": {
+        "english": "If damage taken is at least 20, spawn a basic Mr. Fleshy with [effect0.upgrade.bonushp][health]."
+      },
+      "effects": ["@SpawnBasicMrFleshy"]
+    }
+  ],
+  "effects": [
+    {
+      "id": "SpawnMrFleshyUnit",
+      "name": "CardEffectSpawnMonster",
+      "target_mode": "room",
+      "param_character": "@MrFleshyUnitCharacter"
+    },
+    {
+      "id": "SpawnBasicMrFleshy",
+      "name": "CardEffectSpawnMonster",
+      "target_mode": "room",
+      "param_character": "@MrFleshyUnitCharacter",
+      "param_upgrade": "@Minus15Health",
+      "param_bool": true
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "Minus15Health",
+      "bonus_hp": -15
+    }
+  ],
+  "game_objects": [
+    {
+      "id": "MrFleshyUnitCardArt",
+      "type": "card_art",
+      "extensions": {
+        "card_art": {
+          "sprite": "@MrFleshyUnitCardSprite"
+        }
+      }
+    },
+    {
+      "id": "MrFleshyUnitCharacterArt",
+      "type": "character_art",
+      "extensions": {
+        "character_art": {
+          "sprite": "@MrFleshyUnitCharacterSprite"
+        }
+      }
+    }
+  ],
+  "sprites": [
+    {
+      "id": "MrFleshyUnitCardSprite",
+      "path": "textures/card_art/MrFleshyUnit.png"
+    },
+    {
+      "id": "MrFleshyUnitCharacterSprite",
+      "path": "textures/character_art/MrFleshyUnit.png"
+    }
+  ]
+}
+
+```
+
+### Character Triggers
+
+The important addition is:
+
+```json
+  "character_triggers": [
+    {
+      "id": "MrFleshyConditionalRevenge",
+      "trigger": "on_hit",
+      "trigger_at_threshold": 20,
+      "descriptions": {
+        "english": "If damage taken is at least 20, spawn a basic Mr. Fleshy with [effect0.upgrade.bonushp][health]."
+      },
+      "effects": ["@SpawnBasicMrFleshy"]
+    }
+  ],
+```
+
+- `trigger_at_threshold` - A new property, the purpose of this field changes depending on the trigger. For Revenge specifically, the value here will be compared with the damage taken by the unit, if the damage taken is more than this value then the trigger is allowed to fire.
+  
+- `descriptions` - Just making a call out to mention that it is ok to hardcode the 20 here since there is no substitution for `trigger_at_threshold`.
+  
+
+### Effects
+
+Here is something new. To spawn a unit you, of course, use `CardEffectSpawnMonster`. You'll notice that it is similiar to the effect to spawn in our monster.
+
+```json
+    {
+      "id": "SpawnBasicMrFleshy",
+      "name": "CardEffectSpawnMonster",
+      "target_mode": "room",
+      "param_character": "@MrFleshyUnitCharacter",
+      "param_upgrade": "@Minus15Health",
+      "param_bool": true
+    }
+```
+
+- `param_upgrade` - We can specify a card upgrade to apply when the monster is spawn.
+- `param_bool` - This flag controls whether to pass down stat changes present on the card to the spawned unit. If we did not set this then the Mr. Fleshy spawned would be exactly the same as the one spawned from the card.
+
+This just shows the versality of `CardEffectSpawnMonster` to see all of the parameters you can set with this effect see the [Effect Reference](Base-Game-Card-Effect-Reference#cardeffectspawnmonster) entry for it
+
+### Testing the card.
+
+- Give yourself the card during a battle.
+- Play the unit into a room.
+- Play a spell to damage the unit with at least 20 damage, or have an enemy with 20 or more attack to hit the unit.
+- When the Revenge trigger fires a new Mr. Fleshy is spawned with just 10 health.
