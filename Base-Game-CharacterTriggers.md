@@ -58,6 +58,7 @@ This page documents the available triggers within the game engine, categorized b
 
 ### Extinguish (`OnDeath`)
 - **JSON Name:** `on_death`
+- **param_int (threshold param):** 1 if revived from reanimate, 0 otherwise.
 - **Notes:** N/A
 
 ### Vangaurd (`OnDeathwish`)
@@ -98,10 +99,12 @@ This page documents the available triggers within the game engine, categorized b
 
 ### Rejuvenate (`OnHeal`)
 - **JSON Name:** `on_heal`
+- **param_int (threshold param):** Amount healed.
 - **Notes:** N/A
 
 ### Revenge (`OnHit`)
 - **JSON Name:** `on_hit`
+- **param_int (threshold param):** Damage taken.
 - **Notes:** N/A
 
 ### Slay (`OnKill`)
@@ -162,6 +165,7 @@ This page documents the available triggers within the game engine, categorized b
 
 ### Valiant (`OnValiant`)
 - **JSON Name:** `on_valiant`
+- **param_int (threshold param):** Total amount of Valor on character.
 - **Notes:** Triggers when the unit gains valor. Can be parameterized to trigger when the unit has X valor. Used by Fel Unchained III (Permanent Valor) as a Hidden Trigger. 
 
 ### Ascension (`PostAscension`)
@@ -206,10 +210,12 @@ Since these triggers do not have an in game name you generally do not want to gi
 
 ### OnNewStatusEffectAdded
 - **JSON Name:** `on_new_status_effect_added`
+- **param_int (threshold param):** Total Number of Unique Buffs / Debuffs on character.
 - **Notes:** This is used by certain artifacts.
 
 ### OnQueuedStatusEffectToAdd
 - **JSON Name:** `on_queued_status_effect_to_add`
+- **param_int (threshold param):** Bonus stack count.
 - **Notes:** Used Exclusively By RoomStateAddStatusEffectOnStatusApplied
 
 ### OnRemoveHatch
@@ -226,6 +232,7 @@ Since these triggers do not have an in game name you generally do not want to gi
 
 ### OnStatusEffectChanged
 - **JSON Name:** `on_status_effect_changed`
+- **param_int (threshold param):** Amount of Status ID stacks.
 - **Notes:** N/A
 
 ### OnTimebomb
@@ -234,10 +241,12 @@ Since these triggers do not have an in game name you generally do not want to gi
 
 ### OnTroopAdded
 - **JSON Name:** `on_troop_added`
+- **param_int (threshold param):** Total amount of Troop.
 - **Notes:** N/A
 
 ### OnTroopRemoved
 - **JSON Name:** `on_troop_removed`
+- **param_int (threshold param):** Total amount of Troop.
 - **Notes:** N/A
 
 ### OnUnitAbilityAvailable
