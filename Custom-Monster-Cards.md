@@ -550,7 +550,7 @@ At this point, this structure should be familiar. The main addition is the secon
       "effects": [ "@SpawnDemonicScreecherUnit" ]
     },
     {
-      "id": "DemonicScreecher",
+      "id": "ScreechAbility",
       "names": {
         "english": "Screeeeeech!"
       },
@@ -576,7 +576,7 @@ At this point, this structure should be familiar. The main addition is the secon
       "size": 2,
       "health": 5,
       "attack_damage": 15,
-      "ability": "@DemonicScreecher",
+      "ability": "@ScreechAbility",
       "starting_status_effects": [
         {
           "status": "armor",
@@ -649,7 +649,7 @@ At this point, this structure should be familiar. The main addition is the secon
 The important addition is:
 
 ```json
-      "ability": "@DemonicScreecher",
+      "ability": "@ScreechAbility",
       "starting_status_effects": [
         {
           "status": "armor",
@@ -673,7 +673,7 @@ The main addition is the ability card. This should look familiar by now, so we w
 
 ```json
     {
-      "id": "DemonicScreecher",
+      "id": "ScreechAbility",
       "names": {
         "english": "Screeeeeech!"
       },
