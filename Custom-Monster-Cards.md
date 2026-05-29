@@ -852,7 +852,7 @@ Here is something new. To spawn a unit you, of course, use `CardEffectSpawnMonst
 - `param_upgrade` - We can specify a card upgrade to apply when the monster is spawn.
 - `param_bool` - This flag controls whether to pass down stat changes present on the card to the spawned unit. If we did not set this then the Mr. Fleshy spawned would be exactly the same as the one spawned from the card.
 
-This just shows the versality of `CardEffectSpawnMonster` to see all of the parameters you can set with this effect see the [Effect Reference](Base-Game-Card-Effect-Reference#cardeffectspawnmonster) entry for it
+This just shows the versality of `CardEffectSpawnMonster`! To see all of the possible parameters you can set with this effect see the [Effect Reference](Base-Game-Card-Effect-Reference#cardeffectspawnmonster) entry for it
 
 ### Testing the card.
 
