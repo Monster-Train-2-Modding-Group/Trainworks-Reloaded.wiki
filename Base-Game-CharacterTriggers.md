@@ -50,10 +50,12 @@ This page documents the available triggers within the game engine, categorized b
 
 ### Strike (`OnAttacking`)
 - **JSON Name:** `on_attacking`
+- **`overrideTargetCharacter`:** Character Attacked.
 - **Notes:** N/A
 
 ### Strike (Alternative) (`OnAttackingBeforeDamage`)
 - **JSON Name:** `on_attacking_before_damage`
+- **`overrideTargetCharacter`:** Character Attacked.
 - **Notes:** Alternate version of Strike used by Plague Doctor, Frostpiercer, Combustible Suit, Arkion Pushback.
 
 ### Extinguish (`OnDeath`)
@@ -105,6 +107,7 @@ This page documents the available triggers within the game engine, categorized b
 ### Revenge (`OnHit`)
 - **JSON Name:** `on_hit`
 - **param_int (threshold param):** Damage taken.
+- **param_int2 (relic param):** Damage type.
 - **Notes:** N/A
 
 ### Slay (`OnKill`)
@@ -215,7 +218,9 @@ Since these triggers do not have an in game name you generally do not want to gi
 
 ### OnQueuedStatusEffectToAdd
 - **JSON Name:** `on_queued_status_effect_to_add`
-- **param_int (threshold param):** Bonus stack count.
+- **param_int (threshold param):** Bonus stack count for Status ID.
+- **param_int2 (relic param):** Tracking ID of Room Modifier (see notes).
+- **param_string (relic param):** Status ID.
 - **Notes:** Used Exclusively By RoomStateAddStatusEffectOnStatusApplied
 
 ### OnRemoveHatch
@@ -233,6 +238,8 @@ Since these triggers do not have an in game name you generally do not want to gi
 ### OnStatusEffectChanged
 - **JSON Name:** `on_status_effect_changed`
 - **param_int (threshold param):** Amount of Status ID stacks.
+- **param_int2 (relic param):** Change in amount of Status ID.
+- **param_string (relic param):** Status ID.
 - **Notes:** N/A
 
 ### OnTimebomb
@@ -242,11 +249,13 @@ Since these triggers do not have an in game name you generally do not want to gi
 ### OnTroopAdded
 - **JSON Name:** `on_troop_added`
 - **param_int (threshold param):** Total amount of Troop.
+- **param_int2 (relic param):** Number of Troop stacks added.
 - **Notes:** N/A
 
 ### OnTroopRemoved
 - **JSON Name:** `on_troop_removed`
 - **param_int (threshold param):** Total amount of Troop.
+- **param_int2 (relic param):** Number of Troop stacks removed.
 - **Notes:** N/A
 
 ### OnUnitAbilityAvailable
