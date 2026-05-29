@@ -829,7 +829,7 @@ The important addition is:
   ],
 ```
 
-- `trigger_at_threshold` - A new property, the purpose of this field changes depending on the trigger. For Revenge specifically, the value here will be compared with the damage taken by the unit, if the damage taken is more than this value then the trigger is allowed to fire.
+- `trigger_at_threshold` - A new property, the purpose of this field changes depending on the trigger. For Revenge specifically, the value here will be compared with the damage taken by the unit, if the damage taken is more than this value then the trigger is allowed to fire. If you wanted to know which triggers support this parameter see [Base Game CharacterTriggers Reference](Base-Game-CharacterTriggers) only triggers with `param_int (threshold param)` specified will support this.
   
 - `descriptions` - Just making a call out to mention that it is ok to hardcode the 20 here since there is no substitution for `trigger_at_threshold`.
   
