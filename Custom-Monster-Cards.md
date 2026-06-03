@@ -1063,15 +1063,25 @@ When the effect runs, it gets the number of stacks of Soul (`captured_soul`) fro
 You can verify that everything is working correctly with the following test:
 
 1. Give yourself the card during a battle.
+
 2. Play the unit.
-  - The unit should gain **Soul 1**.
-  - The card in your deck should now display **Soul 1**.
+
+   **Expected Result:**
+   - The unit should gain **Soul 1**.
+   - The card in your deck should now display **Soul 1**.
+
 3. Kill the unit and reform it using **Molded**.
+
 4. Play it again.
-  - The unit should gain another stack of Soul.
-  - The card should now display **Soul 2**.
+
+   **Expected Result:**
+   - The unit should gain another stack of Soul.
+   - The card should now display **Soul 2**.
+
 5. Play a Consume card.
-  - Funeral Bell should trigger its Etch ability.
-  - The front enemy should take damage equal to its current Soul value.
+
+   **Expected Result:**
+   - Funeral Bell should trigger its Etch ability.
+   - The front enemy should take damage equal to its current Soul value.
 
 If everything is working correctly, each time the unit is replayed throughout the run it will permanently gain more Soul, causing its Etch damage to continue scaling upward.
