@@ -1314,20 +1314,20 @@ Conductor defines a Card Trait, `CardTraitScalingUpgradeUnitAttackSafely` which 
 }
 ```
 
-`name` - Here we show how to reference a trait defined by another mod. Because the trait comes from Conductor, we specify both:
+* `name` - Here we show how to reference a trait defined by another mod. Because the trait comes from Conductor, we specify both:
 
 - The trait name (`id`): `@CardTraitScalingUpgradeUnitAttackSafely`
 - The mod that provides it (`mod_reference`): `Conductor`
 
 If this trait were defined in your own mod, you could reference it directly with `"name": "@CardTraitScalingUpgradeUnitAttackSafely"` instead.
 
-`param_int` - This controls the amount of Attack gained per Waxling in your deck.
+* `param_int` - This controls the amount of Attack gained per Waxling in your deck.
 
-`param_tracked_value` - This tells the trait which value to count. `num_specific_cards_in_deck` counts the number of matching cards in your permanent deck. It does not include temporary cards added during the current battle, that is, the Waxlings added by the Extinguish trigger will not count towards this value.
+* `param_tracked_value` - This tells the trait which value to count. `num_specific_cards_in_deck` counts the number of matching cards in your permanent deck. It does not include temporary cards added during the current battle, that is, the Waxlings added by the Extinguish trigger will not count towards this value.
 
-`param_card` - This tells the trait which card to count in the permanent deck.
+* `param_card` - This tells the trait which card to count in the permanent deck.
 
-`param_upgrade` - This parameter is specific to `CardTraitScalingUpgradeUnitAttackSafely`. It tells the trait which upgrade it is allowed to modify. The trait will only scale `WaxlingSummonUpgrade` and will ignore any other upgrades applied by the card. This is what makes the trait safer to use on monster cards.
+* `param_upgrade` - This parameter is specific to `CardTraitScalingUpgradeUnitAttackSafely`. It tells the trait which upgrade it is allowed to modify. The trait will only scale `WaxlingSummonUpgrade` and will ignore any other upgrades applied by the card. This is what makes the trait safer to use on monster cards.
 
 ### Testing the Card
 
