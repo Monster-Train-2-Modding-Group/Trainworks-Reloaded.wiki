@@ -862,7 +862,7 @@ This just shows the versality of `CardEffectSpawnMonster`! To see all of the pos
 - When the Revenge trigger fires a new Mr. Fleshy is spawned with just 10 health.
 
 
-Funeral Bell (Permascaling Unit)
+## Funeral Bell (Permascaling Unit)
 
 ### Overview
 
