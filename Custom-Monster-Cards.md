@@ -1085,3 +1085,278 @@ You can verify that everything is working correctly with the following test:
    - The front enemy should take damage equal to its current Soul value.
 
 If everything is working correctly, each time the unit is replayed throughout the run it will permanently gain more Soul, causing its Etch damage to continue scaling upward.
+
+
+## Waxling (Unit w/ a scaled effect / Custom Effects)
+
+### Overview
+
+For the final monster card in this tutorial series, we will create a unit with a scaled effect that changes based on the number of specific cards in your deck. We will also introduce how to use **custom effects and traits** defined by another mod.
+
+The card we will make is **Waxling**, a homage to Melting Remnant. Waxlings are small candle units that become stronger the more of them you collect.
+
+Waxling has two main behaviors:
+
+1. When played, it gains Attack based on the number of Waxling cards in your deck.
+2. When it dies, it creates another Waxling card and adds it to your discard pile.
+
+Download the card art [here](https://i.postimg.cc/dL021K83/dragoncostume.png) and the character art [here.](https://i.postimg.cc/Yhy1Ly33/dragoncostume-character.png)
+
+### Full JSON Definition
+
+This is the largest card definition we have written so far, and it brings together several concepts from previous tutorials:
+
+1. **Play Other Cards** introduced scaled effects for spell cards and card upgrades.
+2. **Hymnist Recruit** introduced adding cards during battle, adding cards permanently, and creating custom card pools.
+
+```json
+{
+  "$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
+  "cards": [
+    {
+      "id": "WaxlingUnit",
+      "descriptions": {
+        "english": "When played, Gain [traits0.power][attack] for each <b>Waxling</b> in your deck temporarily."
+      },
+      "card_art": "@WaxlingUnitCardArt",
+      "cost": 1,
+      "card_type": "monster",
+      "rarity": "rare",
+      "class": "ClassRemnant",
+      "targets_room": true,
+      "targetless": false,
+      "traits": ["@WaxlingSummonScaleAttack"],
+      "pools": [ "MegaPool" ],
+      "effects": [ "@SpawnWaxlingUnit" ]
+    }
+  ],
+  "traits": [
+    {
+      "id": "WaxlingSummonScaleAttack",
+      "name": {
+        "id": "@CardTraitScalingUpgradeUnitAttackSafely",
+        "mod_reference": "Conductor"
+      },
+      "param_int": 20,
+      "param_tracked_value": "num_specific_cards_in_deck",
+      "param_card": "@WaxlingUnit",
+      "param_upgrade": "@WaxlingSummonUpgrade"
+    }
+  ],
+  "characters": [
+    {
+      "id": "WaxlingUnitCharacter",
+      "names": {
+        "english": "Waxling"
+      },
+      "character_art": "@WaxlingUnitCharacterArt",
+      "size": 1,
+      "health": 3,
+      "attack_damage": 0,
+      "triggers": ["@WaxlingSummonScaleByWaxlings", "@WaxlingExtinguishAddWaxling"]
+    }
+  ],
+  "character_triggers": [
+    {
+      "id": "WaxlingSummonScaleByWaxlings",
+      "trigger": "on_unscaled_spawn",
+      "effects": ["@WaxlingScaleAttackByWaxlings"]
+    },
+    {
+      "id": "WaxlingExtinguishAddWaxling",
+      "trigger": "on_death",
+      "descriptions": {
+        "english": "Add a <b>Waxling</b> to the discard pile."
+      },
+      "effects": ["@WaxlingAddWaxling"]
+    }
+  ],
+  "effects": [
+    {
+      "id": "SpawnWaxlingUnit",
+      "name": "CardEffectSpawnMonster",
+      "target_mode": "room",
+      "param_character": "@WaxlingUnitCharacter"
+    },
+    {
+      "id": "WaxlingScaleAttackByWaxlings",
+      "name": "CardEffectAddCardUpgradeToUnits",
+      "target_mode": "self",
+      "param_int": 1,
+      "param_upgrade": "@WaxlingSummonUpgrade"
+    },
+    {
+      "id": "WaxlingAddWaxling",
+      "name": "CardEffectAddBattleCard",
+      "param_int": 1,
+      "param_int_2": 1,
+      "param_card_pool": "@WaxlingOnlyPool",
+      "ignore_temporary_modifiers_from_source": false,
+      "copy_modifiers_from_source": false,
+      "filter_based_on_main_sub_class": false
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "WaxlingSummonUpgrade",
+      "upgrade_will_be_scaled_by_non_magic_power_trait": true
+    }
+  ],
+  "card_pools": [
+    {
+      "id": "WaxlingOnlyPool",
+      "cards": [
+        "@WaxlingUnit"
+      ]
+    }
+  ],
+  "game_objects": [
+    {
+      "id": "WaxlingUnitCardArt",
+      "type": "card_art",
+      "extensions": {
+        "card_art": {
+          "sprite": "@WaxlingUnitCardSprite"
+        }
+      }
+    },
+    {
+      "id": "WaxlingUnitCharacterArt",
+      "type": "character_art",
+      "extensions": {
+        "character_art": {
+          "sprite": "@WaxlingUnitCharacterSprite"
+        }
+      }
+    }
+  ],
+  "sprites": [
+    {
+      "id": "WaxlingUnitCardSprite",
+      "path": "textures/card_art/WaxlingUnit.png"
+    },
+    {
+      "id": "WaxlingUnitCharacterSprite",
+      "path": "textures/character_art/WaxlingUnit.png"
+    }
+  ]
+}
+
+```
+
+### Card Text
+
+For this card, we explicitly set the `descriptions` field:
+
+```json
+"descriptions": {
+  "english": "When played, Gain [trait0.power][attack] for each <b>Waxling</b> in your deck temporarily."
+}
+```
+
+This gives the card its base text.
+
+Normally, character triggers can generate text automatically when they have player-facing descriptions. However, the trigger we use for Waxling's scaling effect does not have normal player-facing text, so we provide the card text directly on the card instead.
+
+The `[trait0.power]` text is filled in by the scaling trait. As the number of Waxlings in your deck changes, this value updates to show the correct amount of Attack the unit will gain when played.
+
+### Character Triggers
+
+Waxling has two character triggers:
+
+1. A trigger that fires when the unit is spawned that applies temporary Attack.
+2. An Extinguish trigger that adds another Waxling card to your discard pile.
+
+For the first trigger:
+
+```json
+{
+  "id": "WaxlingSummonScaleByWaxlings",
+  "trigger": "on_unscaled_spawn",
+  "effects": ["@WaxlingScaleAttackByWaxlings"]
+}
+```
+
+We omit the `descriptions` field here because `on_unscaled_spawn` does not have a normal player-facing trigger name. Setting it here would result in the text ": <trigger description here>" appearing on the card. Do not set descriptions for triggers that don't have a player-facing in game name.
+
+The `on_unscaled_spawn` trigger has timing similar to **Summon**, but with two important differences:
+
+1. **Transcendimp does not replay it.**  
+  Transcendimp only replays normal Summon effects, which use `on_spawn`.
+2. **Ashes of the Fallen does not double it.**  
+  Since this is not a normal Summon trigger, it is not eligible to fire twice when triggered.
+
+This makes `on_unscaled_spawn` useful when you want a unit to modify itself as it enters play, but you do not want the effect to behave like a normal Summon ability.
+
+### Traits
+
+Since we want to scale an effect on a monster card, we need to add a trait to the card.
+
+We have already seen scaled effects in the **Play Other Cards** tutorial. However, many of the base game scaling traits were designed for spell cards, not monster cards.
+
+For example, `CardTraitScalingUpgradeUnitAttack` can cause problems when used on a monster card. That trait watches for upgrades applied by the card. If a monster card has multiple effects that apply upgrades to itself or other units, the trait may modify upgrades that were not intended to be scaled.
+
+To avoid that issue, we use a custom trait from **Conductor**. Conductor is a modding library that provides reusable effects, status effects, triggers, keywords, and traits for mod authors.
+
+Conductor defines a Card Trait, `CardTraitScalingUpgradeUnitAttackSafely` which is designed specifically to avoid accidentally scaling the wrong upgrade.
+
+```json
+{
+  "id": "WaxlingSummonScaleAttack",
+  "name": {
+    "id": "@CardTraitScalingUpgradeUnitAttackSafely",
+    "mod_reference": "Conductor"
+  },
+  "param_int": 20,
+  "param_tracked_value": "num_specific_cards_in_deck",
+  "param_card": "@WaxlingUnit",
+  "param_upgrade": "@WaxlingSummonUpgrade"
+}
+```
+
+`name` - Here we show how to reference a trait defined by another mod. Because the trait comes from Conductor, we specify both:
+
+- The trait name (`id`): `@CardTraitScalingUpgradeUnitAttackSafely`
+- The mod that provides it (`mod_reference`): `Conductor`
+
+If this trait were defined in your own mod, you could reference it directly with `"name": "@CardTraitScalingUpgradeUnitAttackSafely"` instead.
+
+`param_int` - This controls the amount of Attack gained per Waxling in your deck.
+
+`param_tracked_value` - This tells the trait which value to count. `num_specific_cards_in_deck` counts the number of matching cards in your permanent deck. It does not include temporary cards added during the current battle, that is, the Waxlings added by the Extinguish trigger will not count towards this value.
+
+`param_card` - This tells the trait which card to count in the permanent deck.
+
+`param_upgrade` - This parameter is specific to `CardTraitScalingUpgradeUnitAttackSafely`. It tells the trait which upgrade it is allowed to modify. The trait will only scale `WaxlingSummonUpgrade` and will ignore any other upgrades applied by the card. This is what makes the trait safer to use on monster cards.
+
+### Testing the card.
+
+### Testing the Card
+
+You can verify that everything is working correctly with the following test:
+
+1. Give yourself one Waxling card during a battle.
+  
+  **Expected Result:**
+  
+  - The card should show that it will gain **20 Attack** when played.
+2. Give yourself a second Waxling card during the same battle.
+  
+  **Expected Result:**
+  
+  - Both Waxling cards should show that they will gain **40 Attack** when played.
+3. Play one of the Waxlings.
+  
+  **Expected Result:**
+  
+  - The unit should enter play and immediately gain **40 Attack**.
+4. Kill the Waxling.
+  
+  **Expected Result:**
+  
+  - A copy of Waxling should be added to your discard pile.
+  - The dead Waxling card should show it has **0 Attack** in the consume pile.
+  - The dead Waxling card should still show that it will gain **40 Attack** when played.
+  - The new Waxling in your discard pile should also show that it will gain **40 Attack** when played.
+
+Remember that `num_specific_cards_in_deck` only counts cards in your permanent deck. It does not count temporary cards created during the current battle.
