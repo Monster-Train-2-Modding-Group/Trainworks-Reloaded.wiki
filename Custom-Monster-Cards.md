@@ -935,7 +935,7 @@ At this point this should be pretty familar, I will only go into the effects her
       "id": "FuneralBellPermanetSoul",
       "name": "CardEffectAddCardUpgradeToUnits",
       "target_mode": "self",
-      "param_int": 2,
+      "param_int_3": 2,
       "param_bool": true,
       "param_upgrade": "@AddSoul1"
     },
@@ -999,18 +999,18 @@ At this point this should be pretty familar, I will only go into the effects her
 
 To permanently upgrade a unit, we, of course, use the `CardEffectAddCardUpgradeToUnits` effect.
 
-```
+```json
 {
   "id": "FuneralBellPermanentSoul",
   "name": "CardEffectAddCardUpgradeToUnits",
   "target_mode": "self",
-  "param_int": 2,
+  "param_int_3": 2,
   "param_bool": true,
   "param_upgrade": "@AddSoul1"
 },
 ```
 
-- `param_int` - Controls the upgrade lifetime. A value of 2 means the upgrade is applied permanently.
+- `param_int_3` - Controls the upgrade lifetime. A value of 2 means the upgrade is applied permanently.
 - `param_bool` - This flag is important when the same upgrade may be applied repeatedly. When set to `true`, the game updates the existing upgrade instead of creating a brand-new `CardUpgradeState` every time the effect triggers. This reduces unnecessary object creation and improves performance.
 
 On the associated upgrade itself.
