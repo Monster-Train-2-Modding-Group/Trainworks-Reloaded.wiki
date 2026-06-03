@@ -860,3 +860,218 @@ This just shows the versality of `CardEffectSpawnMonster`! To see all of the pos
 - Play the unit into a room.
 - Play a spell to damage the unit with at least 20 damage, or have an enemy with 20 or more attack to hit the unit.
 - When the Revenge trigger fires a new Mr. Fleshy is spawned with just 10 health.
+
+
+Funeral Bell (Permascaling Unit)
+
+### Overview
+
+This character introduces a unit with **permanent scaling**. Whenever the unit is played, it permanently gains **Soul**, each time you summon the unit it becomes stronger throughout the run.
+
+We've already seen upgrades in the **Not Razorsharp Edge** tutorial, where upgrades were applied to units from a spell card. In this tutorial we'll apply upgrades **permanently** and use those upgrades to scale another effect.
+
+Download the card art [here](https://i.postimg.cc/dL021K83/dragoncostume.png) and the character art [here.](https://i.postimg.cc/Yhy1Ly33/dragoncostume-character.png)
+
+### Full JSON Definition
+
+At this point this should be pretty familar, I will only go into the effects here.
+
+```json
+{
+  "$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
+  "cards": [
+    {
+      "id": "FuneralBellUnit",
+      "card_art": "@FuneralBellUnitCardArt",
+      "cost": 1,
+      "card_type": "monster",
+      "rarity": "rare",
+      "class": "ClassUnderlegion",
+      "targets_room": true,
+      "targetless": false,
+      "pools": [ "MegaPool" ],
+      "effects": [ "@SpawnFuneralBellUnit" ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "FuneralBellUnitCharacter",
+      "names": {
+        "english": "Funeral Bell"
+      },
+      "character_art": "@FuneralBellUnitCharacterArt",
+      "size": 1,
+      "health": 1,
+      "attack_damage": 1,
+      "triggers": ["@FuneralBellSummonPermanentSoul", "@FuneralBellEtchDamage"]
+    }
+  ],
+  "character_triggers": [
+    {
+      "id": "FuneralBellSummonPermanentSoul",
+      "trigger": "on_spawn",
+      "descriptions": {
+        "english": "Gain <nobr><b>Soul [effect0.upgrade.status0.power]</b></nobr> permanently."
+      },
+      "effects": ["@FuneralBellPermanetSoul"]
+    },
+    {
+      "id": "FuneralBellEtchDamage",
+      "trigger": "card_exhausted",
+      "descriptions": {
+        "english": "Deal [effect0.power] damage per <b>Soul</b> to the front enemy unit."
+      },
+      "effects": ["@FuneralBellDamagePerSoul"]
+    }
+  ],
+  "effects": [
+    {
+      "id": "SpawnFuneralBellUnit",
+      "name": "CardEffectSpawnMonster",
+      "target_mode": "room",
+      "param_character": "@FuneralBellUnitCharacter"
+    },
+    {
+      "id": "FuneralBellPermanetSoul",
+      "name": "CardEffectAddCardUpgradeToUnits",
+      "target_mode": "self",
+      "param_int": 2,
+      "param_bool": true,
+      "param_upgrade": "@AddSoul1"
+    },
+    {
+      "id": "FuneralBellDamagePerSoul",
+      "name": "CardEffectDamage",
+      "target_team": "heroes",
+      "target_mode": "front_in_room",
+      "param_int": 1,
+      "use_status_effect_multiplier": true,
+      "status_effect_multiplier": "captured_soul"
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "AddSoul1",
+      "status_effect_upgrades": [
+        {
+          "status": "captured_soul",
+          "count": 1,
+          "from_permanent_upgrade": true
+        }
+      ]
+    }
+  ],
+  "game_objects": [
+    {
+      "id": "FuneralBellUnitCardArt",
+      "type": "card_art",
+      "extensions": {
+        "card_art": {
+          "sprite": "@FuneralBellUnitCardSprite"
+        }
+      }
+    },
+    {
+      "id": "FuneralBellUnitCharacterArt",
+      "type": "character_art",
+      "extensions": {
+        "character_art": {
+          "sprite": "@FuneralBellUnitCharacterSprite"
+        }
+      }
+    }
+  ],
+  "sprites": [
+    {
+      "id": "FuneralBellUnitCardSprite",
+      "path": "textures/card_art/FuneralBellUnit.png"
+    },
+    {
+      "id": "FuneralBellUnitCharacterSprite",
+      "path": "textures/character_art/FuneralBellUnit.png"
+    }
+  ]
+}
+
+```
+
+### Permanent Upgrades
+
+To permanently upgrade a unit, we, of course, use the `CardEffectAddCardUpgradeToUnits` effect.
+
+```
+{
+  "id": "FuneralBellPermanentSoul",
+  "name": "CardEffectAddCardUpgradeToUnits",
+  "target_mode": "self",
+  "param_int": 2,
+  "param_bool": true,
+  "param_upgrade": "@AddSoul1"
+},
+```
+
+- `param_int` - Controls the upgrade lifetime. A value of 2 means the upgrade is applied permanently.
+- `param_bool` - This flag is important when the same upgrade may be applied repeatedly. When set to `true`, the game updates the existing upgrade instead of creating a brand-new `CardUpgradeState` every time the effect triggers. This reduces unnecessary object creation and improves performance.
+
+On the associated upgrade itself.
+
+```json
+    {
+      "id": "AddSoul1",
+      "status_effect_upgrades": [
+        {
+          "status": "captured_soul",
+          "count": 1,
+          "from_permanent_upgrade": true
+        }
+      ]
+    }
+```
+
+- `from_permanent_upgrade` - This should be set to true since the upgrade will be applied permenantly to the card, this is to ensure the card's text is updated correctly.
+  
+
+### Damaging based on Status Effect
+
+The second ability demonstrates another way to create scaling effects.
+
+Instead of dealing a fixed amount of damage, the damage is multiplied by the number of stacks of **Soul** on the unit.
+
+```json
+    {
+      "id": "FuneralBellDamagePerSoul",
+      "name": "CardEffectDamage",
+      "target_team": "heroes",
+      "target_mode": "front_in_room",
+      "param_int": 1,
+      "use_status_effect_multiplier": true,
+      "status_effect_multiplier": "captured_soul"
+    }
+```
+
+- `param_int` - Sets the base damage dealt.
+  
+- `use_status_effect_multiplier` - We enable the status effect based scaling by setting this to true
+  
+- `status_effect_multiplier` - Specifies which status effect should be used as the multiplier.
+  
+When the effect runs, it gets the number of stacks of Soul (`captured_soul`) from the character whose effect is being triggered, in this case Funeral Bell. Then multiplies the number of stacks by `param_int` to get the amount of damage to deal.
+  
+
+### Testing the card.
+
+You can verify that everything is working correctly with the following test:
+
+1. Give yourself the card during a battle.
+2. Play the unit.
+  - The unit should gain **Soul 1**.
+  - The card in your deck should now display **Soul 1**.
+3. Kill the unit and reform it using **Molded**.
+4. Play it again.
+  - The unit should gain another stack of Soul.
+  - The card should now display **Soul 2**.
+5. Play a Consume card.
+  - Funeral Bell should trigger its Etch ability.
+  - The front enemy should take damage equal to its current Soul value.
+
+If everything is working correctly, each time the unit is replayed throughout the run it will permanently gain more Soul, causing its Etch damage to continue scaling upward.
