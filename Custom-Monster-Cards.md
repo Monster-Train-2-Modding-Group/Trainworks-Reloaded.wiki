@@ -1361,3 +1361,30 @@ You can verify that everything is working correctly with the following test:
   - The new Waxling in your discard pile should also show that it will gain **40 Attack** when played.
 
 Remember that `num_specific_cards_in_deck` only counts cards in your permanent deck. It does not count temporary cards created during the current battle.
+
+## Summary
+
+Congrats on reading until the end. This and the last tutorial should cover the most basic cards you can create. You should now know how to do the following.
+
+1. How to make a new Monster subtype.
+2. How to make a monster card with a static image for the character.
+3. How to make a monster with a Trigger.
+4. How to make a monster with a Room Modifier.
+5. How to make a monster that spawns monsters.
+6. How to make a monster with a conditional trigger
+7. How to make a monster with an ability.
+8. How to make a monster with some starting status effect stacks.
+9. How to make a monster that has a effect that permanently scales it for the run.
+10. How to make a monster with an effect that is scaled
+11. How to use custom things from other mods.
+
+
+Again with the [MonsterTrain2GameData](https://github.com/brandonandzeus/MonsterTrain2GameData/tree/main/CharacterData) repo and some research, there's no limit to what you can make here. Some additional things that Monsters can do that weren't covered here.
+
+1. Enchanters. Units that apply a status effect to other units on the floor as soon as they are spawned or moved to the floor. Units such as the Hymnists or Entropy Seraph are examples.
+2. Grafted Equipment. If you wanted to graft equipment to a unit you simply set the `grafted_equipment` property on the character to a reference to the equipment card.
+3. Heroes. Heroes can also be created the same way, you just don't make cards for them
+4. Anything from the spell card tutorial can also be applied to monster cards. That is you can have monster cards that do more than just spawn a monster. You can put Card Triggers on Monster cards as well.
+
+
+Next: [Custom Equipment and Rooms](Custom-Room-Equipment-Cards)
