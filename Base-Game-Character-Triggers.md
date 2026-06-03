@@ -268,7 +268,7 @@ Since these triggers do not have an in game name you generally do not want to gi
 
 ### OnUnscaledSpawn
 - **JSON Name:** `on_unscaled_spawn`
-- **Notes:** Invisible Summon Trigger that was used by Kinhost Carapace in MT1
+- **Notes:** Invisible Summon Trigger that was used by Kinhost Carapace in MT1. This is a Summon trigger whose effects aren't copied by Transcendimp.
 
 ### PostAttemptedAscension
 - **JSON Name:** `post_attempted_ascension`
