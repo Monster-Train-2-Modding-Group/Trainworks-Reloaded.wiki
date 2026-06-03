@@ -1329,8 +1329,6 @@ If this trait were defined in your own mod, you could reference it directly with
 
 `param_upgrade` - This parameter is specific to `CardTraitScalingUpgradeUnitAttackSafely`. It tells the trait which upgrade it is allowed to modify. The trait will only scale `WaxlingSummonUpgrade` and will ignore any other upgrades applied by the card. This is what makes the trait safer to use on monster cards.
 
-### Testing the card.
-
 ### Testing the Card
 
 You can verify that everything is working correctly with the following test:
