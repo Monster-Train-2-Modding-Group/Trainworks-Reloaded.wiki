@@ -1,184 +1,432 @@
-For many of you, this is probably the exciting part. In fact, it may be so exciting that you skipped right over [the previous tutorial about spell cards.](Custom-Spell-Cards) Don't do that. Monster cards are actually just spell cards that summon monsters, and I'm not going to repeat things that were already covered there, so go back and read it over.
+Welcome! In this tutorial, we will create both an **Equipment** and a **Room** card and explain how both works.
 
-Once you've done that, you can move on to the next section.
+Equipment and Room cards both are very similar in setup. Before starting this tutorial, make sure you understand how **Card Upgrades** work by reading:
 
-## Blue-Eyes White Dragon (Basic Banner Unit)
+- [Custom Spell Cards](Custom-Spell-Cards)
+- [Custom Monster Cards](Custom-Monster-Cards)
+
+#### Heavy Spiked Shield
 
 ### Overview
-The first card we will create is a Banner unit. A true classic. Blue Eyes White Dragon. This will cover the basic skeleton of a Monster Card, and common things you must set for all monster cards as well as more on specific card pools for monster cards.
 
-Download the card art [here](https://i.postimg.cc/18t1n9k9/blueeyes.png), then download the monster art [here.](https://i.postimg.cc/5XRd8hJ8/blueeyes-character.png) They're both static images. Animated characters are much more complicated, so they're covered in their own dedicated tutorial.
+The equipment card we will create is **Heavy Spiked Shield**.
 
-Of course Blue Eyes will be placed in the Pyreborne clan and have the Dragon subtype.
+This shield demonstrates the basic setup for an equipment card. When attached to a unit, it:
+
+- Increases the unit's capacity by 1.
+- Gives the unit **20 Spikes**.
+- Gives the unit **50 Armor**.
+- Gives the unit **30 additional Spikes** while it is in the front of the room.
+
+Download the card art [here](https://i.postimg.cc/18t1n9k9/blueeyes.png), then download the equipment icon [here](https://i.postimg.cc/5XRd8hJ8/blueeyes-character.png).
 
 ### Full JSON Definition
 
-For monster cards we make a card with a singular effect to spawn a character. Then we define the character to spawn. As shown below.
+Equipment cards are set up like other cards, but with two important differences:
+
+1. The card's `card_type` is set to `equipment`.
+2. The card uses `CardEffectAttachEquipment` as its main effect.
+
+The equipment itself is defined as a `CardUpgrade`.
 
 ```json
 {
   "$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
   "cards": [
     {
-      "id": "BlueEyesCard",
-      "cost": 3,
-      "card_type": "monster",
-      "rarity": "rare",
-      "class": "ClassPyreborne",
-      "pools": [
-        "UnitsAllBanner",
-        "UnitsPyreborneBanner"
-      ],
-      "card_art": "@BlueEyesCardArt",
-      "effects": [
-        "@SpawnBlueEyes"
-      ]
-    }
-  ],
-  "characters": [
-    {
-      "id": "BlueEyesCharacter",
+      "id": "SpikedShieldCard",
+      "cost": 1,
+      "card_type": "equipment",
       "names": {
-        "english": "Blue Eyes White Dragon"
+        "english": "Heavy Spiked Shield"
       },
-      "character_art": "@BlueEyesCharacterArt",
-      "size": 5,
-      "attack_damage": 3000,
-      "health": 2500,
-      "subtypes": [
-        "SubtypesData_Dragon",
-        "SubtypesData_BannerUnit"
+      "descriptions": {
+        "english": "+[effect0.upgrade.bonussize][capacity]."
+      },
+      "rarity": "uncommon",
+      "targets_room": true,
+      "targetless": false,
+      "card_art": "@SpikedShieldCardArt",
+      "effects": [
+        "@SpikedShieldEquip"
+      ],
+      "pools": [
+        "RoomAndEquipmentDraftPool",
+        "RoomAndEquipmentMerchant_EquipmentPool",
+        "EquipmentPoolNonEnemy",
+        "FreeEquipmentMutatorPool",
+        "RedCrownEquipmentPool",
+        "RandomGraftedEquipmentForEvent_NoVoidArms_EquipmentPool"
       ]
     }
   ],
   "effects": [
     {
-      "id": "SpawnBlueEyes",
-      "name": "CardEffectSpawnMonster",
-      "param_character": "@BlueEyesCharacter"
+      "id": "SpikedShieldEquip",
+      "name": "CardEffectAttachEquipment",
+      "target_mode": "drop_target_character",
+      "target_team": "monsters",
+      "param_upgrade": "@SpikedShieldUpgrade"
+    },
+    {
+      "id": "SpikedShieldMoreSpiky",
+      "name": "CardEffectAddTempCardUpgradeToUnits",
+      "target_mode": "self",
+      "param_upgrade": "@Spikes30",
+      "param_int_3": 1
+    },
+    {
+      "id": "SpikedShieldLessSpiky",
+      "name": "CardEffectRemoveTempUpgradeFromUnit",
+      "target_mode": "self",
+      "param_upgrade": "@Spikes30",
+      "param_bool": true
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "SpikedShieldUpgrade",
+      "bonus_size": 1,
+      "status_effect_upgrades": [
+        {
+          "status": "spikes",
+          "count": 20
+        },
+        {
+          "status": "armor",
+          "count": 50
+        }
+      ],
+      "trigger_upgrades": [
+        "@SpikedShieldVanguardMoreSpiky",
+        "@SpikedShieldVanguardLostLessSpiky"
+      ],
+      "icon": "@SpikedShieldIcon"
+    },
+    {
+      "id": "Spikes30",
+      "status_effect_upgrades": [
+        {
+          "status": "spikes",
+          "count": 30
+        }
+      ]
+    }
+  ],
+  "character_triggers": [
+    {
+      "id": "SpikedShieldVanguardMoreSpiky",
+      "trigger": "on_deathwish",
+      "descriptions": {
+        "english": "Gain [spikes] [effect0.upgrade.status0.power]."
+      },
+      "effects": [
+        "@SpikedShieldMoreSpiky"
+      ]
+    },
+    {
+      "id": "SpikedShieldVanguardLostLessSpiky",
+      "trigger": "on_deathwish_lost",
+      "effects": [
+        "@SpikedShieldLessSpiky"
+      ]
     }
   ],
   "game_objects": [
     {
-      "id": "BlueEyesCardArt",
+      "id": "SpikedShieldCardArt",
       "type": "card_art",
       "extensions": {
         "card_art": {
-          "sprite": "@BlueEyesCardSprite"
-        }
-      }
-    },
-    {
-      "id": "BlueEyesCharacterArt",
-      "type": "character_art",
-      "extensions": {
-        "character_art": {
-          "sprite": "@BlueEyesCharacterSprite"
+          "sprite": "@SpikedShieldCardSprite"
         }
       }
     }
   ],
   "sprites": [
     {
-      "id": "BlueEyesCardSprite",
-      "path": "textures/card_art/blueeyes.png"
+      "id": "SpikedShieldCardSprite",
+      "path": "textures/card_art/SpikedShield.png"
     },
     {
-      "id": "BlueEyesCharacterSprite",
-      "path": "textures/character_art/blueeyes_character.png"
+      "id": "SpikedShieldIcon",
+      "path": "textures/icons/SpikedShieldIcon.png"
+    }
+  ]
+}
+
+```
+
+### Breaking Down the Card Fields
+
+```json
+{
+  "id": "SpikedShieldCard",
+  "cost": 1,
+  "card_type": "equipment",
+  "names": {
+    "english": "Heavy Spiked Shield"
+  },
+  "descriptions": {
+    "english": "+[effect0.upgrade.bonussize][capacity]."
+  },
+  "rarity": "uncommon",
+  "targets_room": true,
+  "targetless": false,
+  "card_art": "@SpikedShieldCardArt",
+  "effects": [
+    "@SpikedShieldEquip"
+  ],
+  "pools": [
+    "RoomAndEquipmentDraftPool",
+    "RoomAndEquipmentMerchant_EquipmentPool",
+    "EquipmentPoolNonEnemy",
+    "FreeEquipmentMutatorPool",
+    "RedCrownEquipmentPool",
+    "RandomGraftedEquipmentForEvent_NoVoidArms_EquipmentPool"
+  ]
+}
+```
+
+A few things to note.
+
+- **`card_type`** - This tells the game that this card is an equipment card. Be sure to set this correctly, because the game uses it to determine the card's behavior and presentation.
+- **`descriptions`** - We set the base description. Equipment cards automatically show many common stat changes, such as Attack and Health modifications. However, size changes are not shown automatically, so we include the capacity increase in the description.
+- **`pools`** - Equipment should be added to several pools so it can appear in the correct places.Since this card is clanless, we do **not** add it to `MegaPool` or any clan-specific pools..
+  - `RoomAndEquipmentMerchant_EquipmentPool` - **Mandatory**. All equipment should be added to this pool, regardless of rarity. If this pool is missing, the card's assets may not load correctly. This pool is used by the Merchant of Arms for the first shop item, which is an uncommon or rare Equipment.
+  - `RoomAndEquipmentDraftPool` - **Recommended**.
+    This is the pool used by the Armory map node.
+  - `EquipmentPoolNonEnemy` - **Recommended**. This is the pool used by Swordmaiden's effect. If the equipment is intended for friendly units, add it here. Note: If it is instead an equipment intended to be played on enemies, then add it to `EquipmentPoolEnemy` instead. 
+    Note: If the equipment is not added to either of these two pools, Then Swordmaiden won't be able to draw the equipment at all.
+  - `FreeEquipmentMutatorPool` - **Optional**.
+    Used by Truffles' ability and the Enchanted Armory mutator. Add the equipment here if it is clanless or, if its a equipment card from a clan, it is usable even when that clan is not primary or allied.
+  - `RedCrownEquipmentPool` - **Optional**.
+    Used by the Red Crown effect from the Cult of the Lamb crossover event. Add the equipment here if it is clanless or, if its a equipment card from a clan, it is usable even when that clan is not primary or allied.
+  - `RandomGraftedEquipmentForEvent_NoVoidArms_EquipmentPool` - **Optional**.
+    Allows this equipment to appear as a random graft option from the Plague Doctor event. Add the equipment here if it is clanless or, if its a equipment card from a clan, it is usable even when that clan is not primary or allied.
+
+### Equipment Effects
+
+The main effect used by equipment cards is `CardEffectAttachEquipment`.
+
+```json
+    {
+      "id": "SpikedShieldEquip",
+      "name": "CardEffectAttachEquipment",
+      "target_mode": "drop_target_character",
+      "target_team": "monsters",
+      "param_upgrade": "@SpikedShieldUpgrade"
+    },
+```
+
+This effect lets the player select a friendly unit and attach the equipment to it.
+
+The required field for this effect is:
+
+```
+"param_upgrade": "@SpikedShieldUpgrade"
+```
+
+This points to the upgrade that represents the equipment.
+
+### The Equipment upgrade
+
+The equipment itself is defined as an upgrade.
+
+```json
+    {
+      "id": "SpikedShieldUpgrade",
+      "bonus_size": 1,
+      "status_effect_upgrades": [
+        {
+          "status": "spikes",
+          "count": 20
+        },
+        {
+          "status": "armor",
+          "count": 50
+        }
+      ],
+      "trigger_upgrades": [
+        "@SpikedShieldVanguardMoreSpiky",
+        "@SpikedShieldVanguardLostLessSpiky"
+      ],
+      "icon": "@SpikedShieldIcon"
+    },
+```
+
+When the equipment is attached, this upgrade is applied to the unit.
+
+When the equipment is removed or replaced, the upgrade is removed as well. This reverts the changes made by the equipment.
+
+- `bonus_size` - Changes the unit's size.
+  
+  - Positive values increase size.
+  - Negative values decrease size.
+  - Unit size cannot go below 1 or above 6.
+- `status_effect_upgrades` - Adds status effects to the equipped unit.
+  
+  This respects modifiers such as **Dualism**. For example, if the unit has Dualism when the equipment is applied, it will gain **40 Spikes** and **100 Armor** instead.
+  
+- `trigger_upgrades` - Adds character triggers to the equipped unit, which will be explained in the next section.
+  
+- `icon` - Equipment requires an icon.
+  
+  This icon appears on the equipped character. It is also used in merged equipment card art. See [this image]() for a template.
+  
+
+### Character Triggers
+
+Now we will use a new trigger: **Vanguard**.
+
+Vanguard is one of the passive blue triggers. Its effect is active only while a condition is true.
+
+For Vanguard, the condition is:
+
+> The unit is in the front of the room.
+
+When the condition becomes true, the Vanguard trigger immediately runs. When the condition stops being true, a separate "lost" trigger runs to undo the effect.
+
+Internally, these triggers are named:
+
+- `on_deathwish` — Vanguard
+- `on_deathwish_lost` — Lost Vanguard
+
+Note that `on_deathwish_lost` does not have a player-facing name.
+
+#### Vanguard Setup and Effects
+
+Here is the main Vanguard trigger:
+
+```json
+{
+  "id": "SpikedShieldVanguardMoreSpiky",
+  "trigger": "on_deathwish",
+  "descriptions": {
+    "english": "Gain [spikes] [effect0.upgrade.status0.power]."
+  },
+  "effects": [
+    "@SpikedShieldMoreSpiky"
+  ]
+}
+```
+
+This trigger applies the following effect:
+
+```json
+{
+  "id": "SpikedShieldMoreSpiky",
+  "name": "CardEffectAddTempCardUpgradeToUnits",
+  "target_mode": "self",
+  "param_upgrade": "@Spikes30"
+  "param_int_3": 1
+}
+```
+
+That effect applies this temporary upgrade:
+
+```json
+{
+  "id": "Spikes30",
+  "status_effect_upgrades": [
+    {
+      "status": "spikes",
+      "count": 30
     }
   ]
 }
 ```
 
+Together, these make the unit gain **30 Spikes** while it is in the front of the room.
 
-### Breaking Down the Card Fields
-A few things to note.
+The description uses replacement text to display the number of Spikes granted:
 
-- **`card_type`** - We set this to `monster`, be sure to set this properly. The game uses this to define the look and feel of the card. If it were set to spell it would still work; however, the card would not have the attack, health, and capacity icons present on the bottom and top of the card.
-- **`names`** - Notice we don't set `names` in the card's definition. The name of a monster card will be fetched from the character spawned by the card so no need to set that here it will be ignored.
-- **`pools`** - We add this to two card pools:
-    - `UnitsAllBanner` is the main pool containing ALL banner units. You should put your banner units in this pool, otherwise it will not be picked for the Unit Banner reward after the ring 3 major boss battle.
-    - `UnitsPyreborneBanner` is the pool containing just Pyreborne's banner units. This pool is used for Pyreborne Banner map rewards.
-
-### Characters
-A new top level section. `characters` specifies a list of characters we will define. Characters are any units you see in battle, your units, enemy units, even Flying Bosses, and the Titans all can be defined here, they are all the same type of data.
-
-```json
-  "characters": [
-    {
-      "id": "BlueEyesCharacter",
-      "names": {
-        "english": "Blue Eyes White Dragon"
-      },
-      "character_art": "@BlueEyesCharacterArt",
-      "size": 5,
-      "attack_damage": 3000,
-      "health": 2500,
-      "subtypes": [
-        "SubtypesData_Dragon",
-        "SubtypesData_BannerUnit"
-      ]
-    }
-  ],
+```
+[effect0.upgrade.status0.power]
 ```
 
-We define one character with `id` `BlueEyesCharacter` we will use this in the effects section coming up shortly. We give this character a name which in english is Blue Eyes White Dragon, like with card names you can specify translations in the other langauges supported by Monster Train 2.
+This references the first effect's upgrade, then the first status effect inside that upgrade, and gets its count.
 
-- **`character_art`** - Just like with cards, characters also need a sprite, we define this later.
-- **`size`** - This is how much space the unit takes, this can be a number from 1 to 6, here this unit will take 5 capacity on the floor.
-- **`attack_damage`** - This is how much attack the character has, staying true to his homage its 3000.
-- **`health`** - The units HP. 2500.
-- **`subtypes`** - Important field this determines what subtypes the character has. To make a unit a banner unit the special hidden subtype `SubtypesData_BannerUnit` is used. We also want to make it the Dragon subtype so the subtype corresponding to that is `SubtypesData_Dragon`. The full list of subtypes is in the schema and will be present in autocomplete they are fairly intuitive what they are given the name.
+#### Removing the Vanguard Bonus
 
+Because Vanguard is conditional, we also need to remove the bonus when the unit is no longer in front.
 
-### Effects
+If we do not do this, the unit will gain another 30 Spikes every time it moves to the front without losing the previous bonus.
+
 ```json
+{
+  "id": "SpikedShieldVanguardLostLessSpiky",
+  "trigger": "on_deathwish_lost",
   "effects": [
-    {
-      "id": "SpawnBlueEyes",
-      "name": "CardEffectSpawnMonster",
-      "param_character": "@BlueEyesCharacter"
-    }
-  ],
+    "@SpikedShieldLessSpiky"
+  ]
+}
 ```
 
-Here we show a new `CardEffect` type - `CardEffectSpawnMonster`. This card effect, you guessed it. Spawns a monster. All you need to tell it is which character to spawn, we specify the BlueEyesCharacter we just defined. Remember to reference it we need to prepend an '@' to its id. All monster cards will have an effect that spawns the character in.
-
-### GameObjects and Sprites
-These sections will be simple since we are defining an non-animated sprite with just a static image.
-
-Here is the game object definition. Just like with cards we specify we want a character art gameobject created for us. Be sure to set the type as `character_art` you can't reuse the card art GameObjects for character art as they have a different structure. You can reuse the card sprite for the character_art by setting `sprite` below to be the same sprite reference for the card art.
+This trigger uses the following effect:
 
 ```json
-    {
-      "id": "BlueEyesCharacterArt",
-      "type": "character_art",
-      "extensions": {
-        "character_art": {
-          "sprite": "@BlueEyesCharacterSprite"
-        }
-      }
-    }
+{
+  "id": "SpikedShieldLessSpiky",
+  "name": "CardEffectRemoveTempUpgradeFromUnit",
+  "target_mode": "self",
+  "param_upgrade": "@Spikes30",
+  "param_bool": true
+}
 ```
 
-```json
-    {
-      "id": "BlueEyesCharacterSprite",
-      "path": "textures/character_art/blueeyes_character.png"
-    }
-```
+This is an effect that removes a previously applied upgrade from a unit. `"param_bool": true` is the flag that makes the effect respect dualism.
+
+We also do **not** give `on_deathwish_lost` a description, because it does not have a player-facing name or icon. Addi### Why Use Temporary Upgrades Instead of Adding Spikes Directly?
+
+You may wonder why we use:
+
+`CardEffectAddTempCardUpgradeToUnits`and `CardEffectRemoveTempUpgradeFromUnit`
+
+instead of directly adding and removing Spikes with `CardEffectAddStatusEffect` and `CardEffectRemoveStatusEffect`.
+
+The reason is subtle but important.
+
+`CardEffectRemoveStatusEffect` removes the **exact amount** specified by the effect. It does not account for modifiers like **Dualism**.
+
+For example:
+
+1. A unit has Dualism.
+2. It moves to the front of the room.
+3. The Vanguard effect grants 30 Spikes, but Dualism doubles that to 60 Spikes.
+4. The unit later moves out of the front position.
+5. If we used `CardEffectRemoveStatusEffect`, only 30 Spikes would be removed.
+
+That would leave the unit with 30 extra Spikes it should not have.
+
+By applying the Spikes through a temporary upgrade instead, both the application and removal respect the same modifiers. This keeps the unit's stats correct.
 
 ### Testing Your Card
 
-Once your JSON is saved, rebuild your project and copy to the `Bepinex/plugins` folder.  
+You can verify that everything is working correctly with the following test:
 
-If you check the logbook and search in Pyreborne you will see that the new card is in the logbook but hasn't been discovered yet. If you don't then check the following
-
-- All `@` references match defined IDs
-- There are no trailing commas in your JSON
-- The sprite path is correct
-
-Make sure that the BepinEx logs don't produce any warning or error text, If you have the console enabled simply checking for red/yellow text.
-
-You can give yourself the card by using one of the console mods if you are using Patty's DevConsole mod you can use the command `card BlueEyesCard` during a run to get the card for testing.
+1. Get a copy of the equipment and play it on an active monster.
+  
+  **Expected Result:**
+  
+  - The unit should immediately gain **20 Spikes** and **50 Armor**.
+  - The unit's size should increase by **1**.
+  - If the unit is in the front of the room, it should also gain **30 additional Spikes**.
+2. Spawn another unit in front of the equipped unit.
+  
+  **Expected Result:**
+  
+  - The equipped unit should immediately lose the **30 bonus Spikes** from Vanguard.
+3. Give yourself **Just Cause** and swap the unit's position.
+  
+  **Expected Result:**
+  
+  - The unit should gain or lose the **30 bonus Spikes** depending on whether it is in the front of the room.
+4. Replace the equipment on the unit.
+  
+  **Expected Result:**
+  
+  - The unit should lose **20 Spikes**.
+  - The unit should lose **50 Armor**.
+  - The unit's size should decrease by **1**.
+  - If the unit was in front of the room, it should also lose the **30 bonus Spikes** from Vanguard.
