@@ -5,7 +5,7 @@ Equipment and Room cards both are very similar in setup. Before starting this tu
 - [Custom Spell Cards](Custom-Spell-Cards)
 - [Custom Monster Cards](Custom-Monster-Cards)
 
-#### Heavy Spiked Shield
+## Heavy Spiked Shield
 
 ### Overview
 
