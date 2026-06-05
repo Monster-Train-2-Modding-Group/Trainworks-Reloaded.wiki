@@ -51,6 +51,7 @@ The equipment itself is defined as a `CardUpgrade`.
         "@SpikedShieldEquip"
       ],
       "pools": [
+        "EquipmentPool",
         "RoomAndEquipmentDraftPool",
         "RoomAndEquipmentMerchant_EquipmentPool",
         "EquipmentPoolNonEnemy",
@@ -178,6 +179,7 @@ The equipment itself is defined as a `CardUpgrade`.
     "@SpikedShieldEquip"
   ],
   "pools": [
+    "EquipmentPool",
     "RoomAndEquipmentDraftPool",
     "RoomAndEquipmentMerchant_EquipmentPool",
     "EquipmentPoolNonEnemy",
@@ -192,10 +194,11 @@ A few things to note.
 
 - **`card_type`** - This tells the game that this card is an equipment card. Be sure to set this correctly, because the game uses it to determine the card's behavior and presentation.
 - **`descriptions`** - We set the base description. Equipment cards automatically show many common stat changes, such as Attack and Health modifications. However, size changes are not shown automatically, so we include the capacity increase in the description.
-- **`pools`** - Equipment should be added to several pools so it can appear in the correct places.Since this card is clanless, we do **not** add it to `MegaPool` or any clan-specific pools..
-  - `RoomAndEquipmentMerchant_EquipmentPool` - **Mandatory**. All equipment should be added to this pool, regardless of rarity. If this pool is missing, the card's assets may not load correctly. This pool is used by the Merchant of Arms for the first shop item, which is an uncommon or rare Equipment.
+- **`pools`** - Equipment should be added to several pools so it can appear in the correct places.Since this card is clanless, we do **not** add it to `MegaPool` or any clan-specific pools.
+  - `EquipmentPool` - **Mandatory**. This card pool contains ALL equipment cards. Cards in this pool are preloaded at the start of the run. Failure to include the card in this pool may result in a Game Data files are corrupted error, so don't forget to include it in this pool.
+  - `RoomAndEquipmentMerchant_EquipmentPool` - **Recommended**. Equipment should be added to this pool, regardless of rarity. This pool is used by the Merchant of Arms for the first shop item, which is an uncommon or rare Equipment. Event specific equipment or non draftable equipment should not be added.
   - `RoomAndEquipmentDraftPool` - **Recommended**.
-    This is the pool used by the Armory map node.
+    This is the pool used by the Armory map node. Event specific equipment or non draftable equipment should not be added.
   - `EquipmentPoolNonEnemy` - **Recommended**. This is the pool used by Swordmaiden's effect. If the equipment is intended for friendly units, add it here. Note: If it is instead an equipment intended to be played on enemies, then add it to `EquipmentPoolEnemy` instead. 
     Note: If the equipment is not added to either of these two pools, Then Swordmaiden won't be able to draw the equipment at all.
   - `FreeEquipmentMutatorPool` - **Optional**.
