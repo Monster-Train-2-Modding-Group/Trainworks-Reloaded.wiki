@@ -54,6 +54,7 @@ The equipment itself is defined as a `CardUpgrade`.
         "EquipmentPool",
         "RoomAndEquipmentDraftPool",
         "RoomAndEquipmentMerchant_EquipmentPool",
+        "RoomAndEquipmentMerchant_RoomAndEquipmentPool",
         "EquipmentPoolNonEnemy",
         "FreeEquipmentMutatorPool",
         "RedCrownEquipmentPool",
@@ -182,6 +183,7 @@ The equipment itself is defined as a `CardUpgrade`.
     "EquipmentPool",
     "RoomAndEquipmentDraftPool",
     "RoomAndEquipmentMerchant_EquipmentPool",
+    "RoomAndEquipmentMerchant_RoomAndEquipmentPool",
     "EquipmentPoolNonEnemy",
     "FreeEquipmentMutatorPool",
     "RedCrownEquipmentPool",
@@ -197,6 +199,8 @@ A few things to note.
 - **`pools`** - Equipment should be added to several pools so it can appear in the correct places.Since this card is clanless, we do **not** add it to `MegaPool` or any clan-specific pools.
   - `EquipmentPool` - **Mandatory**. This card pool contains ALL equipment cards. Cards in this pool are preloaded at the start of the run. Failure to include the card in this pool may result in a Game Data files are corrupted error, so don't forget to include it in this pool.
   - `RoomAndEquipmentMerchant_EquipmentPool` - **Recommended**. Equipment should be added to this pool, regardless of rarity. This pool is used by the Merchant of Arms for the first shop item, which is an uncommon or rare Equipment. Event specific equipment or non draftable equipment should not be added.
+  - `RoomAndEquipmentMerchant_RoomAndEquipmentPool` - **Recommended**.
+    All equipment and rooms should also be added to this pool, regardless of rarity. It is also used by the Merchant of arms for the third shop item, which is a rare Equipment or Room.
   - `RoomAndEquipmentDraftPool` - **Recommended**.
     This is the pool used by the Armory map node. Event specific equipment or non draftable equipment should not be added.
   - `EquipmentPoolNonEnemy` - **Recommended**. This is the pool used by Swordmaiden's effect. If the equipment is intended for friendly units, add it here. Note: If it is instead an equipment intended to be played on enemies, then add it to `EquipmentPoolEnemy` instead. 
