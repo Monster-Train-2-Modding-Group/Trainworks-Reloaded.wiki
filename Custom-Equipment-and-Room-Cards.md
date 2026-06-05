@@ -437,3 +437,452 @@ You can verify that everything is working correctly with the following test:
   - The unit should lose **50 Armor**.
   - The unit's size should decrease by **1**.
   - If the unit was in front of the room, it should also lose the **30 bonus Spikes** from Vanguard.
+
+## Dance Room
+
+### Overview
+
+The room card we will create is **Dance Room**.
+
+Dance Room is a perfect venue for Banished and demonstrates several common room card features:
+
+- **Room Ability** — The room has an active ability, **Shuffle!**, which shuffles friendly units 3 times.
+- **Room Modifier** — The room shuffles friendly units again at the end of combat.
+- **Room-Applied Trigger** — Friendly units in the room gain **Valor 1** on **Shift**.
+
+Download the card art [here](https://i.postimg.cc/18t1n9k9/blueeyes.png), then download the equipment icon [here](https://i.postimg.cc/5XRd8hJ8/blueeyes-character.png).
+
+### Full JSON Definition
+
+Room cards are set up like other cards, but with two important differences:
+
+1. The card's `card_type` is set to `room`.
+2. The card uses `CardEffectAttachTrainRoomAttachment` as its main effect.
+
+Like equipment, the room itself is defined as a `CardUpgrade`.
+
+```json
+{
+  "$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
+  "cards": [
+    {
+      "id": "DanceRoomCard",
+      "cost": 2,
+      "card_type": "room",
+      "names": {
+        "english": "Dance Room"
+      },
+      "descriptions": {
+        "english": "Friendly units gain [valor] [effect0.upgrade.charactertrigger0.effect0.status0.power] on [shift].[halfbreak]Shuffle friendly units at the end of combat."
+      },
+      "rarity": "uncommon",
+      "targets_room": true,
+      "targetless": true,
+      "card_art": "@DanceRoomCardArt",
+      "effects": [
+        "@DanceRoomAttach"
+      ],
+      "pools": [
+        "TrainRoomPool",
+        "MegaPool",
+        "FreeRealEstatePool",
+        "RoomAndEquipmentDraftPool",
+        "RoomAndEquipmentMerchant_RoomPool",
+        "RoomAndEquipmentMerchant_RoomAndEquipmentPool",
+        "UnitsBanishedBannerReplacementMutator"
+      ]
+    },
+    {
+      "id": "DanceRoomShuffle",
+      "card_type": "spell",
+      "is_room_ability": true,
+      "targets_room": true,
+      "targetless": true,
+      "cooldown": 3,
+      "effects": [
+        "@DanceRoomShuffleUnits",
+        "@DanceRoomShuffleUnits",
+        "@DanceRoomShuffleUnits"
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "id": "DanceRoomAttach",
+      "name": "CardEffectAttachTrainRoomAttachment",
+      "target_mode": "room",
+      "target_team": "monsters",
+      "param_upgrade": "@DanceRoomUpgrade"
+    },
+    {
+      "id": "DanceRoomShuffleUnits",
+      "name": {
+        "id": "@CardEffectShuffleUnits",
+        "mod_reference": "Conductor"
+      },
+      "target_team": "monsters",
+      "target_mode": "room"
+    },
+    {
+      "id": "DanceRoomGainValor",
+      "name": "CardEffectAddStatusEffect",
+      "target_mode": "self",
+      "param_status_effects": [
+        {
+          "status": "valor",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "upgrades": [
+    {
+      "id": "DanceRoomUpgrade",
+      "room_ability_upgrade": "@DanceRoomShuffle",
+      "trigger_upgrades": [
+        "@DanceRoomValorOnShift"
+      ],
+      "room_modifier_upgrades": [
+        "@DanceRoomPostCombatShuffle"
+      ],
+      "icon": "@DanceRoomIcon"
+    }
+  ],
+  "character_triggers": [
+    {
+      "id": "DanceRoomValorOnShift",
+      "trigger": "on_shift",
+      "effects": [
+        "@DanceRoomGainValor"
+      ],
+      "hide_visual_and_ignore_silence": true
+    }
+  ],
+  "room_modifiers": [
+    {
+      "id": "DanceRoomPostCombatShuffle",
+      "name": "RoomStateAddEffectPostCombatModifier",
+      "param_effects": [
+        "@DanceRoomShuffleUnits"
+      ]
+    }
+  ],
+  "game_objects": [
+    {
+      "id": "DanceRoomCardArt",
+      "type": "card_art",
+      "extensions": {
+        "card_art": {
+          "sprite": "@DanceRoomCardSprite"
+        }
+      }
+    }
+  ],
+  "sprites": [
+    {
+      "id": "DanceRoomCardSprite",
+      "path": "textures/card_art/DanceRoom.png"
+    },
+    {
+      "id": "DanceRoomIcon",
+      "path": "textures/icons/DanceRoomIcon.png"
+    }
+  ]
+}
+
+```
+
+### Breaking Down the Card Fields
+
+Here is the main room card definition:
+
+```json
+    {
+      "id": "DanceRoomCard",
+      "cost": 2,
+      "card_type": "room",
+      "names": {
+        "english": "Dance Room"
+      },
+      "descriptions": {
+        "english": "Friendly units gain [valor] [effect0.upgrade.charactertrigger0.effect0.status0.power] on [shift].[halfbreak]Shuffle friendly units at the end of combat."
+      },
+      "rarity": "uncommon",
+      "targets_room": true,
+      "targetless": true,
+      "card_art": "@DanceRoomCardArt",
+      "effects": [
+        "@DanceRoomAttach"
+      ],
+      "pools": [
+        "TrainRoomPool",
+        "MegaPool",
+        "FreeRealEstatePool",
+        "RoomAndEquipmentDraftPool",
+        "RoomAndEquipmentMerchant_RoomPool",
+        "RoomAndEquipmentMerchant_RoomAndEquipmentPool",
+        "UnitsBanishedBannerReplacementMutator"
+      ]
+    }
+```
+
+There are a few important fields to understand.
+
+- **`card_type`** - This tells the game that this card is an room card. Be sure to set this correctly, because the game uses it to determine the card's behavior and presentation.
+- **`descriptions`** - We set the base description. Unlike equipment cards, room cards should usually describe their own effects directly. If your room modifies stats, grants statuses, adds triggers, or runs effects at certain timings, that text should be included in the room card description.
+- **`pools`** - Like equipment cards, Rooms should be added to several pools so it can appear in the correct places.
+  
+  - `TrainRoomPool` - **Mandatory**.
+    All room cards must be added to this pool. The game preloads the assets for cards in this pool at the start of the run. If the room is missing from this pool, the game may show a "Game Data files are corrupted" error.
+    
+  - `MegaPool` - **Required** (if draftable).
+    Since this room belongs to the Banished clan and should be draftable as a battle reward, we add it to `MegaPool`.
+    
+  - `FreeRealEstatePool` - **Optional**.
+    Used by the Free Real Estate mutator. Add the room here if it is clanless or if its effects are useful even when its clan is not primary or allied.
+    
+  - `RoomAndEquipmentDraftPool` - **Recommended**.
+    This is the pool used by the Armory map node.
+    
+  - `RoomAndEquipmentMerchant_RoomPool` - **Recommended**.
+    
+  - All rooms should be added to this pool, regardless of rarity. This pool is used by the Merchant of Arms for the second shop item, which is an uncommon or rare Room.
+    
+  - `RoomAndEquipmentMerchant_RoomAndEquipmentPool` - **Recommended**
+    
+    All equipment and rooms should also be added to this pool, regardless of rarity. It is also used by the Merchant of arms for the third shop item, which is a rare Equipment or Room.
+    
+  
+  - `UnitsBanishedBannerReplacementMutator` - **Optional**This pool contains Banished clan cards except banner units. It is used by the "Banner-ed"" mutator to replace banner node options with other cards from the clan.You do not need to add cards to this pool manually. Trainworks manages this pool and will add cards automatically if they are in `MegaPool` and are not banner units. For custom clans, a pool for the custom clan is automatically created and populated with draftable non-banner cards for that clan.
+
+### Room Effects
+
+The main effect used by room cards is `CardEffectAttachTrainRoomAttachment`.
+
+```json
+    {
+      "id": "DanceRoomAttach",
+      "name": "CardEffectAttachTrainRoomAttachment",
+      "target_mode": "room",
+      "target_team": "monsters",
+      "param_upgrade": "@DanceRoomUpgrade"
+    },
+```
+
+This effect attaches the room upgrade to the floor where the card is played.
+
+The most important fields are:
+
+```json
+"target_team": "monsters",
+"param_upgrade": "@DanceRoomUpgrade"
+```
+
+- `target_team` determines which units are eligible for unit-facing parts of the room upgrade. In this example, we use `monsters` so the room applies its unit effects to friendly units.
+  
+- `param_upgrade` points to the upgrade that represents the room.
+  
+
+### The Room upgrade
+
+The room itself is defined as an upgrade.
+
+```json
+    {
+      "id": "DanceRoomUpgrade",
+      "room_ability_upgrade": "@DanceRoomShuffle",
+      "trigger_upgrades": [
+        "@DanceRoomValorOnShift"
+      ],
+      "room_modifier_upgrades": [
+        "@DanceRoomPostCombatShuffle"
+      ],
+      "icon": "@DanceRoomIcon"
+    }
+```
+
+When the room is attached, different parts of this upgrade are applied in different ways:
+
+- `trigger_upgrades` and stat upgrades are applied to eligible units in the room.
+- `room_modifier_upgrades` are associated with the room itself.
+- `room_ability_upgrade` adds an active ability to the room.
+- `icon` determines the icon shown on the floor.
+
+Eligibility for room-applied upgrades is determined by the `CardUpgradeMasks` on the upgrade and the `target_team` specified by the attach effect.
+
+When the room is removed or replaced, the upgrade is removed as well. This reverts the changes made by the room.
+
+- `room_ability_upgrade` - Adds an active room ability. This requires a card configured as a room ability card.
+  
+- `room_modifier_upgrades` - Associates a `RoomModifier` with the room. This is attached to the room itself, not to individual units.
+  
+- `trigger_upgrades` - Adds character triggers to eligible units in the room.
+  
+- `icon` - Rooms require an icon.
+  
+  This icon appears on the center of the floor. See [this image]() for a template.
+  
+
+### Room abilities
+
+Room abilities are similar to unit abilities, but they use a different flag.
+
+Here we define the **Shuffle!** room ability, which shuffles friendly units 3 times.
+
+```json
+    {
+      "id": "DanceRoomShuffle",
+      "names": {
+        "english": "Shuffle!"
+      },
+      "descriptions": {
+        "english": "Shuffle friendly units three times."
+      },
+      "card_type": "spell",
+      "is_room_ability": true,
+      "targets_room": true,
+      "targetless": true,
+      "cooldown": 2,
+      "effects": [
+        "@DanceRoomShuffleUnits",
+        "@DanceRoomShuffleUnits",
+        "@DanceRoomShuffleUnits"
+      ]
+    }
+```
+
+The important field is:
+
+```json
+"is_room_ability": true
+```
+
+This tells the game that this card should be used as a room ability rather than a normal spell card.
+
+The ability uses the same shuffle effect three times:
+
+```json
+"effects": [
+    "@DanceRoomShuffleUnits",
+    "@DanceRoomShuffleUnits",
+    "@DanceRoomShuffleUnits"
+]
+```
+
+The base game does not include a card effect for shuffling units, so we use one from **Conductor**.
+
+```json
+    {
+      "id": "DanceRoomShuffleUnits",
+      "name": {
+        "id": "@CardEffectShuffleUnits",
+        "mod_reference": "Conductor"
+      },
+      "target_team": "monsters",
+      "target_mode": "room"
+    },
+```
+
+Because this effect is defined by another mod, the `name` field includes both:
+
+- The name of the effect `id`: `@CardEffectShuffleUnits`
+- The mod's name that provides it `mod_reference`: `Conductor`
+
+This is the same pattern used earlier for custom traits.
+
+### Room Modifier
+
+Next, we define the Room Modifier that shuffles friendly units at the end of combat.
+
+```json
+    {
+      "id": "DanceRoomPostCombatShuffle",
+      "name": "RoomStateAddEffectPostCombatModifier",
+      "param_effects": [
+        "@DanceRoomShuffleUnits"
+      ]
+    }
+```
+
+This modifier reuses the same shuffle effect from the room ability.
+
+`RoomStateAddEffectPostCombatModifier` lets us run simple card effects at the very end of combat, after fighting has completely concluded.
+
+### Character Triggers
+
+Lastly, we handle this part of the room's effect:
+
+> 'Friendly units in the room gain Valor 1 on **shift**'.
+
+```json
+    {
+      "id": "DanceRoomValorOnShift",
+      "trigger": "on_shift",
+      "effects": [
+        "@DanceRoomGainValor"
+      ],
+      "hide_visual_and_ignore_silence": true
+    }
+```
+
+- `hide_visual_and_ignore_silence` This should usually be set to `true` for triggers granted by rooms and artifacts.
+  
+  It does two things:
+  
+  1. Hides the trigger from the unit, so the bonus appears to come from the room instead.
+  2. Allows the effect to work even if the unit has been silenced.
+
+The effect itself is pretty straightforward:
+
+```json
+    {
+      "id": "DanceRoomGainValor",
+      "name": "CardEffectAddStatusEffect",
+      "target_mode": "self",
+      "param_status_effects": [
+        {
+          "status": "valor",
+          "count": 1
+        }
+      ]
+    }
+```
+
+When the room is applied, each eligible unit gets a copy of this trigger. Because of that, we use:
+
+```json
+"target_mode": "self"
+```
+
+Whenever one of those units shifts, that unit gains **Valor 1**.
+
+This makes room effects easy to express using the same character trigger and card effect tools we have already used.
+
+### Testing Your Card
+
+You can verify that everything is working correctly with the following test:
+
+1. Get a copy of the room card and play it on a floor.
+  
+  **Expected Result:**
+  
+  - The room's icon should appear on the floor.
+  - The room should have an active ability.
+2. Activate the ability while at least two friendly units are in the room.
+  
+  **Expected Result:**
+  
+  - The units should shuffle within the room 3 times.
+  - The units should gain Valor as they shift.
+  - Depending on the shuffle results, units may gain multiple stacks of Valor.
+3. Give yourself **Just Cause** and swap a unit's position.
+  
+  **Expected Result:**
+  
+  - Any unit whose position changed should gain **Valor 1**.
+4. Let a round of combat play out.
+  
+  **Expected Result:**
+  
+  - Friendly units in the room should shuffle again at the end of combat.
+  - The shuffle happens after Valor's armor generation effect triggers, so the frontmost unit after the shuffle may not be the unit that received the Armor bonus.
