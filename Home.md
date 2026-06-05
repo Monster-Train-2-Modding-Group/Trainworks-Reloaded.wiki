@@ -12,7 +12,7 @@ The tutorial should be followed in this order
   * [Anatomy of a Card](Anatomy-of-a-Card)
   * [Custom Spell Cards](Custom-Spell-Cards)
   * [Custom Monster Cards](Custom-Monster-Cards)
-  * [Custom Room and Equipment Cards](Custom-Room-Equipment-Cards)
+  * [Custom Equipment and Room Cards](Custom-Equipment-and-Room-Cards)
   * [Custom Artifacts](Custom-Artifacts)
   * [Custom Enhancers](Custom-Enhancers)
   * [Custom Clans](Custom-Clans)
