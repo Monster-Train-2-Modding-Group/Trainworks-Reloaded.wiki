@@ -723,7 +723,7 @@ When the room is removed or replaced, the upgrade is removed as well. This rever
   This icon appears on the center of the floor. See [this image]() for a template.
   
 
-### Room abilities
+#### Room abilities
 
 Room abilities are similar to unit abilities, but they use a different flag.
 
@@ -790,7 +790,7 @@ Because this effect is defined by another mod, the `name` field includes both:
 
 This is the same pattern used earlier for custom traits.
 
-### Room Modifier
+#### Room Modifiers
 
 Next, we define the Room Modifier that shuffles friendly units at the end of combat.
 
@@ -808,7 +808,7 @@ This modifier reuses the same shuffle effect from the room ability.
 
 `RoomStateAddEffectPostCombatModifier` lets us run simple card effects at the very end of combat, after fighting has completely concluded.
 
-### Character Triggers
+#### Character Triggers
 
 Lastly, we handle this part of the room's effect:
 
