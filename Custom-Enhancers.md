@@ -117,7 +117,7 @@ It is very similar to a Collectable Relic, but the relic's main effect is `Relic
 }
 ```
 
-##### Breaking Down the Relic Fields
+### Breaking Down the Relic Fields
 
 Here is the main Relic definition:
 
