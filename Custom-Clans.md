@@ -363,7 +363,7 @@ All sprites should be sized 504x588. The basic clans card borders are just grayi
 - `sprll_card_frame_sprite` Sprite for spells. It should have a hexagonal border.
   
 
-### Clan Subtypes
+## Clan Subtypes
 
 Lastly for convienence, we define `clan/clan_subtypes.json` which is where we define subtypes for the clan in one place to use across the other files.
 
