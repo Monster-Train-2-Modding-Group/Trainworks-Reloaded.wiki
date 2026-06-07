@@ -3,7 +3,7 @@ Congrats on making it this far, now we have all of the information necessary to 
 To review, we've learned how to make
 * [Custom Spells](Custom-Spell-Cards)
 * [Custom Units](Custom-Monster-Cards)
-* [Custom Equipment and Rooms](Custom-Equipment-and-Rooms)
+* [Custom Equipment and Rooms](Custom-Equipment-and-Room-Cards)
 * [Custom Artifacts](Custom-Artifacts)
 * [Custom Enhancers](Custom-Enhancers)
 
