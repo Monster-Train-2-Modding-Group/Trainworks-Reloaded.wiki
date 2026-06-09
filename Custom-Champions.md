@@ -402,7 +402,7 @@ Primordium's base unit receives its Eaten behavior through an upgrade `initial_u
 
 This technique is useful when a champion path must replace existing behavior rather than merely add new behavior.
 
-##### Make Cross-Pathing Viable## Champion GameObjects
+##### Make Cross-Pathing Viable
 
 The champion uses two Character Art GameObjects:
 
