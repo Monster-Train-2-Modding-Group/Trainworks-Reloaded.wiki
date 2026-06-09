@@ -501,3 +501,152 @@ If the condition evaluates to true the RelicEffect is allowed to fire.
 - Purge a Train Steward (either by warping to a Purge node or Equipping Void Armament and deleting the Train Steward that way)
   
 - In the next battle you should only have 3 ember as normally.
+
+## Scroll of Ice
+
+### Overview
+
+For the last artifact of this tutorial, we will be creating Scroll of Ice. The effect of this artifact is friendly units deal 4 damage twice to the front enemy unit on Incant.
+
+This artifact shows how to silently add triggers to eligible characters.
+
+### Full JSON Definition
+
+This is no different than Shining Horn. The only new thing is a new RelicEffect and the RelicEffectCondition attached to it
+
+```json
+{
+  "$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
+  "relics": [
+    {
+      "id": "ScrollOfIce",
+      "type": "collectable",
+      "names": {
+        "english": "Scroll Of Ice"
+      },
+      "descriptions": {
+        "english": "Friendly units deal [effect0.power] damage twice to the front enemy unit on [incant]."
+      },
+      "lore_style": "herzal",
+      "relic_effects": [ "@GrantIce" ],
+      "icon": "@ScrollOfIceIcon",
+      "icon_small": "@ScrollOfIceSmallIcon",
+      "extensions": [
+        {
+          "collectable": {
+            "pools": [ "MegaRelicPool" ],
+            "rarity": "uncommon",
+            "class": "ClassStygian"
+          }
+        }
+      ]
+    }
+  ],
+  "relic_effects": [
+    {
+      "id": "GrantIce",
+      "name": "RelicEffectAddTrigger",
+      "source_team": "monsters",
+      "param_bool": true,
+      "triggers": [ "@CastIceSpell" ],
+      "param_int": 4
+    }
+  ],
+  "character_triggers": [
+    {
+      "id": "CastIceSpell",
+      "trigger": "card_spell_played",
+      "hide_visual_and_ignore_silence": true,
+      "effects": [
+        "@IceDamageFront",
+        "@IceDamageFront"
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "id": "IceDamageFront",
+      "name": "CardEffectDamage",
+      "target_mode": "front_in_room",
+      "target_team": "heroes",
+      "param_int": 4
+    }
+  ],
+  "sprites": [
+    {
+      "id": "ScrollOfIceIcon",
+      "path": "textures/relic_art/ScrollOfIceIcon.png"
+    },
+    {
+      "id": "ScrollOfIceSmallIcon",
+      "path": "textures/relic_art/ScrollOfIceSmallIcon.png"
+    }
+  ]
+}
+```
+
+### The Relic Effect
+
+Adding triggers to units is handled by `RelicEffectAddTrigger`. The difference from `RelicEffectAddTempUpgrade` is what is applied to the unit. The former adds just a new CharacterTrigger and the latter adds a CardUpgrade to the unit. `RelicEffectAddTrigger` has additional parameters to fine tune how the trigger is applied.
+
+```json
+    {
+      "id": "GrantIce",
+      "name": "RelicEffectAddTrigger",
+      "source_team": "monsters",
+      "param_bool": true,
+      "triggers": [ "@CastIceSpell" ],
+      "param_int": 4
+    }
+```
+
+- `source_team` - The target team that will receive the trigger
+  
+- `param_bool` - This boolean value, prevents anything from modifying the trigger count, so in this instance if you had Founding Seal and this artifact the characters don't suddenly deal 4 damage 4 times. By convention, we set this to true to prevent that to make it seem that the effects come from the artifact.
+  
+- `triggers` - For `RelicEffectAddTrigger` this is the list of triggers that will be added to eligible units.
+  
+- `param_int` - This parameter doesn't functionally do anything in terms of `RelicEffectAddTrigger` it is used for the substitution text in the Artifacts description. There is no available substitution text to grab a value from the trigger referenced above, so this is a cheat the game uses.
+  
+
+Additionally 2 parameters not listed here can be used to filter for eligibility.
+
+- `param_subtype` - List a subtype here to restrict to a specific subtype. Only units with the subtype will receive the new trigger.
+  
+- `param_characters` - An additional list of characters to restrict for eligibility. Only the characters that match will be able to receive the new trigger.
+  
+
+If both are specified then only Characters listed with the specific subtype will be eligible.
+
+### The Trigger
+
+```json
+    {
+      "id": "CastIceSpell",
+      "trigger": "card_spell_played",
+      "hide_visual_and_ignore_silence": true,
+      "effects": [
+        "@IceDamageFront",
+        "@IceDamageFront"
+      ]
+    }
+```
+
+Here we see a another instance where you'd want to set `hide_visual_and_ignore_silence`. We set this to true to make it seem like the Artifact is doing the damage.
+
+This pattern makes it very easy to write Artifacts in terms of CharacterTriggers and CardEffects, like we did for Room cards.
+
+### Testing
+
+- Give yourself the artifact outside of battle.
+  
+- When in battle spawn a few units, and play any spell card.
+  
+- The front enemy unit should take 4 damage *number of units* * 2 times on the floor where you played the card.
+  
+
+## Conclusion
+
+We covered basic CollectableRelics. The information from this page can easily be applied to other Relic types like Mutators, Sins, PyreHearts, and Covenants. These are all Relics the only difference is that each type has an extension to allow you to set fields exclusive to those relic types.
+
+We did not cover many of the RelicEffects, there are at least 300 of them. These are all documented (at least their parameters) in [[Base Game RelicEffect Reference](https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/wiki/Custom-Artifacts/Base-Game-Relic-Effect-Reference)](Base-Game-Relic-Effect-Reference)
