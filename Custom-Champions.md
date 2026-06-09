@@ -335,7 +335,7 @@ For example, Level II does not add its bonuses on top of Level I. When the Level
 
 Upgrades from different paths can coexist. If the player selects Level I from two different paths, both Level I upgrades will be present on the champion.
 
-### Example Upgrade Path
+#### Example Upgrade Path
 
 The example champion has the following upgrades:
 
@@ -378,11 +378,11 @@ Given these upgrades here are the stat totals for each corresponding upgrade.
 | UpgradePathNameA II | 100 | 70  |
 | UpgradePathNameA III | 280 | 130 |
 
-##### Upgrade Path Design
+### Upgrade Path Design
 
 Champion paths should offer distinct strategies while remaining useful when combined through cross-pathing.
 
-##### Remember the Ability Limit
+#### Remember the Ability Limit
 
 A unit can only have one ability. Because of this, multiple upgrade paths cannot independently grant different abilities to the same champion.
 
@@ -394,7 +394,7 @@ Possible approaches include:
 
 Plan ability-based paths carefully so that selecting upgrades from different paths does not cause an ability to be overwritten.
 
-##### Replacing Existing Upgrades
+#### Replacing Existing Upgrades
 
 Primordium's **Superfood** path demonstrates a more advanced upgrade pattern.
 
@@ -402,7 +402,7 @@ Primordium's base unit receives its Eaten behavior through an upgrade `initial_u
 
 This technique is useful when a champion path must replace existing behavior rather than merely add new behavior.
 
-##### Make Cross-Pathing Viable
+#### Make Cross-Pathing Viable
 
 The champion uses two Character Art GameObjects:
 
