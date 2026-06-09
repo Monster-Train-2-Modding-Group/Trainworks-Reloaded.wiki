@@ -328,3 +328,173 @@ We restrict to only Monster cards, with the Imp subtype.
 3. Check the description of the artifact. Depending on your start it should include the exact number of imps in your deck.
   
 4. Draw an imp during battle. It should have the Green Endless text.
+
+Ember Refunder
+
+### Overview
+
+Next we will cover an important aspect of Relics. Sometimes we don't want to make a relic effect apply all the time during battle, but only when a specific condition is met. Here we will introduce **RelicEffectCondition**s. A RelicEffectCondition can be associated with any RelicEffect to make it conditional. They work based off the TrackedValue system which we used previously to make a card with a dynamically scaling effect based on a value.
+
+The artifact we will be creating is called EmberRefunder. As long as there are 4 Train Stewards in your deck the player gains 1 extra energy per turn. It is a clanless artifact.
+
+### Full JSON Definition
+
+This is no different than Shining Horn. The only new thing is a new RelicEffect and the RelicEffectCondition attached to it
+
+```json
+{
+  "$schema": "https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/releases/latest/download/schema.json",
+  "relics": [
+    {
+      "id": "EmberRefunder",
+      "type": "collectable",
+      "names": {
+        "english": "Ember Refunder"
+      },
+      "descriptions": {
+        "english": "Gain [effect0.power] [ember] as long as you have at leeat 4 <b>Train Stewards</b> in your deck."
+      },
+      "lore_style": "herzal",
+      "relic_effects": [ "@OneEmberForAllTrainStewards" ],
+      "icon": "@EmberRefunderIcon",
+      "icon_small": "@EmberRefunderSmallIcon",
+      "extensions": [
+        {
+          "collectable": {
+            "pools": [ "MegaRelicPool" ],
+            "rarity": "common",
+            "description_modifiers": [
+              {
+                "name": "CardCountDescriptionModifier",
+                "param_card_type": "monster",
+                "text_formats": {
+                  "english": "([value] <b>Train Stewards</b>)"
+                },
+                "param_subtype": "SubtypesData_TrainSteward"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "relic_effects": [
+    {
+      "id": "OneEmberForAllTrainStewards",
+      "name": "RelicEffectModifyEnergy",
+      "source_team": "monsters",
+      "param_int": 1,
+      "conditions": ["@MustHave4TrainStewards"]
+    }
+  ],
+  "relic_effect_conditions": [
+    {
+      "id": "MustHave4TrainStewards",
+      "param_tracked_value": "subtype_in_deck",
+      "param_entry_duration": "this_turn",
+      "param_card_type": "monster",
+      "param_subtype": "SubtypesData_TrainSteward",
+      "param_track_trigger_count": false,
+      "allow_multiple_triggers_per_duration": false,
+      "param_int": 4,
+      "param_comparator": ["equal", "greater_than"]
+    }
+  ],
+  "sprites": [
+    {
+      "id": "EmberRefunderIcon",
+      "path": "textures/relic_art/EmberRefunderIcon.png"
+    },
+    {
+      "id": "EmberRefunderSmallIcon",
+      "path": "textures/relic_art/EmberRefunderSmallIcon.png"
+    }
+  ]
+}
+```
+
+### The Relic Effect
+
+We introduce a new RelicEffect class `RelicEffectModifyEnergy`.
+
+```json
+    {
+      "id": "OneEmberForAllTrainStewards",
+      "name": "RelicEffectModifyEnergy",
+      "source_team": "monsters",
+      "param_int": 1,
+      "conditions": ["@MustHave4TrainStewards"]
+    }
+```
+
+`RelicEffectModifyEnergy`, of course, changes the amount of ember granted every turn. The amount of ember to gain (or lose) is specified via `param_int`. Positive to increase ember, and negative values decrease ember.
+
+We specify a **RelicEffectCondition** which is a referenced within the json which we will explain now.
+
+#### Relic Effect Conditions
+
+We define our `RelicEffectCondition` in its top level property `relic_effect_conditions` Here is the snippet:
+
+```json
+    {
+      "id": "MustHave4TrainStewards",
+      "param_tracked_value": "subtype_in_deck",
+      "param_entry_duration": "this_turn",
+      "param_card_type": "monster",
+      "param_subtype": "SubtypesData_TrainSteward",
+      "param_track_trigger_count": false,
+      "allow_multiple_triggers_per_duration": false,
+      "param_int": 4,
+      "param_comparator": ["equal", "greater_than"]
+    }
+```
+
+These are all of the properties you can set with a RelicEffectCondition.
+
+- `param_tracked_value` - Which tracked stat to fetch. Determines the meaning of the rest of the associated params.
+  
+- `param_entry_duration` - The duration of the stat to fetch.
+  
+- `param_card_type` - The type of card.
+  
+- `param_subtype` - The monster subtype.
+  
+- `param_track_trigger_count` - From the game's code.
+  
+  > Determines if we should use the total trigger count as the tracked value instead of using a value from CardStatistics. Use this to limit triggers to X per turn or per battle.
+  
+  Setting this will ignore the params above and instead the value being compared is the number of times the artifact's effect has triggered.
+  
+- `allow_multiple_triggers_per_duration`
+  
+  > Allow multiple triggers per duration that is defined as Entry Duration. This can be used to limit a relic from trigger more than X times per turn or per battle
+  
+- `param_int` - Important parameter determining the right hand side of the comparision. The tracked value (or RelicEffect trigger count) is the left hand side of the comparison.
+  
+- `param_comparator` - What comparison is being made. This is an array with values "greater than", "equal", or "less than".
+  
+
+So from this definition this RelicEffectCondition
+
+- Gets the number of cards in deck with type `monster` and subtype `SubtypesData_TrainSteward`. This is the left hand side of the comparison.
+  
+- `param_comparator` is ["greater than", "equal"] which means greater than OR equal
+  
+- `param_int` is 4 which is the right hand side ofthe comparison
+  
+
+So, the number of monster cards with subtype TrainSteward is greater than or equal 4.
+
+If the condition evaluates to true the RelicEffect is allowed to fire.
+
+### Testing
+
+- Give yourself the artifact. If you are outside of battle it doesn't have an effect.
+  
+- When in battle a little text icon with the "value computed / 4" will appear next to the artifact.
+  
+- During the turn you should have 4 ember.
+  
+- Purge a Train Steward (either by warping to a Purge node or Equipping Void Armament and deleting the Train Steward that way)
+  
+- In the next battle you should only have 3 ember as normally.
