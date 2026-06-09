@@ -182,7 +182,7 @@ Properties specific to CollectableRelics are placed inside a `collectable` exten
 - `description_modifiers` - This property is responsible for appending dynamically generated text to the end of the Relic's description.
   
 
-### Description Modifiers
+#### Description Modifiers
 
 As mentioned description modifiers allow an Artifact to append dynamically generated text to the end of the Artifact's description.
 
@@ -227,7 +227,7 @@ The second restriction requires the cards to have the Imp subtype:
 
 Together, these properties cause the modifier to count only Imp unit cards in the player's deck. The count of imp cards will replace [value] in `text_formats` giving us our dynamically generated description to append to the Artifacts description.
 
-## Relic Effects
+### Relic Effects
 
 Artifacts use **RelicEffects** instead of the CardEffects used by cards and characters:
 
@@ -247,7 +247,7 @@ For example, RelicEffects can modify:
 
 Shining Horn references a RelicEffect that applies an upgrade to every matching Imp card.
 
-### The RelicEffect
+#### The RelicEffect
 
 The Artifact references the following RelicEffect:
 
