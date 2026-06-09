@@ -329,7 +329,7 @@ We restrict to only Monster cards, with the Imp subtype.
   
 4. Draw an imp during battle. It should have the Green Endless text.
 
-Ember Refunder
+## Ember Refunder
 
 ### Overview
 
