@@ -241,13 +241,16 @@ For example, RelicEffects can modify:
 
 - Cards in the player's deck.
 - Enemy encounters.
+- Add triggers to both monsters and enemy units.
 - Card and Artifact rarities.
 - Merchant behavior.
 - Run-wide rules and values.
 
-Shining Horn references a RelicEffect that applies an upgrade to every matching Imp card.
+In addition, RelicEffects do not play in sequential order like CardEffects do. Think of them more like Card Triggers or CharacterTriggers. Each RelicEffect has an independent timing on when it triggers its effects.
 
 #### The RelicEffect
+
+Shining Horn references a RelicEffect that applies an upgrade to every matching Imp card.
 
 The Artifact references the following RelicEffect:
 
