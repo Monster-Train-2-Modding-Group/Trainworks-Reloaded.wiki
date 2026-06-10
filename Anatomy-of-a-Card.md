@@ -158,4 +158,6 @@ The CardUpgrade is applied to targeted Characters in the room, along with any Ro
 
 A good example of a Room is Steward's Quarters. It's CardUpgrade specifies an upgrade to apply (see above) Along with a RoomModifier that says to increase the capacity of the Room by 1 (RoomStateCapacityModifier).
 
+---
+
 Next Up [Custom Spell Cards](Custom-Spell-Cards)
