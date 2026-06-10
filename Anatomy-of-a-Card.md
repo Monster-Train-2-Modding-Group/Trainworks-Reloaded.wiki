@@ -1,3 +1,4 @@
+* Content Modding Guides
   * [Anatomy of a Card](Anatomy-of-a-Card)
   * [Custom Spell Cards](Custom-Spell-Cards)
   * [Custom Monster Cards](Custom-Monster-Cards)
@@ -8,6 +9,8 @@
     * [Custom Clan Design Guide](Custom-Clan-Design-Guide)
   * [Custom Champions](Custom-Champions)
   * [Modifying Existing Content](Modifying-Existing-Content)
+
+---
 
 # Overview
 
@@ -154,3 +157,5 @@ The last type of card are rooms. Internally they are called TrainRoomAttachment.
 The CardUpgrade is applied to targeted Characters in the room, along with any RoomModifiers present in the CardUpgrade.
 
 A good example of a Room is Steward's Quarters. It's CardUpgrade specifies an upgrade to apply (see above) Along with a RoomModifier that says to increase the capacity of the Room by 1 (RoomStateCapacityModifier).
+
+Next Up [Custom Spell Cards](Custom-Spell-Cards)
