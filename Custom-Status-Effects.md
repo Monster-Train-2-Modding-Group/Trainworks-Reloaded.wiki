@@ -6,9 +6,9 @@ We will be making our own StatusEffect for this tutorial. When making your own S
   
 2. A class inheriting from `StatusEffectState`.
   
-3. A black and white icon for the tooltip icon.
+3. A black and white icon (50x50px) for the tooltip icon.
   
-4. A transparent bg and white foreground icon for the `CharacterUI` display.
+4. A transparent bg and white foreground icon (also 50x50px) for the `CharacterUI` display.
   
 
 The status effect we will be making is called Recoil. Recoil makes an unit take damage equal to the number of stacks of Recoil after the unit attacks. 
