@@ -1,5 +1,5 @@
 <details open>
-  <summary>### 💻 Environment Setup</summary>
+  <summary><h3>Environment Setup</h3></summary>
   <br>
 
   * [Getting Started](Getting-Setup-for-Modding)
