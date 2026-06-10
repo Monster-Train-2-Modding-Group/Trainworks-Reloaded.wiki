@@ -27,7 +27,7 @@
 </details>
 
 <details>
-  <summary><h1>Advanced Modding Guide (Requires Coding Knowledge)</h1></summary>
+  <summary><h1>Advanced Modding Guide</h1></summary>
   <ul>
     <li><h2><a href="Custom-Status-Effects">Custom Status Effects</a></h2></li>
     <li><h2><a href="Custom-Card-Traits">Custom Card Traits</a></h2></li>
