@@ -1,9 +1,8 @@
 Short aside about this games Keyword System. Not all keywords are created equally, and not all keywords are associated with code.
-Before diving into making a keyword this design tree will help you determine the best way to go about it. 
 
 ## Modding Keyword Decision Tree
 
-Use this guide to determine exactly what kind of custom element you need to create for your mod based on the keyword's intended behavior.
+Before diving into making a keyword this decision tree will help you determine the best way to go about it, along with the relevant section to refer to.
 
 ### 1. Is this keyword a status effect?
 * **YES** ➔ It is a status effect. See: **[Custom Status Effects](Custom-Status-Effects)**
