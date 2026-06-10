@@ -1,3 +1,17 @@
+* Content Modding Guides
+  * [Anatomy of a Card](Anatomy-of-a-Card)
+  * [Custom Spell Cards](Custom-Spell-Cards)
+  * [Custom Monster Cards](Custom-Monster-Cards)
+  * [Custom Equipment and Room Cards](Custom-Equipment-and-Room-Cards)
+  * [Custom Artifacts](Custom-Artifacts)
+  * [Custom Enhancers](Custom-Enhancers)
+  * [Custom Clans](Custom-Clans)
+    * [Custom Clan Design Guide](Custom-Clan-Design-Guide)
+  * [Custom Champions](Custom-Champions)
+  * [Modifying Existing Content](Modifying-Existing-Content)
+
+---
+
 For many of you, this is probably the exciting part. In fact, it may be so exciting that you skipped right over [the previous tutorial about spell cards.](Custom-Spell-Cards) Don't do that. Monster cards are actually just spell cards that summon monsters, and I'm not going to repeat things that were already covered there, so go back and read it over.
 
 Once you've done that, you can move on to the next section.
@@ -1386,5 +1400,6 @@ Again with the [MonsterTrain2GameData](https://github.com/brandonandzeus/Monster
 3. Heroes. Heroes can also be created the same way, you just don't make cards for them
 4. Anything from the spell card tutorial can also be applied to monster cards. That is you can have monster cards that do more than just spawn a monster. You can put Card Triggers on Monster cards as well.
 
+---
 
-Next: [Custom Equipment and Rooms](Custom-Room-Equipment-Cards)
+Next Up [Custom Equipment and Rooms](Custom-Room-Equipment-Cards)
