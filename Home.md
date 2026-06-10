@@ -21,6 +21,7 @@ The tutorial should be followed in this order
   * [Modifying Existing Content](Modifying-Existing-Content)
 
 * Advanced Modding Guide (Requires Coding Knowledge)
+  * [Monster Train 2 Keyword System](MT2-Keywords)
   * [Custom Status Effects](Custom-Status-Effects)
   * [Custom Card Traits](Custom-Card-Traits)
   * [Custom Card Effects](Custom-Card-Effects)
