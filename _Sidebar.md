@@ -1,5 +1,5 @@
 <details open>
-  <summary><span style="font-size: 2em; font-weight: bold; line-height: 1.2;">Environment Setup</span></summary>
+  <summary><span style="font-size: 5em; font-weight: bold; line-height: 1.2;">Environment Setup</span></summary>
   <ul style="margin-top: 5px; margin-bottom: 10px; padding-left: 20px;">
     <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Getting-Setup-for-Modding">Getting Started</a></span></li>
     <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Testing-Your-Mod">Testing Your Mod</a></span></li>
@@ -9,7 +9,7 @@
 </details>
 
 <details>
-  <summary><span style="font-size: 2em; font-weight: bold; line-height: 1.2;">Content Modding Guide</span></summary>
+  <summary><span style="font-size: 5em; font-weight: bold; line-height: 1.2;">Content Modding Guide</span></summary>
   <ul style="margin-top: 5px; margin-bottom: 10px; padding-left: 20px;">
     <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Anatomy-of-a-Card">Anatomy of a Card</a></span></li>
     <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Custom-Spell-Cards">Custom Spell Cards</a></span></li>
@@ -27,7 +27,7 @@
 </details>
 
 <details>
-  <summary><span style="font-size: 2em; font-weight: bold; line-height: 1.2;">Advanced Modding Guide</span></summary>
+  <summary><span style="font-size: 5em; font-weight: bold; line-height: 1.2;">Advanced Modding Guide</span></summary>
   <ul style="margin-top: 5px; margin-bottom: 10px; padding-left: 20px;">
     <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Custom-Status-Effects">Custom Status Effects</a></span></li>
     <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Custom-Card-Traits">Custom Card Traits</a></span></li>
@@ -40,14 +40,14 @@
 </details>
 
 <details>
-  <summary><span style="font-size: 2em; font-weight: bold; line-height: 1.2;">Asset Guides</span></summary>
+  <summary><span style="font-size: 5em; font-weight: bold; line-height: 1.2;">Asset Guides</span></summary>
   <ul style="margin-top: 5px; margin-bottom: 10px; padding-left: 20px;">
     <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Custom-Animated-Characters">Custom Animated Characters</a></span></li>
   </ul>
 </details>
 
 <details>
-  <summary><span style="font-size: 2em; font-weight: bold; line-height: 1.2;">Game Effects Reference</span></summary>
+  <summary><span style="font-size: 5em; font-weight: bold; line-height: 1.2;">Game Effects Reference</span></summary>
   <ul style="margin-top: 5px; margin-bottom: 10px; padding-left: 20px;">
     <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Base-Game-CardEffects">Base game CardEffect subclasses</a></span></li>
     <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Base-Game-RelicEffects">Base game RelicEffect subclasses</a></span></li>
@@ -61,7 +61,7 @@
 </details>
 
 <details>
-  <summary><span style="font-size: 2em; font-weight: bold; line-height: 1.2;">Release Process</span></summary>
+  <summary><span style="font-size: 5em; font-weight: bold; line-height: 1.2;">Release Process</span></summary>
   <ul style="margin-top: 5px; margin-bottom: 10px; padding-left: 20px;">
     <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Releasing-Your-Mod">Releasing Your Mod</a></span></li>
   </ul>
