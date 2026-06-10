@@ -161,7 +161,10 @@ In the `effects` section we define a list of CardEffects that the card uses.
 ### Card Art and Sprites
 
 Lastly we specify the `card_art` which refers to a CardArt GameObject the framework builds for us. We give it a sprite to use for the artwork. This is done through the `game_object` and `sprites` list in JSON. If you missed it above download it [here](https://i.postimg.cc/7LvDPtyp/nothornbreak.png) save it in your project in the `textures` folder as `NotHornBreak.png`
-This setup will look almost identical for every card you make — just swap out the sprite path for your own art. Artwork should be at most 256x256. Anything higher isn't beneficial and it will increase the mod loading time (and the game will resize them down to about 200x200ish).
+This setup will look almost identical for every card you make — just swap out the sprite path for your own art. Artwork should be **at most 256x256**. 
+
+> [!IMPORTANT]
+> While you can use any sized image it isn't beneficial as the game will simply resize the image to fit on the card. So keep the image sizes small. Larger images will significantly increase the game's startup time, as the bottleneck with the framework is loading images from the filesystem.
 
 ```json
 "game_objects": [
