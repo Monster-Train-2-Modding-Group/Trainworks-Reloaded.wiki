@@ -1,5 +1,5 @@
 <details open>
-  <summary><h1>Environment Setup</h1></summary>
+  <summary><h2>Environment Setup</h2></summary>
   <ul>
     <li><h3><a href="Getting-Setup-for-Modding">Getting Started</a></h3></li>
     <li><h3><a href="Testing-Your-Mod">Testing Your Mod</a></h3></li>
@@ -9,7 +9,7 @@
 </details>
 
 <details>
-  <summary><h1>Content Modding Guide</h1></summary>
+  <summary><h2>Content Modding Guide</h2></summary>
   <ul>
     <li><h3><a href="Anatomy-of-a-Card">Anatomy of a Card</a></h3></li>
     <li><h3><a href="Custom-Spell-Cards">Custom Spell Cards</a></h3></li>
@@ -27,7 +27,7 @@
 </details>
 
 <details>
-  <summary><h1>Advanced Modding Guide</h1></summary>
+  <summary><h2>Advanced Modding Guide</h2></summary>
   <ul>
     <li><h3><a href="Custom-Status-Effects">Custom Status Effects</a></h3></li>
     <li><h3><a href="Custom-Card-Traits">Custom Card Traits</a></h3></li>
@@ -40,14 +40,14 @@
 </details>
 
 <details>
-  <summary><h1>Asset Guides</h1></summary>
+  <summary><h2>Asset Guides</h2></summary>
   <ul>
     <li><h3><a href="Custom-Animated-Characters">Custom Animated Characters</a></h3></li>
   </ul>
 </details>
 
 <details>
-  <summary><h1>Game Effects Reference</h1></summary>
+  <summary><h2>Game Effects Reference</h2></summary>
   <ul>
     <li><h3><a href="Base-Game-CardEffects">Base game CardEffect subclasses</a></h3></li>
     <li><h3><a href="Base-Game-RelicEffects">Base game RelicEffect subclasses</a></h3></li>
@@ -61,7 +61,7 @@
 </details>
 
 <details>
-  <summary><h1>Release Process</h1></summary>
+  <summary><h2>Release Process</h2></summary>
   <ul>
     <li><h3><a href="Releasing-Your-Mod">Releasing Your Mod</a></h3></li>
   </ul>
