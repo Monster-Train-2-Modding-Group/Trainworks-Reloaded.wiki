@@ -1,68 +1,60 @@
 <details open>
-  <summary><span style="font-size: 5em; font-weight: bold; line-height: 1.2;">Environment Setup</span></summary>
-  <ul style="margin-top: 5px; margin-bottom: 10px; padding-left: 20px;">
-    <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Getting-Setup-for-Modding">Getting Started</a></span></li>
-    <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Testing-Your-Mod">Testing Your Mod</a></span></li>
-    <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Developing-Your-Mod">Developing Your Mod</a></span></li>
-    <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Modding-Tools">Modding Tools</a></span></li>
-  </ul>
+  <summary><h1>Environment Setup</h1></summary>
+
+* <h2>[Getting Started](Getting-Setup-for-Modding)</h2>
+* <h2>[Testing Your Mod](Testing-Your-Mod)</h2>
+* <h2>[Developing Your Mod](Developing-Your-Mod)</h2>
+* <h2>[Modding Tools](Modding-Tools)</h2>
 </details>
 
 <details>
-  <summary><span style="font-size: 5em; font-weight: bold; line-height: 1.2;">Content Modding Guide</span></summary>
-  <ul style="margin-top: 5px; margin-bottom: 10px; padding-left: 20px;">
-    <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Anatomy-of-a-Card">Anatomy of a Card</a></span></li>
-    <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Custom-Spell-Cards">Custom Spell Cards</a></span></li>
-    <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Custom-Monster-Cards">Custom Monster Cards</a></span></li>
-    <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Custom-Equipment-and-Room-Cards">Custom Equipment and Room Cards</a></span></li>
-    <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Custom-Artifacts">Custom Artifacts</a></span></li>
-    <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Custom-Enhancers">Custom Enhancers</a></span></li>
-    <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Custom-Clans">Custom Clans</a></span></li>
-    <ul style="margin-top: 2px; margin-bottom: 2px; padding-left: 20px;">
-      <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Custom-Clan-Design-Guide">Custom Clan Design Guide</a></span></li>
-    </ul>
-    <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Custom-Champions">Custom Champions</a></span></li>
-    <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Modifying-Existing-Content">Modifying Existing Content</a></span></li>
-  </ul>
+  <summary><h1>Content Modding Guide</h1></summary>
+
+* <h2>[Anatomy of a Card](Anatomy-of-a-Card)</h2>
+* <h2>[Custom Spell Cards](Custom-Spell-Cards)</h2>
+* <h2>[Custom Monster Cards](Custom-Monster-Cards)</h2>
+* <h2>[Custom Equipment and Room Cards](Custom-Equipment-and-Room-Cards)</h2>
+* <h2>[Custom Artifacts](Custom-Artifacts)</h2>
+* <h2>[Custom Enhancers](Custom-Enhancers)</h2>
+* <h2>[Custom Clans](Custom-Clans)</h2>
+  * <h2>[Custom Clan Design Guide](Custom-Clan-Design-Guide)</h2>
+* <h2>[Custom Champions](Custom-Champions)</h2>
+* <h2>[Modifying Existing Content](Modifying-Existing-Content)</h2>
 </details>
 
 <details>
-  <summary><span style="font-size: 5em; font-weight: bold; line-height: 1.2;">Advanced Modding Guide</span></summary>
-  <ul style="margin-top: 5px; margin-bottom: 10px; padding-left: 20px;">
-    <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Custom-Status-Effects">Custom Status Effects</a></span></li>
-    <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Custom-Card-Traits">Custom Card Traits</a></span></li>
-    <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Custom-Card-Effects">Custom Card Effects</a></span></li>
-    <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Custom-Room-Modifiers">Custom Room Modifiers</a></span></li>
-    <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Custom-Relic-Effects">Custom Relic Effects</a></span></li>
-    <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Custom-Triggers">Custom Triggers</a></span></li>
-    <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Harmony-Patching">Harmony Patching</a></span></li>
-  </ul>
+  <summary><h1>Advanced Modding Guide (Requires Coding Knowledge)</h1></summary>
+
+* <h2>[Custom Status Effects](Custom-Status-Effects)</h2>
+* <h2>[Custom Card Traits](Custom-Card-Traits)</h2>
+* <h2>[Custom Card Effects](Custom-Card-Effects)</h2>
+* <h2>[Custom Room Modifiers](Custom-Room-Modifiers)</h2>
+* <h2>[Custom Relic Effects](Custom-Relic-Effects)</h2>
+* <h2>[Custom Triggers](Custom-Triggers)</h2>
+* <h2>[Harmony Patching](Harmony-Patching)</h2>
 </details>
 
 <details>
-  <summary><span style="font-size: 5em; font-weight: bold; line-height: 1.2;">Asset Guides</span></summary>
-  <ul style="margin-top: 5px; margin-bottom: 10px; padding-left: 20px;">
-    <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Custom-Animated-Characters">Custom Animated Characters</a></span></li>
-  </ul>
+  <summary><h1>Asset Guides</h1></summary>
+
+* <h2>[Custom Animated Characters](Custom-Animated-Characters)</h2>
 </details>
 
 <details>
-  <summary><span style="font-size: 5em; font-weight: bold; line-height: 1.2;">Game Effects Reference</span></summary>
-  <ul style="margin-top: 5px; margin-bottom: 10px; padding-left: 20px;">
-    <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Base-Game-CardEffects">Base game CardEffect subclasses</a></span></li>
-    <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Base-Game-RelicEffects">Base game RelicEffect subclasses</a></span></li>
-    <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Base-Game-CardTraits">Base game CardTrait subclasses</a></span></li>
-    <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Base-Game-RoomModifiers">Base game RoomModifier subclasses</a></span></li>
-    <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Base-Game-CardTriggerEffects">Base game CardTriggerEffect subclasses</a></span></li>
-    <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Base-Game-CharacterTriggers">Base game Character Trigger reference</a></span></li>
-    <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Base-Game-StatusEffects">Base game Status Effect reference</a></span></li>
-    <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Base-Game-TrackedValues">Base game TrackedValues</a></span></li>
-  </ul>
+  <summary><h1>Game Effects Reference</h1></summary>
+
+* <h2>[Base game CardEffect subclasses](Base-Game-CardEffects)</h2>
+* <h2>[Base game RelicEffect subclasses](Base-Game-RelicEffects)</h2>
+* <h2>[Base game CardTrait subclasses](Base-Game-CardTraits)</h2>
+* <h2>[Base game RoomModifier subclasses](Base-Game-RoomModifiers)</h2>
+* <h2>[Base game CardTriggerEffect subclasses](Base-Game-CardTriggerEffects)</h2>
+* <h2>[Base game Character Trigger reference](Base-Game-CharacterTriggers)</h2>
+* <h2>[Base game Status Effect reference](Base-Game-StatusEffects)</h2>
+* <h2>[Base game TrackedValues](Base-Game-TrackedValues)</h2>
 </details>
 
 <details>
-  <summary><span style="font-size: 5em; font-weight: bold; line-height: 1.2;">Release Process</span></summary>
-  <ul style="margin-top: 5px; margin-bottom: 10px; padding-left: 20px;">
-    <li><span style="font-size: 1.5em; font-weight: bold;"><a href="Releasing-Your-Mod">Releasing Your Mod</a></span></li>
-  </ul>
+  <summary><h1>Release Process</h1></summary>
+
+* <h2>[Releasing Your Mod](Releasing-Your-Mod)</h2>
 </details>
