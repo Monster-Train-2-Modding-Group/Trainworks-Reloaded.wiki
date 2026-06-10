@@ -1,4 +1,4 @@
-* Content Modding Guides
+**Content Modding Guide**
   * [Anatomy of a Card](Anatomy-of-a-Card)
   * [Custom Spell Cards](Custom-Spell-Cards)
   * [Custom Monster Cards](Custom-Monster-Cards)
