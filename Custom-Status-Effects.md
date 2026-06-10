@@ -12,7 +12,7 @@ We will be making our own StatusEffect for this tutorial. When making your own S
   
 
 The status effect we will be making is called Recoil. Recoil makes an unit take damage equal to the number of stacks of Recoil after the unit attacks. 
-Here are the icons used by this tutorial [status_recoil_toolip.png](https://i.imgur.com/2QUZ2Tc.png) [status_recoil.png](https://i.imgur.com/WpQBI97.png) Save them under the textures/ folder as usual.
+Here are the icons used by this tutorial ![status_recoil_toolip.png](https://i.imgur.com/2QUZ2Tc.png) ![status_recoil.png](https://i.imgur.com/WpQBI97.png) Save them under the textures/ folder as usual.
 
 ### StatusEffectData
 
