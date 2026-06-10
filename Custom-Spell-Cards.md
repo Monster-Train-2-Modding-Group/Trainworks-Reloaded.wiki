@@ -1,3 +1,17 @@
+* Content Modding Guides
+  * [Anatomy of a Card](Anatomy-of-a-Card)
+  * [Custom Spell Cards](Custom-Spell-Cards)
+  * [Custom Monster Cards](Custom-Monster-Cards)
+  * [Custom Equipment and Room Cards](Custom-Equipment-and-Room-Cards)
+  * [Custom Artifacts](Custom-Artifacts)
+  * [Custom Enhancers](Custom-Enhancers)
+  * [Custom Clans](Custom-Clans)
+    * [Custom Clan Design Guide](Custom-Clan-Design-Guide)
+  * [Custom Champions](Custom-Champions)
+  * [Modifying Existing Content](Modifying-Existing-Content)
+
+---
+
 In this tutorial, we'll create several increasingly complex spell cards. For now, we'll add them to the Banished clan.
 
 ## Not Horn Break (Basic Damaging Card)
@@ -1180,3 +1194,7 @@ Add Hymnist Recruit to your deck and start a run.
 - `CardEffectRewardGold` handles both **giving** and **spending** gold.
 
 - CardPools let you randomly select from a set of cards, with optional weighting.
+
+---
+
+Next Up  [Custom Monster Cards](Custom-Monster-Cards)
