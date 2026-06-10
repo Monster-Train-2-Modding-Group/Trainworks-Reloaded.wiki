@@ -15,7 +15,7 @@ Trainworks has select support for modifying existing content. The full list of c
 - Scenarios
   
 
-To override the content mentioned above you will need the internal ID of the item you want to modify. For instance back in [[Getting Started](https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/wiki/Modifying-Existing-Content/Getting-Started)](Getting-Started) the base Mod Template comes with such a modification.
+To override the content mentioned above you will need the internal ID of the item you want to modify. For instance back in [Getting Started](Getting-Setup-for-Modding) the base Mod Template comes with such a modification.
 
 ## Example JSON Definition
 
