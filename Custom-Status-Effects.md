@@ -11,7 +11,8 @@ We will be making our own StatusEffect for this tutorial. When making your own S
 4. A transparent bg and white foreground icon for the `CharacterUI` display.
   
 
-The status effect we will be making is called Recoil. Recoil makes an unit take damage equal to the number of stacks of Recoil after the unit attacks.
+The status effect we will be making is called Recoil. Recoil makes an unit take damage equal to the number of stacks of Recoil after the unit attacks. 
+Here are the icons used by this tutorial [status_recoil_toolip.png](https://i.imgur.com/2QUZ2Tc.png) [status_recoil.png](https://i.imgur.com/WpQBI97.png) Save them under the textures/ folder as usual.
 
 ### StatusEffectData
 
@@ -42,6 +43,7 @@ So here's the JSON definition that creates our `StatusEffectData`
         "english": "<b>Recoil</b>"
       },
       "trigger_stage": "on_post_attacking",
+      "remove_when_triggered": true,
       "param_int": 1,
       "is_propagatable": true,
       "display_category": "negative",
@@ -90,6 +92,8 @@ So here's the JSON definition that creates our `StatusEffectData`
 - `replacement_texts` - This parameter is optional, and if specified creates a special substitution text for your status effect for ease of localization. In this case when this status effect is defined the replacement text `[ModGUID_statusID]` becomes available.
   
 - `trigger_stage` - This is an **imporant** parameter, much like `trigger` in CharacterTriggers this determines when our StatusEffect code executes. More on this when we actually write the code for the status effect. If you need more than one `trigger_stage` there is the `additional_trigger_stages` list, however using this will make your StatusEffectState class more complex as you would then need to distinguish between what you want to do depending on the TriggerStage.
+  
+- `remove_when_triggered` - This parameter causes the status effect to remove stacks of the status effect when it is triggered. The StatusEffectState class can then control how many stacks are removed.
   
 - `param_int` - This is a parameter we can use in our StatusEffectState class. There is also `param_str`, `param_int_2`, `param_float` for passing a string, another integer, or float value respectively. Don't hardcode values it makes your code less reusuble.
   
@@ -193,7 +197,6 @@ If it returns true. Then `OnTriggered` gets called. Here you will implement the 
 ##### TestTrigger
 
 ```csharp
-
         public override bool TestTrigger(InputTriggerParams inputTriggerParams, OutputTriggerParams outputTriggerParams, ICoreGameManagers coreGameManagers)
         {
             var attacker = inputTriggerParams.attacker;
@@ -272,6 +275,8 @@ This function requires the amount of damage we want to do, and the `CharacterSta
 - relicState - Damage can be modified through certain Relics, we can associate the damage with a relic here.
   
 
+Additionally by setting `outputTriggerParams.count` you can control how many status effects stacks are lost upon removal. Since we did not set this it will default to losing 1 stack of the status effect.
+
 ##### GetEffectMagnitude / GetDamageAmount
 
 ```csharp
@@ -299,7 +304,7 @@ This function requires the amount of damage we want to do, and the `CharacterSta
 
 ### Testing
 
-Be sure to recompile your mod. Code changes require you to recompile the entire mod.
+Be sure to recompile your mod as code changes require you to recompile the mod.
 
 1. You can make a card (or modify an existing one) to give stacks of your new status effect.
   
@@ -318,6 +323,7 @@ Be sure to recompile your mod. Code changes require you to recompile the entire 
       - statusID should be recoil
         
       
-      Example to refer to Conductor's Construct status effect and give it to P1 `setstatus P1 conductor_construct 10`
+    - Example to refer to Conductor's Construct status effect and give it to P1 `setstatus P1 conductor_construct 10`
       
-3. When the unit attacks they should take *stacks* damage.
+
+3. When the unit attacks they should take *stacks* damage and lose 1 stack of recoil.
