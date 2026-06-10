@@ -1,17 +1,3 @@
-* Content Modding Guides
-  * [Anatomy of a Card](Anatomy-of-a-Card)
-  * [Custom Spell Cards](Custom-Spell-Cards)
-  * [Custom Monster Cards](Custom-Monster-Cards)
-  * [Custom Equipment and Room Cards](Custom-Equipment-and-Room-Cards)
-  * [Custom Artifacts](Custom-Artifacts)
-  * [Custom Enhancers](Custom-Enhancers)
-  * [Custom Clans](Custom-Clans)
-    * [Custom Clan Design Guide](Custom-Clan-Design-Guide)
-  * [Custom Champions](Custom-Champions)
-  * [Modifying Existing Content](Modifying-Existing-Content)
-
----
-
 # Overview
 
 Here's a sky high overview of a few concepts involved with the game's data, you'll need to know all of these to be effective in making new content for Monster Train 2.
