@@ -167,7 +167,9 @@ Now we need to provide localizations for these given keys. We can do that with J
   ]
 ```
 
-> [!IMPORTANT] When creating manual localization keys, please make sure to include your ModGUID within it. Otherwise there is a chance for collisions if two modders have two keys with the same name.
+> [!IMPORTANT]
+> 
+> When creating manual localization keys, please make sure to include your ModGUID within it. Otherwise there is a chance for collisions if two modders have two keys with the same name.
 
 Without the JSON when the code goes to translate a key that does not have a translation, we will get a localization error. The game will handle this and will replace an invalid localization with the text KEY>>*localization_key*<<. An example if CardTraitTrinity_CardText was missing it would display KEY>>CardTraitTrinity_CardText<< right at the top of the card with the trait.
 
