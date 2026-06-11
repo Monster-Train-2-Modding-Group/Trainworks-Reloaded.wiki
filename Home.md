@@ -20,7 +20,7 @@ The tutorial should be followed in this order
   * [Custom Champions](Custom-Champions)
   * [Modifying Existing Content](Modifying-Existing-Content)
 
-* Advanced Modding Guide (Requires Coding Knowledge)
+* Advanced Modding Guide (Requires Coding Knowledge - C#)
   * [Monster Train 2 Keyword System](MT2-Keywords)
   * [Custom Status Effects](Custom-Status-Effects)
   * [Custom Card Traits](Custom-Card-Traits)
