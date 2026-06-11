@@ -26,7 +26,8 @@ When making a new CardTrait, here are the steps:
 1. Create a new class inheriting from **CardTraitState**.
 2. Override the methods you care about. At the very least, if you want a player facing keyword name, like other traits have, override **GetCardText**. This is how CardTraits add themselves to the cards' text. You should also override **GetCardTooltipText** which should return the tooltip text for the CardTrait.
 
-> [!IMPORTANT] If your trait requires tooltips, then your CardTraitState needs to be whitelisted for that. The Conductor modding library has a function to help with this.
+> [!IMPORTANT]
+> If your trait requires tooltips, then your CardTraitState needs to be whitelisted for that. The Conductor modding library has a function to help with this.
 
 I won't be going into all of the overridable methods in CardTraitState. It should be straightforward what each method does. If not, then analysing where the method is used should grant more insight.
 
