@@ -28,6 +28,8 @@ The tutorial should be followed in this order
   * [Custom Room Modifiers](Custom-Room-Modifiers)
   * [Custom Relic Effects](Custom-Relic-Effects)
   * [Custom Triggers](Custom-Triggers)
+  * [Custom Tracked Values](Custom-Tracked-Values)
+  * [Custom Clan Mechanic UIs](Custom-Clan-Mechanic-UIs)
   * [Harmony Patching](Harmony-Patching)
 
 * Asset Guides
