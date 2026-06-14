@@ -35,6 +35,8 @@
     <li><h3><a href="Custom-Room-Modifiers">Custom Room Modifiers</a></h3></li>
     <li><h3><a href="Custom-Relic-Effects">Custom Relic Effects</a></h3></li>
     <li><h3><a href="Custom-Triggers">Custom Triggers</a></h3></li>
+    <li><h3><a href="Custom-Tracked-Values">Custom Tracked Values</a></h3></li>
+    <li><h3><a href="Custom-Clan-Mechanic-UIs">Custom Clan Mechanic UIs</a></h3></li>
     <li><h3><a href="Harmony-Patching">Harmony Patching</a></h3></li>
   </ul>
 </details>
