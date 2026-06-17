@@ -1,6 +1,9 @@
-## Overview
-
 If you recall from [Custom Spell Cards](Custom-Spell-Cards), we made a card that scales based on the number of cards played in the entire battle, The game keeps track of several stats about the run and code can access these stats and do stuff with them.
+
+Note that throughout this tutorial (and even in the title) I use the term TrackedValue. The game has two types of TrackedValues. The one I am referring to is `CardStatistics.TrackedValueType` which is used by `CardTraits` and `RelicEffectConditions` mainly. The other type of TrackedValue MetagameSaveData.TrackedValue is for run stats and is not covered by this tutorial.
+
+
+## Overview
 
 Here we will make our own tracked value, EphemeralCardsPurged and make it accessible to effects within the game. As the name suggests this will be a count of Ephemeral Cards that have been purged.
 
@@ -229,3 +232,5 @@ I'll hightlight key parts of the function.
 `CardStatistics.StatValueData _` from the method declaration. We can ignore parameters, we ignore this parameter because this TrackedValue doesn't actually use any of the parameters.
 
 We iterate through each card the game knows about this battle. We ensure not to count any cards in that exist in the Consume Pile (ExhaustedPile), Eaten Pile, or have been Purged from the deck. Even though cards have been purged they are still tracked and we don't want to include them in our calculation.
+
+You need not include this code in your project to use it (it is discouraged). Conductor defines a TrackedValue `BlightsAndScourgesInDeck` that can be used in any object that wants a TrackedValue.
