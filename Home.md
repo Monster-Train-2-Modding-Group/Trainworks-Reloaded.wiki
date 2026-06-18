@@ -39,7 +39,7 @@ The tutorial should be followed in this order
 
 
 * Game Effects Reference
-  * [Base game CardEffect subclasses](Base-Game-CardEffects)
+  * [Base game CardEffect subclasses](Base-Game-Card-Effect-Reference)
   * [Base game RelicEffect subclasses](Base-Game-RelicEffects)
   * [Base game CardTrait subclasses](Base-Game-CardTraits)
   * [Base game RoomModifier subclasses](Base-Game-RoomModifiers)
