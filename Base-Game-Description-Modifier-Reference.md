@@ -1,5 +1,3 @@
-# DescriptionModifier
-
 ## Table of Contents
 
 - [ArtifactCountScalingModifier](#artifactcountscalingmodifier)
