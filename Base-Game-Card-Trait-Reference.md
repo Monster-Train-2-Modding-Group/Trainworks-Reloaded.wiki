@@ -1,5 +1,3 @@
-# CardTrait
-
 ## Table of Contents
 
 - [CardTraitAddCardUpgradeOnMoonPhase](#cardtraitaddcardupgradeonmoonphase)
