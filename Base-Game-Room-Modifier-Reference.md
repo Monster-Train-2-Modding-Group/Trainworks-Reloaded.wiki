@@ -1,5 +1,3 @@
-# RoomState
-
 ## Table of Contents
 
 - [RoomStateAddEffectOnUnitDeath](#roomstateaddeffectonunitdeath)
