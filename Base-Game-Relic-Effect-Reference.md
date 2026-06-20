@@ -1,5 +1,3 @@
-# RelicEffect
-
 ## Table of Contents
 
 - [GrosMichelRelicEffectChanceToDestroySelf](#grosmichelreliceffectchancetodestroyself)
