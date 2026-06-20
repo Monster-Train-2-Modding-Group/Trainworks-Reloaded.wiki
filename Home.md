@@ -35,18 +35,19 @@ The tutorial should be followed in this order
 * Asset Guides
   * [Custom Animated Characters](Custom-Animated-Characters)
 
-* Miscellaneous
-
-
 * Game Effects Reference
   * [Base game CardEffect subclasses](Base-Game-Card-Effect-Reference)
-  * [Base game RelicEffect subclasses](Base-Game-RelicEffects)
-  * [Base game CardTrait subclasses](Base-Game-CardTraits)
-  * [Base game RoomModifier subclasses](Base-Game-RoomModifiers)
-  * [Base game CardTriggerEffect subclasses](Base-Game-CardTriggerEffects)
-  * [Base game Character Trigger reference](Base-Game-CharacterTriggers)
-  * [Base game Status Effect reference](Base-Game-StatusEffects)
-  * [Base game TrackedValues](Base-Game-TrackedValues)
+  * [Base game CardTrait subclasses](Base-Game-Card-Trait-Reference)
+  * [Base game CardTriggerEffect subclasses](Base-Game-Card-Trigger-Effect-Reference)
+  * [Base game Description Modifier subclasses](Base-Game-Description-Modifier-Reference)
+  * [Base game RelicEffect subclasses](Base-Game-Relic-Effect-Reference)
+  * [Base game RoomModifier subclasses](Base-Game-Room-Modifier-Reference)
+
+* Game Enum Reference
+  * [Base game Card Trigger reference](Base-Game-Card-Triggers)
+  * [Base game Character Trigger reference](Base-Game-Character-Triggers)
+  * [Base game Status Effect reference](Base-Game-Status-Effects)
+  * [Base game Tracked Value reference](Base-Game-Tracked-Values)
 
 * Release Process
   * [Releasing Your Mod](Releasing-Your-Mod)
