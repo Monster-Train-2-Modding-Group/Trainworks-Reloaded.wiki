@@ -1,5 +1,3 @@
-# CardEffect
-
 ## Table of Contents
 - [Targeting Reference](#targeting-reference)
 - [CardEffectAddBattleCard](#cardeffectaddbattlecard)
