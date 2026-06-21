@@ -179,10 +179,7 @@ We can just create a `RoomModifierData` via json and add it to an existing chara
   "room_modifiers": [
     {
       "id": "PassAttack",
-      "name": {
-        "id": "@RoomStateDamagePerAttackModifier",
-        "mod_reference": "Conductor"
-      },
+      "name": "@RoomStateDamagePerAttackModifier",
       "titles": {
         "english": "Empowering"
       },
