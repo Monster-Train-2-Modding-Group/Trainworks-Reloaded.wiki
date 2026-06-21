@@ -1,5 +1,3 @@
-# Fan Translating the Game
-
 Note that not all languages can be imported into the game so mileage may vary, it may be beneficial to pick a key and put your languages entire alphabet into it to see what characters don't display correctly. if there are some unsupported characters then a font with the characters will have to be added.
 
 Setup
