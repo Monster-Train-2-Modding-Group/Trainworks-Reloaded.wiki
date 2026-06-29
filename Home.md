@@ -29,7 +29,7 @@ The tutorial should be followed in this order
   * [Custom Relic Effects](Custom-Relic-Effects)
   * [Custom Triggers](Custom-Triggers)
   * [Custom Tracked Values](Custom-Tracked-Values)
-  * [Player Resources and Save Data](Player-Resources-Save-Data)
+  * [Player Resources and Save Data](Player-Resources-and-Save-Data)
   * [Custom Clan Mechanic UIs](Custom-Clan-Mechanic-UIs)
   * [Harmony Patching](Harmony-Patching)
 
