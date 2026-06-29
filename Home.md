@@ -1,7 +1,7 @@
 Welcome to the Trainworks-Reloaded wiki!
 
 For users wanting to install and use mods
-[Installing Mods](Installing-Mods)
+* [Installing Mods](Installing-Mods)
 
 For users wanting to develop mods for MT2. The tutorial should be followed in this order
 
