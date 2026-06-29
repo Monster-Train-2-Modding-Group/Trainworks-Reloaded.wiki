@@ -1,6 +1,9 @@
 Welcome to the Trainworks-Reloaded wiki!
 
-The tutorial should be followed in this order
+For users wanting to install and use mods
+  * [Installing Mods](Installing Mods)
+
+For users wanting to develop mods for MT2. The tutorial should be followed in this order
 
 * Environment Setup
   * [Getting Started](Getting-Setup-for-Modding)
