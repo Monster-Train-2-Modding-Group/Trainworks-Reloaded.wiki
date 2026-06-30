@@ -1,6 +1,6 @@
 Ever wanted to make your own special UI that appears when playing your custom clan, like Pyreborne's Dragons Hoard, Luna Covens Moon Phase, or Railforged's Forge?
 
-This tutorial will cover how to create one of those. It requires a tiny bit of code to setup, and isn't that much more complicated than creating a new Tracked Value, so be sure to read the Custom Tracked Values tutorial first.
+This tutorial will cover how to create one of those. It requires a tiny bit of code to setup, and isn't that much more complicated than creating a new Tracked Value or a Player Resource, so be sure to read the previous two tutorials first.
 
 This tutorial requires Conductor, which should be included in the Mod Template, which has a fully customizable class to display a Class Mechanic UI.
 
@@ -88,7 +88,7 @@ There are two steps, after providing the JSON file in your mod to properly wire 
 
 1. The UI class needs to be retrieved from Conductor's HudManager class.
   
-2. An `AbstractTrackedValueHandler` subclass needs to be provided to the UI class. This is created when creating a custom TrackedValue. Note that TrackedValueGetter functions are not supported. The `SimpleGlobalTrackedValueHandler` class can be provided as it is a subclass of `AbstractTrackedValueHandler`
+2. An `AbstractTrackedValueHandler` subclass needs to be provided to the UI class. This is created when creating a custom TrackedValue. Note that TrackedValueGetter functions are not supported. The `SimpleGlobalTrackedValueHandler` or `PlayerResource` class can be provided as both are a subclass of `AbstractTrackedValueHandler`
   
 
 ### Getting the UI
