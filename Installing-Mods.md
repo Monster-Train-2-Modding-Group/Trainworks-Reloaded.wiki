@@ -34,7 +34,7 @@ To interface with Thunderstore there are 3 main mod managers available. I will r
 
 ### Using a Mod Manager
 
-When opening the program you should be presented with a Game Selection menu.
+When opening the Mod Manager you should be presented with a Game Selection menu.
 
 1. Search for Monster Train 2
   
