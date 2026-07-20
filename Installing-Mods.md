@@ -71,4 +71,4 @@ Typically you must restart the game for the configuration changes to take effect
 
 ## Updating mods
 
-When updates are released to mods you will get a notification wihin your mod manager if you want to update. You are free to keep your mods uptodate, some mods like Trainworks-Reloaded and Conductor do have frequent updates and you need not use the latest versions of these two to enjoy your mods (unless there's a breakage). These mods are used as dependencies for other mods and will use the minimum version as required by the other mods you are using.
+When updates are released to mods you will get a notification within your mod manager if you want to update. You are free to keep your mods up-to-date, some mods like Trainworks-Reloaded and Conductor do have frequent updates and you need not use the latest versions of these two to enjoy your mods (unless there's a breakage). These mods are used as dependencies for other mods and will use the minimum version as required by the other mods you are using.
