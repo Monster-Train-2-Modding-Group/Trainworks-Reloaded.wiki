@@ -35,17 +35,17 @@ Mod managers offer several benefits over Steam Workshop:
 
 To interface with the Monster Train 2 mod database, you need a mod manager. While there are three common options, we recommend using [r2modman](https://github.com/ebkr/r2modmanPlus/releases/latest) or [Gale](https://github.com/Kesomannen/gale/releases/latest) for a cleaner experience.
 
-All three programs connect to the same [Thunderstore](https://thunderstore.io/c/monster-train-2/)[thunderstore.io] database, so your mod selection remains identical regardless of which software you choose.
+All three programs connect to the same [Thunderstore](https://thunderstore.io/c/monster-train-2/) database, so your mod selection remains identical regardless of which software you choose.
 
 ### Recommendations
 
-* [Gale Mod Manager](https://github.com/Kesomannen/gale/releases/latest)[github.com] (Best for Power Users): A modern, ultra-lightweight alternative (under 20 MB). It features an intuitive UI, excellent handling of configuration files, and advanced profile controls.
+* [Gale Mod Manager](https://github.com/Kesomannen/gale/releases/latest) (Best for Power Users): A modern, ultra-lightweight alternative (under 20 MB). It features an intuitive UI, excellent handling of configuration files, and advanced profile controls.
 
-* [r2modman](https://github.com/ebkr/r2modmanPlus/releases/latest)[github.com] (Recommended for most players): The community standard. It is mature, stable, and offers the exact same interface as the official manager without any dependencies on Overwolf.
+* [r2modman](https://github.com/ebkr/r2modmanPlus/releases/latest) (Recommended for most players): The community standard. It is mature, stable, and offers the exact same interface as the official manager without any dependencies on Overwolf.
 
 ### Other Options
 
-* [Thunderstore Mod Manager](https://www.overwolf.com/app/thunderstore-thunderstore_mod_manager)[www.overwolf.com]: The official client. While user-friendly, it requires the Overwolf platform and includes advertisements which helps to support Thunderstore. The dependency on Overwolf and ads may turn people away.
+* [Thunderstore Mod Manager](https://www.overwolf.com/app/thunderstore-thunderstore_mod_manager): The official client. While user-friendly, it requires the Overwolf platform and includes advertisements which helps to support Thunderstore. The dependency on Overwolf and ads may turn people away.
   
 
 ## Initial Setup and Installing Mods
@@ -145,7 +145,7 @@ Everything you need to get started—from setting up your development environmen
 **Get started here:**  
 [Official Monster Train 2 Modding Wiki](https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/wiki)
 
-> **Community Tip:** If you have questions or get stuck on a specific piece of code, Visit us in the Shiny Shoe Discord [#mt2-modding](https://discord.com/channels/336546996779483136/1377778943674810368)[discord.com] channel. We are always happy to help new developers get their first mod off the ground!
+> **Community Tip:** If you have questions or get stuck on a specific piece of code, Visit us in the Shiny Shoe Discord [#mt2-modding](https://discord.com/channels/336546996779483136/1377778943674810368) channel. We are always happy to help new developers get their first mod off the ground!
 
 
 
@@ -157,7 +157,7 @@ If you want to support the Monster Train 2 modding scene, please consider the fo
 
 The mods in Thunderstore are totally free, but they represent hundreds of hours of volunteer work.
 
-1. **Check the Mod Page:** When you download a mod from [Thunderstore](https://thunderstore.io/c/monster-train-2/)[thunderstore.io], click on the mod author's name. Many creators include links to **Ko-fi, Patreon, or GitHub Sponsors** in their profiles.
+1. **Check the Mod Page:** When you download a mod from [Thunderstore](https://thunderstore.io/c/monster-train-2/), click on the mod author's name. Many creators include links to **Ko-fi, Patreon, or GitHub Sponsors** in their profiles.
   
 2. **Leave Feedback:** A simple "Thanks for the mod!" or reporting a bug with a helpful log file is more valuable to a developer than you might think. It keeps them motivated to maintain their work.
   
