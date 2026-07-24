@@ -68,7 +68,7 @@ All three programs connect to the same [Thunderstore](https://thunderstore.io/c/
 <!-- TOC --><a name="recommendations"></a>
 ### Recommendations
 
-* [Gale Mod Manager](https://github.com/Kesomannen/gale/releases/latest) (Best for Power Users): A modern, ultra-lightweight alternative (under 20 MB). It features an intuitive UI, excellent handling of configuration files, and advanced profile controls.
+* [Gale Mod Manager](https://github.com/Kesomannen/gale/releases/latest) (Best for Power Users): A modern, ultra-lightweight alternative (under 20 MB). It features an intuitive UI, excellent handling of configuration files, and advanced profile controls. Gale also offers multiple language support.
 
 * [r2modman](https://github.com/ebkr/r2modmanPlus/releases/latest) (Recommended for most players): The community standard. It is mature, stable, and offers the exact same interface as the official manager without any dependencies on Overwolf.
 
