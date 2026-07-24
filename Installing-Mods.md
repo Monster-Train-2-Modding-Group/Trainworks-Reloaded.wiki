@@ -43,7 +43,7 @@ Before getting started, please ensure your system meets these requirements as mo
 <!-- TOC --><a name="why-use-a-mod-manager"></a>
 ## Why use a Mod Manager?
 
-While you maybe look forward to potential future official mod support, you do not need to wait for Steam Workshop to start customizing Monster Train 2. In fact, dedicated mod managers provide several features that Steam Workshop lacks, ensuring your game remains stable and easy to manage.
+While you maybe are looking forward to potential future official mod support, you do not need to wait for Steam Workshop to start customizing Monster Train 2. In fact, dedicated mod managers provide several features that Steam Workshop lacks, ensuring your game remains stable and easy to manage.
 
 Mod managers offer several benefits over Steam Workshop:
 
