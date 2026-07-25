@@ -27,7 +27,7 @@ For users wanting to develop mods for MT2. The tutorial should be followed in th
   * [Monster Train 2 Keyword System](MT2-Keywords)
   * [Custom Status Effects](Custom-Status-Effects)
   * [Custom Card Traits](Custom-Card-Traits)
-  * [Custom Card Effects](Custom-Card-Effects)
+  * [Custom Card Effects (TODO)](Custom-Card-Effects)
   * [Custom Room Modifiers](Custom-Room-Modifiers)
   * [Custom Relic Effects](Custom-Relic-Effects)
   * [Custom Triggers](Custom-Triggers)
@@ -37,7 +37,7 @@ For users wanting to develop mods for MT2. The tutorial should be followed in th
   * [Harmony Patching](Harmony-Patching)
 
 * Asset Guides
-  * [Custom Animated Characters](Custom-Animated-Characters)
+  * [Custom Animated Characters (TODO)](Custom-Animated-Characters)
 
 * Game Effects Reference
   * [Base game CardEffect subclasses](Base-Game-Card-Effect-Reference)
