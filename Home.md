@@ -37,7 +37,8 @@ For users wanting to develop mods for MT2. The tutorial should be followed in th
   * [Harmony Patching](Harmony-Patching)
 
 * Asset Guides
-  * [Custom Animated Characters (TODO)](Custom-Animated-Characters)
+  * [Custom Animated Characters (WIP)](Custom-Animated-Characters)
+  * [Custom Animated Cards (WIP)](Custom-Animated-Cards)
 
 * Game Effects Reference
   * [Base game CardEffect subclasses](Base-Game-Card-Effect-Reference)
