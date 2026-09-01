@@ -40,6 +40,7 @@ For users wanting to develop mods for MT2. The tutorial should be followed in th
 * Asset Guides
   * [Custom Animated Characters (WIP)](Custom-Animated-Characters)
   * [Custom Animated Cards (WIP)](Custom-Animated-Cards)
+  * [Asset Bundles (TODO)](Asset-Bundles)
 
 * Game Effects Reference
   * [Base game CardEffect subclasses](Base-Game-Card-Effect-Reference)
