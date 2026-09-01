@@ -32,7 +32,7 @@ For users wanting to develop mods for MT2. The tutorial should be followed in th
   * [Custom Relic Effects](Custom-Relic-Effects)
   * [Custom Triggers](Custom-Triggers)
   * [Custom Tracked Values](Custom-Tracked-Values)
-  * [Custom Events (Not available yet)](Custom-Events)
+  * [Custom Events (WIP)](Custom-Events)
   * [Player Resources and Save Data](Player-Resources-and-Save-Data)
   * [Custom Clan Mechanic UIs](Custom-Clan-Mechanic-UIs)
   * [Harmony Patching (TODO)](Harmony-Patching)
