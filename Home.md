@@ -35,7 +35,7 @@ For users wanting to develop mods for MT2. The tutorial should be followed in th
   * [Custom Events (Not available yet)](Custom-Events)
   * [Player Resources and Save Data](Player-Resources-and-Save-Data)
   * [Custom Clan Mechanic UIs](Custom-Clan-Mechanic-UIs)
-  * [Harmony Patching](Harmony-Patching)
+  * [Harmony Patching (Not available yet)](Harmony-Patching)
 
 * Asset Guides
   * [Custom Animated Characters (WIP)](Custom-Animated-Characters)
