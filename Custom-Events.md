@@ -15,7 +15,7 @@ The steps to write a new custom event:
 6. Define a GameObject for the story foreground including an optional `SkeletionAnimation`
   
 
-## ## Writing a script
+## Writing a script
 
 Here's a simple ink script based off the original Bone Dog event from MT2.
 
