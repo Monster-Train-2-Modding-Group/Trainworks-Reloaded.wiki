@@ -39,9 +39,13 @@ Examples
 * Custom Trigger icons: They are also sized 50x50 and can include color
 * Card art  sprite: This has to be a minimum of 210x250 which is what the game resizes the images to. I would recommend against larger images as it may increase file size and startup time. These can be animated in two ways 1. Shiny Shoe's shader or 2. Standard animation with several images.
 * Character sprites (or animation): 
-  **Static sprites** 
+
+    **Static sprites** 
+
     * image any size (say upto 500x500). 
-  **Animated sprites**
+
+    **Animated sprites**
+
     * An image used for the silhouette this should be the first frame of its idle animation
     * (Recommended) A Spine Skeleton animation exported for Spine Pro 4.2.20 This would include the .atlas, .skel/.json, and .png file (skeleton animation)
     * (Alternative) A set of images defining the animations (traditional)
@@ -50,3 +54,10 @@ Examples
 * Equipment: Icon sized 128x128
 * Rooms: Icon sized 112x112
 * Upgrades: Icon sized upto 200x200?
+
+
+Character Sprites Rule of thumb
+* Size 1 units average 200px tall (Recommended 180x200)
+* Size 2 units average 360px tall (Recommended 340x360)
+* Size 3 units average 430px tall (Recommended 440x430)
+* Size 4+ units can be 500px tall (Recommended 500x500)
