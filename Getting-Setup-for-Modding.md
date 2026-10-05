@@ -6,6 +6,20 @@ Whether you want to work locally in **Visual Studio / VS Code** or use **GitHub 
 
 ---
 
+# Before we start
+
+> [!WARNING]
+> On AI-Generated Mods and use of AI:
+LLMs (like ChatGPT or Claude) do not know the internal APIs of this game or our framework. They will frequently invent nonexistent methods, classes, and JSON fields, or generate raw, broken Harmony patches.
+>
+> * If you are new to programming: Avoid generating files with AI. It will lead to broken mods, save/load corruption, and elusive runtime bugs.
+>
+> * **Support policy**: Maintainers and community members will not debug raw AI code dumps or hallucinated APIs.
+>
+> Please follow this guide step-by-step which sets up the official Mod-Template. If you need a card mechanic or hook that isn't supported yet, ask in the #mt2-modding channel on discord instead of trying to generate the code for you!
+
+---
+
 # Prerequisites
 
 - A **GitHub account** (required for NuGet package access and automated builds / releasing)
