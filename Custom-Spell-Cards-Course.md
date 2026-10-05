@@ -9,11 +9,11 @@ Welcome to the **Custom Spell Cards** tutorial series for Trainworks Reloaded! R
 | Part | Card Name | Core Concepts Introduced |
 | :--- | :--- | :--- |
 | **[Part 1: Basic Damaging Spell](Spell01-Basic-Damaging-Spell)** | Not Horn Break | JSON schema validation, basic card anatomy, traits, targeted damage, text placeholders, sprite & art loading. |
-| **[Part 2: Status Effects & Rooms](Spell02-Status-Effects)** | Give Everyone Armor | Applying status effects, room-wide targeting. |
-| **[Part 3: Unit Stat Upgrades](Spell03-Unit-Upgrades)** | Not Razorsharp Edge | Applying `CardUpgrades` to units, upgrade lifetimes (temporary, transient, permanent), reading upgrade values in card text. |
-| **[Part 4: Dynamic Scaling Spells](Spell04-Dynamic-Scaling)** | Play Other Cards | Stat-tracking Traits, Scaling upgrades. |
+| **[Part 2: Applying Status Effects](Spell02-Status-Effects)** | Give Everyone Armor | Applying status effects, room-wide targeting. |
+| **[Part 3: Applying Unit Upgrades](Spell03-Unit-Upgrades)** | Not Razorsharp Edge | Applying `CardUpgrades` to units, upgrade lifetimes (temporary, transient, permanent), reading upgrade values in card text. |
+| **[Part 4: Dynamic Scaling](Spell04-Dynamic-Scaling)** | Play Other Cards | Stat-tracking Traits, Scaling upgrades. |
 | **[Part 5: Card Triggers](Spell05-Card-Triggers)** | Pyre Sharpener | Unplayable cards, `CardTriggers`, Pyre targeting. |
-| **[Part 6: Conditionals & Card Pools](Spell06-Conditionals-and-Pools)** | Hymnist Recruit | Chaining sequential effects, Conditional effect execution, spending gold, custom `CardPools` and pull weighting. |
+| **[Part 6: Conditional Effects & Card Pools](Spell06-Conditional-Effects-and-Card-Pools)** | Hymnist Recruit | Adding Cards, Conditional effect execution, spending gold, custom `CardPools` and pull weighting. |
 
 ---
 
