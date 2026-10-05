@@ -1,5 +1,7 @@
 Welcome to the **Custom Spell Cards** tutorial series for Trainworks Reloaded! Rather than tackling every card feature at once, this guide is split into modular, recipe-style lessons. Each tutorial walks through building one complete, playable card while highlighting a distinct mechanic.
 
+This series introduces cards, and everything presented here can apply to cards of other types.
+
 ---
 
 ## Tutorial Path
