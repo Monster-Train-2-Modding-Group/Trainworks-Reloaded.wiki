@@ -12,7 +12,7 @@ Whether you want to work locally in **Visual Studio / VS Code** or use **GitHub 
 > On AI-Generated Mods and use of AI:
 LLMs (like ChatGPT or Claude) do not know the internal APIs of this game or our framework. They will frequently invent nonexistent methods, classes, and JSON fields, or generate raw, broken Harmony patches.
 >
-> * If you are new to programming: Avoid generating files with AI. It will lead to broken mods, save/load corruption, and elusive runtime bugs.
+> * **If you are new to programming**: **Avoid** generating files with AI. It will lead to broken mods, save/load corruption, and elusive runtime bugs.
 >
 > * **Support policy**: Maintainers and community members will not debug raw AI code dumps or hallucinated APIs.
 >
