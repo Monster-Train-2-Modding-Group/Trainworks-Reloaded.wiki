@@ -1,8 +1,5 @@
 In this tutorial, we'll create several increasingly complex spell cards. For now, we'll add them to the Banished clan.
 
-> [!NOTE]
-> At this time some sections may have missing images for the card art, if an image is not provided, for now, please make an image for the card or simply copy a blank white image for the card. Images will be added on a future date. The art is the least important part of the tutorial.
-
 ## Not Horn Break (Basic Damaging Card)
 
 ### Overview
