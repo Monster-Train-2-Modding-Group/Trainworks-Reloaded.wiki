@@ -1,4 +1,6 @@
-Congrats you have just developed your first mod. Let's talk about the structure of mods for Monster Train 2.
+Congrats you have just gotten setup for developing your first mod. 
+
+Let's talk about the structure of mods for Monster Train 2.
 
 # Mod structure
 
