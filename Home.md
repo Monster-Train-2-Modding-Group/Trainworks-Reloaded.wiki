@@ -20,7 +20,7 @@ For users wanting to develop mods for MT2.
 
 ### Making Cards
 
-* [Custom Spell Cards](Custom-Spell-Cards)
+* [Custom Spell Cards Course](Custom-Spell-Cards-Course)
 
 * [Custom Monster Cards](Custom-Monster-Cards)
 
