@@ -99,6 +99,14 @@ Always include this at the top of your files. It gives your editor schema valida
 The link will direct you towards the official JSON schema which is how you interface with the modding framework to create or modify content.
 The schema file is quite large, so if you are looking for the definitions of a specific item an easier to view version of the schema is in the [Trainworks reloaded repo](https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/tree/main/schemas).
 
+For instance here are links to the full schema for each item in this tutorial
+* [cards](https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/blob/main/schemas/schemas/cards.json)
+* [traits](https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/blob/main/schemas/schemas/traits.json)
+* [effects](https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/blob/main/schemas/schemas/effects.json)
+* [sprites](https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/blob/main/schemas/schemas/sprites.json)
+* [game objects](https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/blob/main/schemas/schemas/game_objects.json)
+* [card art game objects](https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/blob/main/schemas/definitions/game_object_card_art_extension.json)
+
 ---
 
 ### Card Basics (`cards`)
