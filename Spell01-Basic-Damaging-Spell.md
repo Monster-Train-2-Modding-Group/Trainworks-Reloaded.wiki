@@ -203,4 +203,8 @@ Trainworks pairs an abstract card art object with a raw texture file:
 
 ---
 
-[← Custom Spell Cards Overview](Custom-Spell-Cards-Course) | [Next: Status Effects & Rooms →](Spell02-Status-Effects)
+---
+
+## Next Steps
+
+Now that you have basic targeted damage working, continue to **[Part 2: Status Effects & Rooms (Give Everyone Armor)](Spell02-Status-Effects)** to learn how to grant buffs/debuffs and hit an entire floor at once.
