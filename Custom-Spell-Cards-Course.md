@@ -23,4 +23,4 @@ Before beginning:
 * Ensure your modding environment is set up with BepInEx, Trainworks Reloaded, and Conductor installed.
 * Open your project in an editor that supports JSON schemas (such as VS Code) to get real-time validation and autocomplete.
 
-Ready to begin? Head to **[Part 1: Basic Damaging Spell (Not Horn Break)]((Spell01-Basic-Damaging-Spell)**.
+Ready to begin? Head to **[Part 1: Basic Damaging Spell (Not Horn Break)](Spell01-Basic-Damaging-Spell)**.
