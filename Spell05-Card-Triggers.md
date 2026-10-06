@@ -1,6 +1,6 @@
 # Part 5: Card Triggers (Pyre Sharpener)
 
-[← Part 4: Dynamic Scaling Spells](Spell04-Dynamic-Scaling) | [Next: Part 6: Conditionals & Card Pools →](Spell06-Conditionals-and-Pools)
+[← Part 4: Dynamic Scaling Spells](Spell04-Dynamic-Scaling) | [Next: Part 6: Conditionals & Card Pools →](Spell06-Conditional-Effects-and-Card-Pools)
 
 So far, all of our spell cards have executed effects when cast by the player. In this lesson, we explore **Card Triggers**—effects that trigger automatically when specific conditions occur.
 
@@ -161,4 +161,4 @@ Card Triggers exist in their own top-level array alongside `traits` and `effects
 
 ## Next Steps
 
-Now that you know how to build cards with card triggers, head to the final lesson: **[Part 6: Conditionals & Card Pools (Hymnist Recruit)](Spell06-Conditionals-and-Pools)**.
+Now that you know how to build cards with card triggers, head to the final lesson: **[Part 6: Conditionals & Card Pools (Hymnist Recruit)](Spell06-Conditional-Effects-and-Card-Pools)**.
