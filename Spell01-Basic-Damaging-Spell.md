@@ -96,6 +96,9 @@ In `Plugin.cs` add the path `"json/spells/NotHornBreak.json"` to the AddMergedJs
 ```
 Always include this at the top of your files. It gives your editor schema validation, syntax checking, and autocomplete.
 
+The link will direct you towards the official JSON schema which is how you interface with the modding framework to create or modify content.
+The schema file is quite large, so if you are looking for the definitions of a specific item an easier to view version of the schema is in the [Trainworks reloaded repo](https://github.com/Monster-Train-2-Modding-Group/Trainworks-Reloaded/tree/main/schemas).
+
 ---
 
 ### Card Basics (`cards`)
