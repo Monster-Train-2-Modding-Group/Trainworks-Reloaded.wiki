@@ -1,6 +1,6 @@
 # Part 2: Status Effects & Rooms (Give Everyone Armor)
 
-[← Part 1: Basic Damaging Spell](Spell01-Basic-Damaging-Spell) | [Next: Unit Stat Upgrades →](Spell03-Unit-Upgrades)
+[← Part 1: Basic Damaging Spell](Spell01-Basic-Damaging-Spell) | [Next: Part 3: Unit Stat Upgrades →](Spell03-Unit-Upgrades)
 
 In this lesson, we’ll build a spell that grants a status effect to every unit (friendly and enemy) on an entire floor. 
 
