@@ -1,6 +1,6 @@
 # Part 1: Basic Damaging Spell (Not Horn Break)
 
-[← Custom Spell Cards Overview](Custom-Spell-Cards-Course) | [Next: Status Effects & Rooms →](Spell02-Status-Effects)
+[← Custom Spell Cards Overview](Custom-Spell-Cards-Course) | [Next: Part 2: Status Effects & Rooms →](Spell02-Status-Effects)
 
 In this first tutorial, we will build the most fundamental type of spell: a direct-damage card that targets an individual unit. We'll base this on the Hellhorned clan's *Horn Break* by creating **Not Horn Break**, a 1-Ember card that deals 5 Piercing damage.
 
