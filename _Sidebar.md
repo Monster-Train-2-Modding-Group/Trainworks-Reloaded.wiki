@@ -12,7 +12,7 @@
   <summary><h2>Content Modding Guide</h2></summary>
   <ul>
     <li><h3><a href="Anatomy-of-a-Card">Anatomy of a Card</a></h3></li>
-    <li><h3><a href="Custom-Spell-Cards">Custom Spell Cards</a></h3></li>
+    <li><h3><a href="Custom-Spell-Cards-Course">Custom Spell Cards</a></h3></li>
     <li><h3><a href="Custom-Monster-Cards">Custom Monster Cards</a></h3></li>
     <li><h3><a href="Custom-Equipment-and-Room-Cards">Custom Equipment and Room Cards</a></h3></li>
     <li><h3><a href="Custom-Artifacts">Custom Artifacts</a></h3></li>
