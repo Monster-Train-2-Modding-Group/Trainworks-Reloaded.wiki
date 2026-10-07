@@ -146,6 +146,9 @@ When an upgrade is applied:
 > [!TIP]
 > Stat-only buffs follow the game's convention of using **Temporary (0)**. If you deviate from the convention then it should be noted in the card's description.
 
+> [!TIP]
+> Stat-only upgrades applied permanently should also set `"param_bool": true`. Setting `param_bool` to true will scale the existing upgrade if it is already present on the unit, saving memory.
+
 ---
 
 ## 4. Testing Your Card
