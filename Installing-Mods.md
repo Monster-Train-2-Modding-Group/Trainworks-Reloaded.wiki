@@ -35,9 +35,11 @@ This guides also covers the main mod managers that interface with the Thundersto
 
 Before getting started, please ensure your system meets these requirements as modding only works on these platforms:
 
-* **Operating System**: Modding is fully supported on Windows, Linux, macOS, and Steam Deck (SteamOS).
+* **Operating System**: Modding is fully supported on Windows, Linux, and Steam Deck (SteamOS).
 * **Platform Note**: This guide is intended for the PC/Steam version of Monster Train 2. Modding is not supported on closed console platfoms (Xbox, PlayStation, Switch) or mobile devices, as the necessary framework (BepInEx) requires access to the local game files that are restricted on those platforms.
 * **.NET Runtime**: Most mod managers will automatically prompt you to install the necessary .NET Desktop Runtime if it is missing. If you experience errors on launch, ensure you have the latest Microsoft .NET Runtime installed.
+
+A note on MacOSx, Modding MacOsX is not supported natively as the build of the game is arm64 (BepinEx requires x64 build of the game), It may be possible to mod the game if the windows build of the game is used with compatibility software and BepinEx is installed alongside that, however, we do not own a Mac and thus don't know the exact steps. If someone figures out let us know.
 
 
 <!-- TOC --><a name="why-use-a-mod-manager"></a>
