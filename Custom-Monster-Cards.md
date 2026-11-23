@@ -669,7 +669,7 @@ The important addition is:
 
 ### Cards
 
-The main addition is the ability card. This should look familiar by now, so we will focus on the new properties.
+The main addition is the ability. Abilites are just defined as a spell cards with the `is_an_ability` flag set. This should look familiar by now, so we will focus on the new properties.
 
 ```json
     {
@@ -693,6 +693,18 @@ The main addition is the ability card. This should look familiar by now, so we w
 - `is_an_ability` - Marks this card as a unit ability. There are also room abilities, which use the separate `is_room_ability` flag.
 - `cooldown` - Sets the cooldown after the ability is used.
 - `initial_cooldown` - Sets the cooldown the ability starts with after the unit is spawned.
+
+#### More on Abilities
+
+As you seen in the previous section abilities are in fact just defined as another card. However you can't treat an ability as a card like you can do for normal spell cards.
+
+1. Ability cards should not have upgrades applied to them.
+2. Ability cards do not respect magic power upgrades i.e. An ability that does 1 damage, won't have its damaged modified via conduit or any sources of magic power on the floor.
+3. Abilities don't trigger incant.
+
+> [!WARNING]
+> Never upgrade an ability card in anyway, the game does not treat these are normal cards and if you upgrade one the upgrade will be present on all units with that ability, and even worse the upgrade will persist even if you start a new run. The game caches ability card instances so don't modify the card in any way.
+
 
 ### Testing the card.
 
