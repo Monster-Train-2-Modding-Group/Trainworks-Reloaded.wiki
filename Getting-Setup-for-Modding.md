@@ -16,7 +16,7 @@ LLMs (like ChatGPT or Claude) do not know the internal APIs of this game or our 
 >
 > * **Support policy**: Maintainers and community members will not be debugging code produced by AI.
 >
-> Please follow this guide step-by-step which sets up the official Mod-Template. If you need a card mechanic or hook that isn't supported yet, ask in the #mt2-modding channel on [discord](https://discord.gg/6qBCCMU8vP) instead of trying to generate the code for you! We will be happy to provide the code or assist with development.
+> Please follow this guide step-by-step which sets up the official Mod-Template. If you need a card mechanic or hook that isn't supported yet, ask in the #mt2-modding channel on [discord](https://discord.gg/6qBCCMU8vP) instead of attempting to have AI generate the code for you! We will be happy to provide the code or assist with development.
 
 ---
 
