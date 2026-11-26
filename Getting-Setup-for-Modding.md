@@ -10,13 +10,13 @@ Whether you want to work locally in **Visual Studio / VS Code** or use **GitHub 
 
 > [!WARNING]
 > On AI-Generated Mods and use of AI:
-LLMs (like ChatGPT or Claude) do not know the internal APIs of this game or our framework. They will frequently invent nonexistent methods, classes, and JSON fields, or generate raw, broken Harmony patches.
+LLMs (like ChatGPT or Claude) do not know the internal APIs of this game or our framework. They will frequently invent nonexistent methods, classes, and JSON fields, or generate raw, broken Harmony patches. The code is often bloated and has performance issues.
 >
-> * **If you are new to programming**: **Avoid** generating files with AI. It will lead to broken mods, save/load corruption, and elusive runtime bugs.
+> * **If you are new to programming**: **Avoid** generating code with AI. It will lead to broken mods, save/load corruption, and elusive runtime bugs.
 >
-> * **Support policy**: Maintainers and community members will not debug raw AI code dumps or hallucinated APIs.
+> * **Support policy**: Maintainers and community members will not be debugging code produced by AI.
 >
-> Please follow this guide step-by-step which sets up the official Mod-Template. If you need a card mechanic or hook that isn't supported yet, ask in the #mt2-modding channel on discord instead of trying to generate the code for you!
+> Please follow this guide step-by-step which sets up the official Mod-Template. If you need a card mechanic or hook that isn't supported yet, ask in the #mt2-modding channel on [discord](https://discord.gg/6qBCCMU8vP) instead of trying to generate the code for you! We will be happy to provide the code or assist with development.
 
 ---
 
