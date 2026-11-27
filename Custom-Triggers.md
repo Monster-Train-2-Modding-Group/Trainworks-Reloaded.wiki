@@ -6,7 +6,7 @@ Steps to create a CharacterTrigger
 
 1. Define a character_trigger_type enum from within JSON.
   
-2. Fetch the enum's value from the `CharacterTriggerRegister`, and store it.
+2. Fetch the enum's value from Trainworks and store it.
   
 3. Fire the trigger at the appropriate time.
   
@@ -60,75 +60,29 @@ Trainworks enum allocation prevents both of these issues, it computes the maximu
 
 It is not enough to simply define an Trigger enum. On its own it does not do anything and the trigger will never fire if you give the trigger to a character. The very first thing though is that we need the value of the enum first so that we can fire the trigger.
 
-### Trainworks Register Objects
-
-Each object we have been creating throughout the tutorial. Trainworks stores them all in **Register** objects there is `CardDataRegister`, `CharacterDataRegister`, etc. It is easier to refer to them via the interface they implement so `IRegister<CardData>` and `IRegister<CharacterData>`.
-
-So after we provide our json files to Trainworks, Trainworks will load and process them. We then can query for `IRegister<CharacterTriggerData.Trigger>` and we can get our Trigger enum value from it.
-
-### Railhead and Railend
-
-An aside, you may have noticed this boilerplate that handles loading our json files
+### Roundhouse
+Roundhouse is a utility class that modders can use to easily fetch the objects that are defined in JSON files at various points in Trainworks' initialization. Here we will fetch the objects after all of the mods have been initialized and all of the data is ready The appropriate function to call is `WhenReady`. It's such a common thing modders need to do that the Mod Template comes with the boilerplate already set up.
 
 ```json
-            var builder = Railhead.GetBuilder();
-            builder.Configure(
-                MyPluginInfo.PLUGIN_GUID,
-                c =>
+            Roundhouse.WhenReady(MyPluginInfo.PLUGIN_GUID,
+                ctx =>
                 {
-                    c.AddMergedJsonFile(
-                        "json/global.json",
-                        "json/plugin.json"
-                    );
                 }
             );
 ```
 
-This part handles the construction of our mod. Likewise there is the Railend class which handles mods after they have been loaded.
+As mentioned `WhenReady` is a static function that executes the block when Trainworks has finished initialization of all modded content. You call the function with your Plugin's GUID and a block that takes a `GameDataManager` which is an object that allows you to query Trainworks for various GameData objects. Each getter function takes in the ID of the item from JSON you wish to get. Additionally, if you need to get items from other mods a second parameter is the Plugin GUID which by default is your mod.
 
-Railend provides two useful static functions.
-
-- `Railend.ConfigurePreAction(Action<Container> action)` - Can be called to add additional processing steps prior to the framework reading and processing all JSON files.
-  
-- `Railend.ConfigurePostAction(Action<Container> action)` - Can be called to add additional processing steps after JSON files are processed.
-  
-
-### Writing a PostAction
-
-With that we want to write a post action.
-
-1. We will get the `IRegister<CharacterTriggerData.Trigger>` which should contain all registered custom Triggers.
-  
-2. We query the register for our trigger, which requires a fully qualified id.
-  
-  Here's the code to fetch our Furnish trigger.
-  
+With that here's the code to fetch our Furnish trigger using `Roundhouse.WhenReady`
 
 ```csharp
-            Railend.ConfigurePostAction(
-                c =>
+            Roundhouse.WhenReady(
+                ctx =>
                 {
-                    var manager = c.GetInstance<IRegister<CharacterTriggerData.Trigger>>();
-                    string id = MyPluginInfo.PLUGIN_GUID.GetId(TemplateConstants.CharacterTriggerEnum, "Furnish");
-                    var trigger = manager.GetValueOrDefault(id);
+                    var trigger = ctx.GetCharacterTriggerEnum("Furnish");
                 }
             );
 ```
-
-There is a few things going on. As you saw from the signature the method takes in an `Action<Container>`. From C# a method that takes in a `Container` object and does something with it. So we define a lambda for it.
-
-1. With a `Container` we can get objects that were previously configured within it with a call to `GetInstance` We ask for the `IRegister<CharacterTriggerData.Trigger>` instance which gets our register.
-  
-2. We get the fully qualified id. Trainworks internally when we create objects forms an id based off that, using our Plugin's GUID along with the data type of the object to form a unique string so that if different modders use the same id for something they don't collide.
-  
-  1. We call GetId on our Plugin's GUID string.
-    
-  2. We pass the data type identifier `TemplateConstants.CharacterTriggerEnum`
-    
-  3. We also pass the trigger id we want. Furnish.
-    
-3. IRegister objects are also just C# Dictionaries so any method accessing a value from a Dictionary can be used here.
-  
 
 ## Configuring / Firing the trigger
 
@@ -243,12 +197,10 @@ In our case we set `paramInt` to 0 if it was an equipment card otherwise it is 1
 To complete the code this is within our Plugin's Initialize function:
 
 ```csharp
-            Railend.ConfigurePostAction(
-                c =>
+            Roundhouse.WhenReady(
+                ctx =>
                 {
-                    var manager = c.GetInstance<IRegister<CharacterTriggerData.Trigger>>();
-                    string id = MyPluginInfo.PLUGIN_GUID.GetId(TemplateConstants.CharacterTriggerEnum, "Furnish");
-                    var trigger = manager.GetValueOrDefault(id);
+                    var trigger = ctx.GetCharacterTriggerEnum("Furnish");
                     trigger.SetToTriggerOnCardPlayed(OnPlayedRoomOrEquipment);
                 }
             );
