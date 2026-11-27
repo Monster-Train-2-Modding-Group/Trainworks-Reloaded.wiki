@@ -76,7 +76,7 @@ As mentioned `WhenReady` is a static function that executes the block when Train
 With that here's the code to fetch our Furnish trigger using `Roundhouse.WhenReady`
 
 ```csharp
-            Roundhouse.WhenReady(
+            Roundhouse.WhenReady(MyPluginInfo.PLUGIN_GUID,
                 ctx =>
                 {
                     var trigger = ctx.GetCharacterTriggerEnum("Furnish");
@@ -197,7 +197,7 @@ In our case we set `paramInt` to 0 if it was an equipment card otherwise it is 1
 To complete the code this is within our Plugin's Initialize function:
 
 ```csharp
-            Roundhouse.WhenReady(
+            Roundhouse.WhenReady(MyPluginInfo.PLUGIN_GUID,
                 ctx =>
                 {
                     var trigger = ctx.GetCharacterTriggerEnum("Furnish");

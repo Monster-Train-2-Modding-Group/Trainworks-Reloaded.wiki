@@ -25,14 +25,13 @@ The next steps depends on how the TrackedValue will be used. If the TrackedValue
 
 ## Getting the enum value.
 
-Like in [Custom Triggers](Custom-Triggers) we can get out TrackedValue once the framework processes our JSON files with a PostAction.
+Like in [Custom Triggers](Custom-Triggers) we can get out TrackedValue once the framework processes our JSON files with Roundhouse.
 
 ```json
-            Railend.ConfigurePostAction(
-                c =>
+            Roundhose.WhenReady(MyPluginInfo.PLUGIN_GUID,
+                ctx =>
                 {
-                    var trackedValueRegister = c.GetInstance<IRegister<CardStatistics.TrackedValueType>>();
-                    EphemeralCardsPurged = trackedValueRegister.GetValueOrDefault(MyPluginInfo.PLUGIN_GUID.GetId(TemplateConstants.TrackedValueTypeEnum, "EphemeralCardsPurged"));
+                    EphemeralCardsPurged = ctx.GetTrackedValueTypeEnum("EphemeralCardsPurged");
                 });
 ```
 
@@ -90,16 +89,15 @@ public delegate int TrackedValueGetter(CardStatistics.StatValueData statValueDat
 
 ## Association with a TrackedValueHandler
 
-In our PostAction right after we get the TrackedValue from the framework, we can call either `aTrackedValue.SetTrackedValueHandler(AbstractTrackedValueHandler handler)` or `aTrackedValue.SetTrackedValueGetter(TrackedValueGetter handler)` depending on if you have a class or a function that handles the TrackedValue.
+In our `WhenReady` call right after we get the `TrackedValue` from the framework, we can call either `aTrackedValue.SetTrackedValueHandler(AbstractTrackedValueHandler handler)` or `aTrackedValue.SetTrackedValueGetter(TrackedValueGetter handler)` depending on if you have a class or a function that handles the TrackedValue.
 
 Our PostAction is now:
 
 ```csharp
-            Railend.ConfigurePostAction(
-                c =>
+            Roundhose.WhenReady(MyPluginInfo.PLUGIN_GUID,
+                ctx =>
                 {
-                    var trackedValueRegister = c.GetInstance<IRegister<CardStatistics.TrackedValueType>>();
-                    EphemeralCardsPurged = trackedValueRegister.GetValueOrDefault(MyPluginInfo.PLUGIN_GUID.GetId(TemplateConstants.TrackedValueTypeEnum, "EphemeralCardsPurged"));
+                    EphemeralCardsPurged = ctx.GetTrackedValueTypeEnum("EphemeralCardsPurged");
                     EphemeralCardsPurged.SetTrackedValueHandler(new SimpleGlobalTrackedValueHandler());
                 });
 ```

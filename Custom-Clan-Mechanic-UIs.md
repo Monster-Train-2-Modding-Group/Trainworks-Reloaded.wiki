@@ -102,7 +102,7 @@ To get the instance of our UI we request it from the HudManager via a call to `G
 - `name` is the id provided in the JSON file naming the UI.
   
 
-The call has to be made in a Railend PostAction.
+The call has to be made in a `Roundhouse.WhenReady` block.
 
 The function will return null if the UI was not found.
 
@@ -121,11 +121,10 @@ Note that if writing your own `AbstractTrackedValue` subclass that when the valu
 Given both steps and the above JSON file. Here is how to set it up properly with the TrackedValue we created in the Custom Tracked Values tutorial.
 
 ```csharp
-        Railend.ConfigurePostAction(
-            c =>
+        Roundhouse.WhenReady(MyPluginInfo.PLUGIN_GUID,
+            ctx =>
             {
-                var trackedValueRegister = c.GetInstance<IRegister<CardStatistics.TrackedValueType>>();
-                EphemeralCardsPurged = trackedValueRegister.GetValueOrDefault(MyPluginInfo.PLUGIN_GUID.GetId(TemplateConstants.TrackedValueTypeEnum, "EphemeralCardsPurged"));
+                EphemeralCardsPurged = ctx.GetTrackedValueTypeEnum(, "EphemeralCardsPurged");
                 var handler = new SimpleGlobalTrackedValueHandler();
                 EphemeralCardsPurged.SetTrackedValueHandler(handler);
                 var hud = HudManager.GetHUD(MyPluginInfo.PLUGIN_GUID, "MyClassMechanicUI");
