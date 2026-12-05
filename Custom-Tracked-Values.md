@@ -27,7 +27,7 @@ The next steps depends on how the TrackedValue will be used. If the TrackedValue
 
 Like in [Custom Triggers](Custom-Triggers) we can get out TrackedValue once the framework processes our JSON files with Roundhouse.
 
-```json
+```csharp
             Roundhose.WhenReady(MyPluginInfo.PLUGIN_GUID,
                 ctx =>
                 {
