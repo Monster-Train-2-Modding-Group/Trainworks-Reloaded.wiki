@@ -17,7 +17,7 @@ If you spend some time looking around, you'll notice that the cards are nowhere 
 
 # 2. A Unity asset explorer
 
-** Necessary if you need access to the assets used within the game. **
+**Necessary if you need access to the assets used within the game.**
 
 The unity asset explorer is essential for dumping data from the game. All of the game data can be found in an asset explorer. 
 
@@ -35,7 +35,7 @@ Using it's a bit unintuitive. Follow these instructions exactly.
 
 # 3. Runtime Unity Editor
 
-** Recommended for debugging and inspecting game state. **
+**Recommended for debugging and inspecting game state.**
 
 The Runtime Unity Editor by [ManlyMarco](https://github.com/ManlyMarco/RuntimeUnityEditor)
 
@@ -46,7 +46,7 @@ This is a BepInEx plugin. Install it as you would any other mod. Then, while in 
 
 # 4. The Dev Console mod
 
-** Highly recommended for testing your mod if you intend on adding content. **
+**Highly recommended for testing your mod if you intend on adding content.**
 
 Dev console by PattyHoswell, enables the developer cheat console/UI and allows you options to modify game state, like giving yourself a specific card, artifact, etc. for testing.
 
