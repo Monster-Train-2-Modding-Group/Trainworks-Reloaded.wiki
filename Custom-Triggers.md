@@ -63,7 +63,7 @@ It is not enough to simply define an Trigger enum. On its own it does not do any
 ### Roundhouse
 Roundhouse is a utility class that modders can use to easily fetch the objects that are defined in JSON files at various points in Trainworks' initialization. Here we will fetch the objects after all of the mods have been initialized and all of the data is ready The appropriate function to call is `WhenReady`. It's such a common thing modders need to do that the Mod Template comes with the boilerplate already set up.
 
-```json
+```csharp
             Roundhouse.WhenReady(MyPluginInfo.PLUGIN_GUID,
                 ctx =>
                 {
