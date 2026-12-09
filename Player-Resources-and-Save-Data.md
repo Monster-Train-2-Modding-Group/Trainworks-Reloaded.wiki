@@ -40,6 +40,12 @@ SaveDataRegistry.Register(MyPluginInfo.PLUGIN_GUID, handler);
 1. We get the Clan named ClassBasic (Which should be defined provided you use the mod template with a minimal clan enabled)
 2. We create a `PlayerResource` instance which stores our value for us along with serialization/deserialization with the game's save data.
 3. We register the `PlayerResource` with `SaveDataRegistry` so that it gets saved. This step is required as without it the functions in `PlayerResource` that handle save/load won't be called. Objects must be registered with the `SaveDataRegistry` in order to be saved.
+
+Optionally, if your PlayerResource has a maximum then the classes constructor has this overload.
+
+```csharp
+public PlayerResource(int maximum, string saveDataKey, ClassData? associatedClass = null)
+```
   
 
 ## Custom Save Data
@@ -56,13 +62,13 @@ ISaveData has these following functions to be implemented.
     public void Reset();
 ```
 
-- `Key` is the key for the save data, it is used to identify which ISaveData is associated to the data. The key must be unique across your mod, no two items must share a key.
+- `Key` is the key for the save data, it is used to identify which ISaveData is associated to the data. The key must be unique across ISaveData items contained with your mod, no two items can share a key.
   
 - `ShouldSerialize` determines if there is data needed to be saved. Please keep the save data minimal, for instance if this save data is associated with a clan, then you should not save anything if the run does not have said clan as primary or allied.
   
 - `Serialize` this function performs the serialization (saving) of the data to a string.
   
-- `Deserialize` this function deserializes a string and loads the data.
+- `Deserialize` this function deserializes (loading) a string and loads the data.
   
 - `Reset` this function should reset the state of your save data, this is called when starting a new run.
   
