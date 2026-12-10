@@ -90,219 +90,218 @@ Used when the path ends on a `CardUpgradeData` (e.g., `[upgrade0.bonusdamage]` o
 In addition to dynamic property paths, there's also static bracketed tags with formatted keywords, icons, and sprites. Note that `[x]` is also handled dynamically if relics, room modifiers, or card modifiers alter X-cost reduction.
 
 
-| Tag                      | Replacement Value                |
-|--------------------------|----------------------------------|
-|[ability]                 |<b>Ability</b>                    |
-|[action]                  |<b>Action</b>                     |
-|[advance]                 |<b>Advance</b>                    |
-|[animus]                  |Animus                            |
-|[annihilate]              |<b>Purge</b>                      |
-|[armor]                   |<b>Armor</b>                      |
-|[ascend]                  |<b>Ascend</b>                     |
-|[attack]                  |<sprite name="Attack">            |
-|[attuned]                 |<b>Attuned</b>                    |
-|[automaton]               |Construct                         |
-|[avarice]                 |<b>Avarice</b>                    |
-|[battleonly]              |<nobr>battle-only</nobr>          |
-|[blight]                  |Blight                            |
-|[buff]                    |<b>Buff</b>                       |
-|[burnout]                 |<b>Burnout</b>                    |
-|[burst]                   |<b>Burst</b>                      |
-|[capacity]                |<sprite name="Capacity">          |
-|[celebrate]               |<b>Celebrate</b>                  |
-|[chained]                 |<b>Chained</b>                    |
-|[coin]                    |<sprite name="Gold">              |
-|[conduit]                 |<b>Conduit</b>                    |
-|[consume]                 |<b>Consume</b>                    |
-|[cooldown]                |<b>Cooldown</b>                   |
-|[corrupt]                 |<sprite name="ChargedEchoes">     |
-|[corruption]              |<b>Corruption</b>                 |
-|[corruptionaddedtriggered]|Inspire!                          |
-|[corruptpoison]           |<b>Reap</b>                       |
-|[craft]                   |<b>Craft</b>                      |
-|[damageshield]            |<nobr><b>Damage Shield</b></nobr> |
-|[dazed]                   |<b>Dazed</b>                      |
-|[deathwish]               |<b>Deathwish</b>                  |
-|[debuff]                  |<b>Debuff</b>                     |
-|[decay]                   |<b>Decay</b>                      |
-|[demon]                   |Demon                             |
-|[deploy]                  |<b>Deployment</b>                 |
-|[deployable]              |<b>Deployable</b>                 |
-|[deploymentember]         |<sprite name="DeploymentEmber">   |
-|[deployphase]             |<b>Deployment Phase</b>           |
-|[descend]                 |<b>Descend</b>                    |
-|[devotion]                |<b>Devotion</b>                   |
-|[devotionlevel]           |<b>Monolith Level</b>             |
-|[devotionlevels]          |<b>Monolith Levels</b>            |
-|[difficulty1]             |<b>Bloom</b>                      |
-|[difficulty2]             |<b>Tangle</b>                     |
-|[difficulty3]             |<b>Overgrowth</b>                 |
-|[dormant]                 |<b>Dormant</b>                    |
-|[dragonshoard]            |<b>Dragon's Hoard</b>             |
-|[dragonshoardicon]        |<sprite name="DragonsHoard">      |
-|[draw]                    |Draw                              |
-|[duality]                 |<b>Dualism</b>                    |
-|[eaten]                   |<b>Eaten</b>                      |
-|[elite]                   |<b>Elite</b>                      |
-|[ember]                   |<sprite name="Ember">             |
-|[emberdrain]              |<b>Emberdrain</b>                 |
-|[emptycorrupt]            |<sprite name="CorruptionSlot">    |
-|[endless]                 |<b>Endless</b>                    |
-|[endofturntriggered]      |End of Turn!                      |
-|[enhance]                 |<b>Enhance</b>                    |
-|[ephemeral]               |<b>Ephemeral</b>                  |
-|[equipped]                |<b>Equipped</b>                   |
-|[etchtriggered]           |Etch!                             |
-|[explosive]               |<b>Explosive</b>                  |
-|[extension]               |<b>Extension</b>                  |
-|[extinguish]              |<b>Extinguish</b>                 |
-|[extinguishtriggered]     |Extinguish!                       |
-|[feed]                    |<b>Gorge</b>                      |
-|[forge]                   |<b>Forge</b>                      |
-|[forgepoint]              |<b>Forge Point</b>                |
-|[forgepoints]             |<b>Forge Points</b>               |
-|[fragile]                 |<b>Fragile</b>                    |
-|[freeze]                  |<b>Frozen</b>                     |
-|[frostbite]               |<b>Frostbite</b>                  |
-|[full]                    |<b>Full Moon</b>                  |
-|[fullmoon]                |<b>Full Moon</b>                  |
-|[funguy]                  |<b>Funguy</b>                     |
-|[golem]                   |Hollow                            |
-|[gorge]                   |<b>Gorge</b>                      |
-|[gorgetriggered]          |Gorge!                            |
-|[graft]                   |<b>Graft</b>                      |
-|[halfbreak]               |<size=35%><br><br></size>         |
-|[harvest]                 |<b>Harvest</b>                    |
-|[harvesttriggered]        |Harvest!                          |
-|[haste]                   |<b>Haste</b>                      |
-|[hatch]                   |<b>Shell</b>                      |
-|[hatched]                 |<b>Hatch</b>                      |
-|[heal_immune]             |<b>Heartless</b>                  |
-|[health]                  |<sprite name="Health">            |
-|[heavy]                   |<b>Heavy</b>                      |
-|[hellborneharvest]        |<b>Hellborne Harvest</b>          |
-|[hittriggered]            |Revenge!                          |
-|[hivemind]                |<b>Hivemind</b>                   |
-|[horde]                   |<b>Horde</b>                      |
-|[immobile]                |<b>Immobile</b>                   |
-|[imp]                     |Imp                               |
-|[incant]                  |<b>Incant</b>                     |
-|[incanttriggered]         |Incant!                           |
-|[inert]                   |<b>Inert</b>                      |
-|[infested]                |<b>Infested</b>                   |
-|[infused]                 |<b>Infused</b>                    |
-|[inherent]                |<b>Intrinsic</b>                  |
-|[juice]                   |<b>Doublestack</b>                |
-|[juice3]                  |<b>Triplestack</b>                |
-|[juice4]                  |<b>Quadrastack</b>                |
-|[junk]                    |<b>Scourge</b>                    |
-|[lifesteal]               |<b>Lifesteal</b>                  |
-|[mageblade]               |<b>Mageblade</b>                  |
-|[magicpower]              |<nobr><b>Magic Power</b></nobr>   |
-|[malaise]                 |<b>Malaise</b>                    |
-|[manifest]                |<b>Manifest</b>                   |
-|[mass]                    |<b>Mass</b>                       |
-|[meleeweakness]           |<nobr><b>Melee Weakness</b></nobr>|
-|[mix]                     |<b>Mix</b>                        |
-|[mooncycle]               |<b>Mooncycle</b>                  |
-|[moonlit]                 |<b>Full Moon</b>                  |
-|[moonshade]               |<b>New Moon</b>                   |
-|[multistrike]             |<b>Multistrike</b>                |
-|[mute]                    |<b>Mute</b>                       |
-|[new]                     |<b>New Moon</b>                   |
-|[newmoon]                 |<b>New Moon</b>                   |
-|[onturnbegintriggered]    |Action!                           |
-|[overpowered]             |<b>Overpowered</b>                |
-|[pain]                    |<b>Pain</b>                       |
-|[permafrost]              |<b>Permafrost</b>                 |
-|[persistent]              |<b>Persistent</b>                 |
-|[phase]                   |<b>Phase</b>                      |
-|[piercing]                |<b>Piercing</b>                   |
-|[postcombat]              |<b>Resolve</b>                    |
-|[powerup]                 |<b>Powerup</b>                    |
-|[propagate]               |<b>Propagate</b>                  |
-|[punish]                  |<b>Punish</b>                     |
-|[purified]                |<b>Purified</b>                   |
-|[pyrebound]               |<b>Pyrebound</b>                  |
-|[pyregel]                 |<b>Pyregel</b>                    |
-|[pyrehealth]              |<sprite name="PyreHealth">        |
-|[pyrestain]               |<b>Pyrestain</b>                  |
-|[quick]                   |<b>Quick</b>                      |
-|[rage]                    |<b>Rage</b>                       |
-|[raise]                   |<b>Reform</b>                     |
-|[rally]                   |<b>Rally</b>                      |
-|[rallytriggered]          |Rally!                            |
-|[reanimated]              |<b>Reanimated</b>                 |
-|[refined]                 |<b>Refined</b>                    |
-|[regen]                   |<b>Regen</b>                      |
-|[rejuvenate]              |<b>Rejuvenate</b>                 |
-|[rejuvenatetriggered]     |Rejuvenate!                       |
-|[reserve]                 |<b>Reserve</b>                    |
-|[resolve]                 |<b>Resolve</b>                    |
-|[resolvetriggered]        |Resolve!                          |
-|[respite]                 |A Brief Respite                   |
-|[retain]                  |<b>Holdover</b>                   |
-|[retreat]                 |<b>Retreat</b>                    |
-|[revenge]                 |<b>Revenge</b>                    |
-|[revengetriggered]        |Revenge!                          |
-|[revive]                  |                                  |
-|[rooted]                  |<b>Rooted</b>                     |
-|[sacrifice]               |<b>Sacrifice</b>                  |
-|[salvage]                 |<b>Salvage</b>                    |
-|[sap]                     |<b>Sap</b>                        |
-|[scourget1]               |<b>Chime of Despair</b>           |
-|[scourget2]               |<b>Discordant Toll</b>            |
-|[scourget3]               |<b>Resonant Ruin</b>              |
-|[scrap]                   |<b>Scrap</b>                      |
-|[shift]                   |<b>Shift</b>                      |
-|[shroom]                  |<b>Shroom</b>                     |
-|[silence]                 |<b>Silence</b>                    |
-|[siphon]                  |<b>Siphon</b>                     |
-|[size]                    |<sprite name="Capacity">          |
-|[slay]                    |<b>Slay</b>                       |
-|[slaytriggered]           |Slay!                             |
-|[smelt]                   |<b>Smelt</b>                      |
-|[snack]                   |Morsel                            |
-|[soul]                    |<b>Soul</b>                       |
-|[soulscourge]             |<b>Tivi's Scourge</b>             |
-|[spark]                   |<b>Fuel</b>                       |
-|[spawn]                   |<b>Spawn</b>                      |
-|[spellshield]             |<nobr><b>Spell Shield</b></nobr>  |
-|[spellweakness]           |<nobr><b>Spell Weakness</b></nobr>|
-|[spikes]                  |<b>Spikes</b>                     |
-|[splitter]                |Splitter                          |
-|[stasis]                  |<b>Stasis</b>                     |
-|[stealth]                 |<b>Stealth</b>                    |
-|[steelguard]              |<b>Steelguard</b>                 |
-|[strike]                  |<b>Strike</b>                     |
-|[striketriggered]         |Strike!                           |
-|[stygianblessing]         |<b>Shard</b>                      |
-|[summon]                  |<b>Summon</b>                     |
-|[suppressed]              |<b>Suppressed</b>                 |
-|[sweep]                   |<b>Sweep</b>                      |
-|[tenacious]               |<b>Tenacious</b>                  |
-|[timebomb]                |<b>Timebomb</b>                   |
-|[titanite]                |<b>Titanite</b>                   |
-|[titanskin]               |<b>Titanskin</b>                  |
-|[tomb]                    |Tomb                              |
-|[tooltipUpgradeIcon]      |◇                                 |
-|[trample]                 |<b>Trample</b>                    |
-|[trigger]                 |<b>Trigger</b>                    |
-|[troop]                   |<b>Troop</b>                      |
-|[undying]                 |<b>Reanimate</b>                  |
-|[unstable]                |<b>Unstable</b>                   |
-|[valor]                   |<b>Valor</b>                      |
-|[vanguard]                |<b>Vanguard</b>                   |
-|[wane]                    |<b>Waning Moon</b>                |
-|[waningmoon]              |<b>Waning Moon</b>                |
-|[wax]                     |<b>Waxing Moon</b>                |
-|[waxer]                   |Waxer                             |
-|[waxingmoon]              |<b>Waxing Moon</b>                |
-|[wickless]                |Wickless                          |
-|[witherbloom]             |<b>Witherbloom</b>                |
-|[x]                       |<sprite name="Xcost">             |
-|[zeal]                    |<b>Zeal</b>                       |
-
+| Tag | Replacement Value |
+| :--- | :--- |
+| `[ability]` | `<b>Ability</b>` |
+| `[action]` | `<b>Action</b>` |
+| `[advance]` | `<b>Advance</b>` |
+| `[animus]` | `Animus` |
+| `[annihilate]` | `<b>Purge</b>` |
+| `[armor]` | `<b>Armor</b>` |
+| `[ascend]` | `<b>Ascend</b>` |
+| `[attack]` | `<sprite name="Attack">` |
+| `[attuned]` | `<b>Attuned</b>` |
+| `[automaton]` | `Construct` |
+| `[avarice]` | `<b>Avarice</b>` |
+| `[battleonly]` | `<nobr>battle-only</nobr>` |
+| `[blight]` | `Blight` |
+| `[buff]` | `<b>Buff</b>` |
+| `[burnout]` | `<b>Burnout</b>` |
+| `[burst]` | `<b>Burst</b>` |
+| `[capacity]` | `<sprite name="Capacity">` |
+| `[celebrate]` | `<b>Celebrate</b>` |
+| `[chained]` | `<b>Chained</b>` |
+| `[coin]` | `<sprite name="Gold">` |
+| `[conduit]` | `<b>Conduit</b>` |
+| `[consume]` | `<b>Consume</b>` |
+| `[cooldown]` | `<b>Cooldown</b>` |
+| `[corrupt]` | `<sprite name="ChargedEchoes">` |
+| `[corruption]` | `<b>Corruption</b>` |
+| `[corruptionaddedtriggered]` | `Inspire!` |
+| `[corruptpoison]` | `<b>Reap</b>` |
+| `[craft]` | `<b>Craft</b>` |
+| `[damageshield]` | `<nobr><b>Damage Shield</b></nobr>` |
+| `[dazed]` | `<b>Dazed</b>` |
+| `[deathwish]` | `<b>Deathwish</b>` |
+| `[debuff]` | `<b>Debuff</b>` |
+| `[decay]` | `<b>Decay</b>` |
+| `[demon]` | `Demon` |
+| `[deploy]` | `<b>Deployment</b>` |
+| `[deployable]` | `<b>Deployable</b>` |
+| `[deploymentember]` | `<sprite name="DeploymentEmber">` |
+| `[deployphase]` | `<b>Deployment Phase</b>` |
+| `[descend]` | `<b>Descend</b>` |
+| `[devotion]` | `<b>Devotion</b>` |
+| `[devotionlevel]` | `<b>Monolith Level</b>` |
+| `[devotionlevels]` | `<b>Monolith Levels</b>` |
+| `[difficulty1]` | `<b>Bloom</b>` |
+| `[difficulty2]` | `<b>Tangle</b>` |
+| `[difficulty3]` | `<b>Overgrowth</b>` |
+| `[dormant]` | `<b>Dormant</b>` |
+| `[dragonshoard]` | `<b>Dragon's Hoard</b>` |
+| `[dragonshoardicon]` | `<sprite name="DragonsHoard">` |
+| `[draw]` | `Draw` |
+| `[duality]` | `<b>Dualism</b>` |
+| `[eaten]` | `<b>Eaten</b>` |
+| `[elite]` | `<b>Elite</b>` |
+| `[ember]` | `<sprite name="Ember">` |
+| `[emberdrain]` | `<b>Emberdrain</b>` |
+| `[emptycorrupt]` | `<sprite name="CorruptionSlot">` |
+| `[endless]` | `<b>Endless</b>` |
+| `[endofturntriggered]` | `End of Turn!` |
+| `[enhance]` | `<b>Enhance</b>` |
+| `[ephemeral]` | `<b>Ephemeral</b>` |
+| `[equipped]` | `<b>Equipped</b>` |
+| `[etchtriggered]` | `Etch!` |
+| `[explosive]` | `<b>Explosive</b>` |
+| `[extension]` | `<b>Extension</b>` |
+| `[extinguish]` | `<b>Extinguish</b>` |
+| `[extinguishtriggered]` | `Extinguish!` |
+| `[feed]` | `<b>Gorge</b>` |
+| `[forge]` | `<b>Forge</b>` |
+| `[forgepoint]` | `<b>Forge Point</b>` |
+| `[forgepoints]` | `<b>Forge Points</b>` |
+| `[fragile]` | `<b>Fragile</b>` |
+| `[freeze]` | `<b>Frozen</b>` |
+| `[frostbite]` | `<b>Frostbite</b>` |
+| `[full]` | `<b>Full Moon</b>` |
+| `[fullmoon]` | `<b>Full Moon</b>` |
+| `[funguy]` | `<b>Funguy</b>` |
+| `[golem]` | `Hollow` |
+| `[gorge]` | `<b>Gorge</b>` |
+| `[gorgetriggered]` | `Gorge!` |
+| `[graft]` | `<b>Graft</b>` |
+| `[halfbreak]` | `<size=35%><br><br></size>` |
+| `[harvest]` | `<b>Harvest</b>` |
+| `[harvesttriggered]` | `Harvest!` |
+| `[haste]` | `<b>Haste</b>` |
+| `[hatch]` | `<b>Shell</b>` |
+| `[hatched]` | `<b>Hatch</b>` |
+| `[heal_immune]` | `<b>Heartless</b>` |
+| `[health]` | `<sprite name="Health">` |
+| `[heavy]` | `<b>Heavy</b>` |
+| `[hellborneharvest]` | `<b>Hellborne Harvest</b>` |
+| `[hittriggered]` | `Revenge!` |
+| `[hivemind]` | `<b>Hivemind</b>` |
+| `[horde]` | `<b>Horde</b>` |
+| `[immobile]` | `<b>Immobile</b>` |
+| `[imp]` | `Imp` |
+| `[incant]` | `<b>Incant</b>` |
+| `[incanttriggered]` | `Incant!` |
+| `[inert]` | `<b>Inert</b>` |
+| `[infested]` | `<b>Infested</b>` |
+| `[infused]` | `<b>Infused</b>` |
+| `[inherent]` | `<b>Intrinsic</b>` |
+| `[juice]` | `<b>Doublestack</b>` |
+| `[juice3]` | `<b>Triplestack</b>` |
+| `[juice4]` | `<b>Quadrastack</b>` |
+| `[junk]` | `<b>Scourge</b>` |
+| `[lifesteal]` | `<b>Lifesteal</b>` |
+| `[mageblade]` | `<b>Mageblade</b>` |
+| `[magicpower]` | `<nobr><b>Magic Power</b></nobr>` |
+| `[malaise]` | `<b>Malaise</b>` |
+| `[manifest]` | `<b>Manifest</b>` |
+| `[mass]` | `<b>Mass</b>` |
+| `[meleeweakness]` | `<nobr><b>Melee Weakness</b></nobr>` |
+| `[mix]` | `<b>Mix</b>` |
+| `[mooncycle]` | `<b>Mooncycle</b>` |
+| `[moonlit]` | `<b>Full Moon</b>` |
+| `[moonshade]` | `<b>New Moon</b>` |
+| `[multistrike]` | `<b>Multistrike</b>` |
+| `[mute]` | `<b>Mute</b>` |
+| `[new]` | `<b>New Moon</b>` |
+| `[newmoon]` | `<b>New Moon</b>` |
+| `[onturnbegintriggered]` | `Action!` |
+| `[overpowered]` | `<b>Overpowered</b>` |
+| `[pain]` | `<b>Pain</b>` |
+| `[permafrost]` | `<b>Permafrost</b>` |
+| `[persistent]` | `<b>Persistent</b>` |
+| `[phase]` | `<b>Phase</b>` |
+| `[piercing]` | `<b>Piercing</b>` |
+| `[postcombat]` | `<b>Resolve</b>` |
+| `[powerup]` | `<b>Powerup</b>` |
+| `[propagate]` | `<b>Propagate</b>` |
+| `[punish]` | `<b>Punish</b>` |
+| `[purified]` | `<b>Purified</b>` |
+| `[pyrebound]` | `<b>Pyrebound</b>` |
+| `[pyregel]` | `<b>Pyregel</b>` |
+| `[pyrehealth]` | `<sprite name="PyreHealth">` |
+| `[pyrestain]` | `<b>Pyrestain</b>` |
+| `[quick]` | `<b>Quick</b>` |
+| `[rage]` | `<b>Rage</b>` |
+| `[raise]` | `<b>Reform</b>` |
+| `[rally]` | `<b>Rally</b>` |
+| `[rallytriggered]` | `Rally!` |
+| `[reanimated]` | `<b>Reanimated</b>` |
+| `[refined]` | `<b>Refined</b>` |
+| `[regen]` | `<b>Regen</b>` |
+| `[rejuvenate]` | `<b>Rejuvenate</b>` |
+| `[rejuvenatetriggered]` | `Rejuvenate!` |
+| `[reserve]` | `<b>Reserve</b>` |
+| `[resolve]` | `<b>Resolve</b>` |
+| `[resolvetriggered]` | `Resolve!` |
+| `[respite]` | `A Brief Respite` |
+| `[retain]` | `<b>Holdover</b>` |
+| `[retreat]` | `<b>Retreat</b>` |
+| `[revenge]` | `<b>Revenge</b>` |
+| `[revengetriggered]` | `Revenge!` |
+| `[revive]` | *(empty string)* |
+| `[rooted]` | `<b>Rooted</b>` |
+| `[sacrifice]` | `<b>Sacrifice</b>` |
+| `[salvage]` | `<b>Salvage</b>` |
+| `[sap]` | `<b>Sap</b>` |
+| `[scourget1]` | `<b>Chime of Despair</b>` |
+| `[scourget2]` | `<b>Discordant Toll</b>` |
+| `[scourget3]` | `<b>Resonant Ruin</b>` |
+| `[scrap]` | `<b>Scrap</b>` |
+| `[shift]` | `<b>Shift</b>` |
+| `[shroom]` | `<b>Shroom</b>` |
+| `[silence]` | `<b>Silence</b>` |
+| `[siphon]` | `<b>Siphon</b>` |
+| `[size]` | `<sprite name="Capacity">` |
+| `[slay]` | `<b>Slay</b>` |
+| `[slaytriggered]` | `Slay!` |
+| `[smelt]` | `<b>Smelt</b>` |
+| `[snack]` | `Morsel` |
+| `[soul]` | `<b>Soul</b>` |
+| `[soulscourge]` | `<b>Tivi's Scourge</b>` |
+| `[spark]` | `<b>Fuel</b>` |
+| `[spawn]` | `<b>Spawn</b>` |
+| `[spellshield]` | `<nobr><b>Spell Shield</b></nobr>` |
+| `[spellweakness]` | `<nobr><b>Spell Weakness</b></nobr>` |
+| `[spikes]` | `<b>Spikes</b>` |
+| `[splitter]` | `Splitter` |
+| `[stasis]` | `<b>Stasis</b>` |
+| `[stealth]` | `<b>Stealth</b>` |
+| `[steelguard]` | `<b>Steelguard</b>` |
+| `[strike]` | `<b>Strike</b>` |
+| `[striketriggered]` | `Strike!` |
+| `[stygianblessing]` | `<b>Shard</b>` |
+| `[summon]` | `<b>Summon</b>` |
+| `[suppressed]` | `<b>Suppressed</b>` |
+| `[sweep]` | `<b>Sweep</b>` |
+| `[tenacious]` | `<b>Tenacious</b>` |
+| `[timebomb]` | `<b>Timebomb</b>` |
+| `[titanite]` | `<b>Titanite</b>` |
+| `[titanskin]` | `<b>Titanskin</b>` |
+| `[tomb]` | `Tomb` |
+| `[tooltipUpgradeIcon]` | `◇` |
+| `[trample]` | `<b>Trample</b>` |
+| `[trigger]` | `<b>Trigger</b>` |
+| `[troop]` | `<b>Troop</b>` |
+| `[undying]` | `<b>Reanimate</b>` |
+| `[unstable]` | `<b>Unstable</b>` |
+| `[valor]` | `<b>Valor</b>` |
+| `[vanguard]` | `<b>Vanguard</b>` |
+| `[wane]` | `<b>Waning Moon</b>` |
+| `[waningmoon]` | `<b>Waning Moon</b>` |
+| `[wax]` | `<b>Waxing Moon</b>` |
+| `[waxer]` | `Waxer` |
+| `[waxingmoon]` | `<b>Waxing Moon</b>` |
+| `[wickless]` | `Wickless` |
+| `[witherbloom]` | `<b>Witherbloom</b>` |
+| `[x]` | `<sprite name="Xcost">` |
+| `[zeal]` | `<b>Zeal</b>` |
 
 ---
 
