@@ -93,7 +93,7 @@ Used when the path ends on a `CardUpgradeData` (e.g., `[upgrade0.bonusdamage]` o
 | `Add a [effect0.effectcardname] to your hand.` | Displays the localized name of the `CardData` set in `effect0`'s `param_card` field. |
 | `Gain +[effect0.upgrade.bonusdamage] [attack] and +[effect0.upgrade.bonushp] [health].` | Steps into the `CardUpgradeData` attached to `effect0` and pulls its Attack and HP bonuses. |
 | `Slay: Gain +[effect0.upgrade.bonusdamage] [attack].` | On a unit's Character Trigger, steps into its first `CardEffectData`, then into its `param_upgrade`, and reads `bonusDamage`. |
-| `Deal [effect0.minpower] to [effect0.maxpower] damage.` | Reads `param_min_int` and `param_max+int` from `effect0`. |
+| `Deal [effect0.minpower] to [effect0.maxpower] damage.` | Reads `param_min_int` and `param_max_int` from `effect0`. |
 
 ---
 
