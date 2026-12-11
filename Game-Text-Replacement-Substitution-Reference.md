@@ -61,7 +61,7 @@ Used at the end of Effects, Traits, Triggers, Room Modifiers, Relics, and Status
 * **`power_noadders`** — *(Status Effects only)* Extracts the stack count excluding relic/card stack adders, while still respecting dualism.
 * **`minpower`** — *(Effects & Relics)* Extracts `param_min_int`.
 * **`maxpower`** — *(Effects & Relics)* Extracts `param_max_int`.
-* **`statusmultiplier`** — *(Traits only)* Used specifically by `CardTraitScalingAddStatusEffect` to display `paramInt * modifiedStacks`, when an X-Stack can be applied (Doublestack, Triplestack, or Quadrastack).
+* **`statusmultiplier`** — *(Traits only)* Used specifically by `CardTraitScalingAddStatusEffect` to display `paramInt * multiplier` when an X-Stack upgrade is applied (Doublestack, Triplestack, or Quadrastack).
 * **`pyrehealthpower`** — *(Relics only)* Looks up the equipped Pyre's upgrade HP bonus using `param_int_2`.
 * **`pyreattackpower`** — *(Relics only)* Looks up the equipped Pyre's upgrade Attack bonus using `param_int_2`.
 
