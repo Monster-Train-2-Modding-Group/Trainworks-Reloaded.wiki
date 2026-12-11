@@ -83,5 +83,8 @@ For users wanting to develop mods for MT2.
   * [Base game Status Effect reference](Base-Game-Status-Effects)
   * [Base game Tracked Value reference (TODO)](Base-Game-Tracked-Values)
 
+### Misc Reference
+  * [Base Game Text Replacement Substitution Reference](Game-Text-Replacement-Substitution-Reference)
+
 ## Mod Release Process
   * [Releasing Your Mod](Releasing-Your-Mod)
