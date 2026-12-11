@@ -11,7 +11,6 @@ Every replacement tag uses dot-notation to form a path starting from the **root 
 ```
 
 * **Zero-Based Indexing:** Lists and arrays on data objects use a 0-based index suffix (e.g., `effect0` is the first effect, `effect1` is the second).
-* **Legacy Aliasing:** Any segment starting with `paramint` is automatically treated as `power` (e.g., `[effect0.paramint]` resolves the same as `[effect0.power]`).
 * **Dynamic Coloring:** When any modifier, relic, or status like **dualism** alters a value from its base amount, the UI automatically highlights the resolved number in green.
 
 ---
