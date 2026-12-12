@@ -239,9 +239,9 @@ You need to trust the schema so VS Code can provide validation and autocomplete.
 
 **What to look for**
 
-Open the file: `json/global.json`
+Open the file: `global.json` find in the path `[ProjectName].Plugin/json` where ProjectName is your project name (example: `Test.Plugin/json/global.json`)
 
-If you see a **squiggly underline** under the `$schema` URL, it means VS Code does not trust the schema yet.
+If you see a **squiggly underline** under the `$schema` URL, it means VS Code does not trust the schema yet. Alternatively mouse over the schema URL to check if it is trusted already if it is not see below steps on how to fix this.
 
 ---
 
