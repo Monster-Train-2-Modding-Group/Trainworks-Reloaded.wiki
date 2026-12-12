@@ -8,9 +8,9 @@ Mods contain:
 
 - **Code** — `.cs` (CSharp) files which are built into a `.dll`
 
-- **Game Data** — `.json` files which get loaded by the framework. The `.json` may reference things defined in your Code.
+- **Game Data** — `.json` files which get loaded by the framework. The `.json` file may reference things defined in code.
 
-- **Assets** — images and textures referenced by the `.json` files.
+- **Assets** — images, textures, sounds, animations, etc. referenced by the `.json` files.
 
 # Building
 
@@ -21,6 +21,8 @@ Mods contain:
 - If you add/remove `.json` files → update the `AddMergedJsonFile` function call in `Plugin.cs`, then rebuild.
 
 - If you edit `.json` or images only → rebuild not required just copy the modified files to the `BepinEx/plugins` folder for testing.
+
+When in doubt just do a full rebuild.
 
 # Committing Changes
 
@@ -52,7 +54,8 @@ Download `dist.zip` from your codespace.
 
 Extract `dist.zip` into your local `BepInEx/plugins` folder.
 
-> 🚫 Don’t commit the zip file to GitHub.
+> Don’t commit the zip file to GitHub.
 
 ---
+
 Continue onto [Modding Tools](Modding-Tools)
