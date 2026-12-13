@@ -329,9 +329,12 @@ Each level of each upgrade path is represented by a separate CardUpgrade.
 
 When the player selects a champion upgrade, the corresponding CardUpgrade is applied to the champion's base card.
 
-Upgrades from the same path **replace** one another they do not stack.
+Upgrades from the same path will effectively be replaced by the upgraded version they do not stack.
 
 For example, Level II does not add its bonuses on top of Level I. When the Level II upgrade is applied the game will remove the Level I upgrade entirely. Each upgrade must therefore contain the complete bonus that should apply at that level.
+
+> [!WARNING]
+> An important caveat, if the upgrade  changes an aspect of the champion's card, that is, if the upgrade contains CardTraits or CardTriggers then you **must** remove the lower level upgrades manually for later levels using `upgrades_to_remove` within the higher level upgrades. Failure to do so will result in the following bug: Previous triggers/traits from lower levels of the upgrade will remain on the card and then disappear when the player save/loads or undos a turn. Which will very likely lead to undo failures.
 
 Upgrades from different paths can coexist. If the player selects Level I from two different paths, both Level I upgrades will be present on the champion.
 
